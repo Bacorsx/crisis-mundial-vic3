@@ -1,0 +1,212 @@
+﻿namespace = crxp
+
+# Crisis Mundial - secret societies and palace intrigue
+
+crxp.1 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crxp.1.t_1 trigger = { var:crx_plot_kind = 1 } }
+			triggered_desc = { desc = crxp.1.t_2 trigger = { var:crx_plot_kind = 2 } }
+			triggered_desc = { desc = crxp.1.t_3 trigger = { var:crx_plot_kind = 3 } }
+			desc = crxp.1.t_4
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxp.1.d_1 trigger = { var:crx_plot_kind = 1 } }
+			triggered_desc = { desc = crxp.1.d_2 trigger = { var:crx_plot_kind = 2 } }
+			triggered_desc = { desc = crxp.1.d_3 trigger = { var:crx_plot_kind = 3 } }
+			desc = crxp.1.d_4
+		}
+	}
+	flavor = crxp.1.f
+	event_image = { trigger = { var:crx_plot_kind = 1 crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_brotherhood.dds" }
+	event_image = { trigger = { var:crx_plot_kind = 1 crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_brotherhood.dds" }
+	event_image = { trigger = { var:crx_plot_kind = 1 crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_brotherhood.dds" }
+	event_image = { trigger = { var:crx_plot_kind = 1 crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_brotherhood.dds" }
+	event_image = { trigger = { var:crx_plot_kind = 1 NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } } } texture = "gfx/event_pictures/crx_brotherhood.dds" }
+	event_image = { trigger = { var:crx_plot_kind = 2 } texture = "gfx/event_pictures/crx_camarilla.dds" }
+	event_image = { trigger = { var:crx_plot_kind = 3 } texture = "gfx/event_pictures/crx_dynamiters.dds" }
+	event_image = { trigger = { NOR = { var:crx_plot_kind = 1 var:crx_plot_kind = 2 var:crx_plot_kind = 3 } } texture = "gfx/event_pictures/crx_rite_circle.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+
+
+	trigger = { has_variable = crx_plot_kind }
+
+	option = {
+		name = crxp.1.a
+		default_option = yes
+	}
+	option = {
+		name = crxp.1.b
+		change_variable = { name = crx_plot add = 10 }
+		add_modifier = { name = crx_plot_calm days = 365 }
+	}
+}
+
+crxp.2 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crxp.2.t_1 trigger = { var:crx_plot_kind = 1 } }
+			triggered_desc = { desc = crxp.2.t_2 trigger = { var:crx_plot_kind = 2 } }
+			triggered_desc = { desc = crxp.2.t_3 trigger = { var:crx_plot_kind = 3 } }
+			desc = crxp.2.t_4
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxp.2.d_1 trigger = { var:crx_plot_kind = 1 } }
+			triggered_desc = { desc = crxp.2.d_2 trigger = { var:crx_plot_kind = 2 } }
+			triggered_desc = { desc = crxp.2.d_3 trigger = { var:crx_plot_kind = 3 } }
+			desc = crxp.2.d_4
+		}
+	}
+	flavor = crxp.2.f
+	event_image = { trigger = { var:crx_plot_kind = 1 crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_brotherhood.dds" }
+	event_image = { trigger = { var:crx_plot_kind = 1 crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_brotherhood.dds" }
+	event_image = { trigger = { var:crx_plot_kind = 1 crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_brotherhood.dds" }
+	event_image = { trigger = { var:crx_plot_kind = 1 crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_brotherhood.dds" }
+	event_image = { trigger = { var:crx_plot_kind = 1 NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } } } texture = "gfx/event_pictures/crx_brotherhood.dds" }
+	event_image = { trigger = { var:crx_plot_kind = 2 } texture = "gfx/event_pictures/crx_camarilla.dds" }
+	event_image = { trigger = { var:crx_plot_kind = 3 } texture = "gfx/event_pictures/crx_dynamiters.dds" }
+	event_image = { trigger = { NOR = { var:crx_plot_kind = 1 var:crx_plot_kind = 2 var:crx_plot_kind = 3 } } texture = "gfx/event_pictures/crx_rite_circle.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+
+
+	trigger = { has_variable = crx_plot }
+
+	option = {
+		name = crxp.2.a
+		default_option = yes
+		crx_plot_raid = yes
+	}
+	option = {
+		name = crxp.2.b
+		change_variable = { name = crx_plot add = 5 }
+		set_variable = { name = crx_plot_infiltrated days = 365 }
+	}
+}
+
+crxp.3 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crxp.3.t_1 trigger = { var:crx_plot_kind = 1 } }
+			triggered_desc = { desc = crxp.3.t_2 trigger = { var:crx_plot_kind = 2 } }
+			triggered_desc = { desc = crxp.3.t_3 trigger = { var:crx_plot_kind = 3 } }
+			desc = crxp.3.t_4
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxp.3.d_1 trigger = { var:crx_plot_kind = 1 } }
+			triggered_desc = { desc = crxp.3.d_2 trigger = { var:crx_plot_kind = 2 } }
+			triggered_desc = { desc = crxp.3.d_3 trigger = { var:crx_plot_kind = 3 } }
+			desc = crxp.3.d_4
+		}
+	}
+	flavor = crxp.3.f
+	event_image = { trigger = { var:crx_plot_kind = 1 } texture = "gfx/event_pictures/crx_brotherhood_coup.dds" }
+	event_image = { trigger = { var:crx_plot_kind = 2 } texture = "gfx/event_pictures/crx_camarilla_knives.dds" }
+	event_image = { trigger = { var:crx_plot_kind = 3 } texture = "gfx/event_pictures/crx_bomb.dds" }
+	event_image = { trigger = { NOR = { var:crx_plot_kind = 1 var:crx_plot_kind = 2 var:crx_plot_kind = 3 } } texture = "gfx/event_pictures/crx_great_rite.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	duration = 3
+
+
+	trigger = { has_variable = crx_plot_kind }
+
+	option = {
+		name = crxp.3.a
+		default_option = yes
+		crx_plot_resolve = yes
+	}
+	option = {
+		name = crxp.3.b
+		crx_plot_yield = yes
+	}
+}
+
+crxp.4 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crxp.4.t_1 trigger = { var:crx_plot_last = 1 } }
+			triggered_desc = { desc = crxp.4.t_2 trigger = { var:crx_plot_last = 2 } }
+			triggered_desc = { desc = crxp.4.t_3 trigger = { var:crx_plot_last = 3 } }
+			desc = crxp.4.t_4
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxp.4.d_1 trigger = { var:crx_plot_last = 1 } }
+			triggered_desc = { desc = crxp.4.d_2 trigger = { var:crx_plot_last = 2 } }
+			triggered_desc = { desc = crxp.4.d_3 trigger = { var:crx_plot_last = 3 } }
+			desc = crxp.4.d_4
+		}
+	}
+	flavor = crxp.4.f
+	event_image = { texture = "gfx/event_pictures/crx_plot_dismantled.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 3
+
+
+	option = {
+		name = crxp.4.a
+		default_option = yes
+	}
+	# reward the police who broke the plot
+	option = {
+		name = crxp.4.b
+		trigger = { NOT = { has_law = law_type:law_no_police } }
+		add_treasury = crx_cost_small_neg
+		add_modifier = { name = crx_police_reward days = 730 }
+	}
+	option = {
+		name = crxp.4.c
+		trigger = { has_law = law_type:law_no_police }
+		add_treasury = crx_cost_small_neg
+		add_modifier = { name = crx_police_reward days = 730 }
+	}
+}
+
+crxp.5 = {
+	type = country_event
+	title = crxp.5.t
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxp.5.d_1 trigger = { var:crx_rite_result = 1 } }
+			triggered_desc = { desc = crxp.5.d_2 trigger = { var:crx_rite_result = 2 } }
+			triggered_desc = { desc = crxp.5.d_3 trigger = { var:crx_rite_result = 3 } }
+			desc = crxp.5.d_4
+		}
+	}
+	flavor = crxp.5.f
+	event_image = { trigger = { var:crx_rite_result = 1 } texture = "gfx/event_pictures/crx_rite_miracle.dds" }
+	event_image = { trigger = { var:crx_rite_result = 2 } texture = "gfx/event_pictures/crx_rite_dark.dds" }
+	event_image = { trigger = { NOR = { var:crx_rite_result = 1 var:crx_rite_result = 2 } } texture = "gfx/event_pictures/crx_rite_nothing.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	duration = 3
+
+
+	option = {
+		name = crxp.5.a
+		default_option = yes
+	}
+	# open an inquiry into what the rite did
+	option = {
+		name = crxp.5.b
+		add_treasury = crx_cost_small_neg
+		add_modifier = { name = crx_inquiry days = 730 }
+	}
+}
+

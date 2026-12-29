@@ -1,0 +1,145 @@
+﻿# Crisis Mundial - society: era of the game, poor and backward countries, unequal laws
+# Every check reads only vanilla triggers and laws, so mods that add laws, pop types or techs keep working:
+# what this file does not know about simply counts as neutral.
+
+# --- the age of crises: likelier early and mid game, rarer late (no scope) ---
+crx_era_mult = {
+	# counted in years since the game started, so later or longer timelines keep their crises
+	value = 1.3
+	if = { limit = { crx_years_min = { Y = 34 } } value = 1.15 }
+	if = { limit = { crx_years_min = { Y = 64 } } value = 0.8 }
+	if = { limit = { crx_years_min = { Y = 84 } } value = 0.55 }
+	# past the base-game end (mods that extend the timeline): a new century of crises
+	if = { limit = { crx_years_min = { Y = 100 } } value = 0.9 }
+}
+
+# --- technology tier of one country (root = country), same steps as the world tiers ---
+crx_own_tier = {
+	value = 0
+	if = { limit = { techs_researched >= 25 } value = 1 }
+	if = { limit = { techs_researched >= 50 } value = 2 }
+	if = { limit = { techs_researched >= 75 } value = 3 }
+	if = { limit = { techs_researched >= 100 } value = 4 }
+	if = { limit = { techs_researched >= 125 } value = 5 }
+	if = { limit = { techs_researched >= 150 } value = 6 }
+	if = { limit = { techs_researched >= 178 } value = 7 }
+	if = { limit = { techs_researched >= 200 } value = 8 }
+	if = { limit = { techs_researched >= 225 } value = 9 }
+}
+
+# --- how far behind the world this country is (root = country). Positive = backward ---
+crx_tech_gap = {
+	value = 0
+	if = {
+		limit = { has_global_variable = crx_tech_world }
+		value = global_var:crx_tech_world
+		subtract = crx_own_tier
+	}
+}
+
+# --- how hard the laws let a crisis fall on the poor (root = country, about -4 to 9) ---
+crx_class_harm = {
+	value = 0
+	# taxes that weigh on the poor
+	if = { limit = { has_law = law_type:law_per_capita_based_taxation } add = 2 }
+	if = { limit = { has_law = law_type:law_consumption_based_taxation } add = 1 }
+	if = { limit = { has_law = law_type:law_land_based_taxation } add = 1 }
+	if = { limit = { has_law = law_type:law_graduated_taxation } subtract = 1 }
+	# no help for the destitute
+	if = {
+		limit = {
+			NOT = { has_law = law_type:law_poor_laws }
+			NOT = { has_law = law_type:law_wage_subsidies }
+			NOT = { has_law = law_type:law_old_age_pension }
+			NOT = { has_law = law_type:law_chiefs_distribute_aid }
+		}
+		add = 1
+	}
+	if = { limit = { has_law = law_type:law_wage_subsidies } subtract = 1 }
+	if = { limit = { has_law = law_type:law_old_age_pension } subtract = 1 }
+	# doctors only for those who can pay
+	if = { limit = { has_law = law_type:law_private_health_insurance } add = 1 }
+	if = { limit = { has_law = law_type:law_public_health_insurance } subtract = 2 }
+	# the market decides who eats
+	if = { limit = { has_law = law_type:law_laissez_faire } add = 1 }
+	# serfs and tenants
+	if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_manorialism
+				has_law = law_type:law_latifundias
+				has_law = law_type:law_expanded_latifundias
+			}
+		}
+		add = 1
+	}
+	# workers and children
+	if = { limit = { has_law = law_type:law_no_workers_rights } add = 1 }
+	if = { limit = { has_law = law_type:law_worker_protections } subtract = 1 }
+	if = { limit = { has_law = law_type:law_child_labor_allowed } add = 1 }
+	# the government opened the hospitals to everyone (event crxc.5)
+	if = { limit = { has_variable = crx_care_for_all } subtract = 3 }
+}
+
+# --- how hard the laws let a crisis fall on excluded cultures and faiths (root = country, -2 to 5) ---
+crx_exclusion_harm = {
+	value = 0
+	if = { limit = { has_law = law_type:law_ethnostate } add = 3 }
+	if = { limit = { has_law = law_type:law_national_supremacy } add = 2 }
+	if = { limit = { has_law = law_type:law_racial_segregation } add = 2 }
+	if = { limit = { has_law = law_type:law_cultural_exclusion } add = 1 }
+	if = { limit = { has_law = law_type:law_multicultural } subtract = 1 }
+	if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_state_religion
+				has_law = law_type:law_caesaropapism
+			}
+		}
+		add = 1
+	}
+	if = { limit = { has_law = law_type:law_hindu_caste_enforced } add = 1 }
+	if = { limit = { has_law = law_type:law_affirmative_action } subtract = 1 }
+	if = { limit = { has_variable = crx_care_for_all } subtract = 3 }
+}
+
+# --- slavery: nobody cares for the enslaved (root = country, 0-2) ---
+crx_slavery_harm = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_legacy_slavery
+				has_law = law_type:law_debt_slavery
+				has_law = law_type:law_colonial_slavery
+			}
+		}
+		value = 1
+	}
+	if = { limit = { has_law = law_type:law_slave_trade } value = 2 }
+}
+
+# --- frailty of a country before any crisis (root = country, -1 to 5) ---
+# backward in technology, cruel to its poor, or marked by another mod (country variable crx_ext_frail)
+crx_frailty = {
+	value = 0
+	if = { limit = { crx_tech_gap >= 3 } add = 2 }
+	else_if = { limit = { crx_tech_gap >= 1 } add = 1 }
+	else_if = { limit = { crx_tech_gap <= -1 } subtract = 0.5 }
+	if = { limit = { crx_class_harm >= 4 } add = 1 }
+	else_if = { limit = { crx_class_harm <= -2 } subtract = 1 }
+	if = { limit = { has_variable = crx_ext_frail } add = var:crx_ext_frail }
+	min = -1
+	max = 5
+}
+
+# --- for state values (root = state) ---
+crx_frailty_state = {
+	value = 0
+	owner = { add = crx_frailty }
+}
+crx_frailty_deaths = {
+	value = crx_frailty_state
+	divide = 2
+	round = yes
+}

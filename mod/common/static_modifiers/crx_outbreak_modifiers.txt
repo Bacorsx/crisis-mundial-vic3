@@ -1,0 +1,16 @@
+﻿# Crisis Mundial - local outbreaks
+
+# state, monthly, multiplier = severity 1-10
+crx_local_outbreak = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_mortality_mult = 0.015
+	state_standard_of_living_add = -0.2
+	building_throughput_add = -0.01
+	state_radicals_and_loyalists_from_sol_change_mult = 0.05
+}
+
+# country, one year
+crx_lo_quarantine = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	building_throughput_add = -0.03
+}

@@ -1,0 +1,428 @@
+﻿# Crisis Mundial - technology: the world's level and the technological crises
+# Global: crx_tech_lead / crx_tech_world (tiers), crx_tech_leader (the most advanced country),
+#         crx_tech_active, crx_tech_kind (1 crash, 2 great fog, 3 wandering sparks), crx_tech_month,
+#         crx_tech_power, crx_tech_recovery.  Country: crx_crash.  State: crx_tc.
+
+crx_update_tech_level = {
+	set_global_variable = { name = crx_tech_lead value = crx_tech_lead_calc }
+	set_global_variable = { name = crx_tech_world value = crx_tech_world_calc }
+	if = {
+		limit = { global_var:crx_tech_lead >= 1 }
+		if = { limit = { global_var:crx_tech_lead = 1 } random_country = { limit = { techs_researched >= 25 } set_global_variable = { name = crx_tech_leader value = THIS } } }
+		if = { limit = { global_var:crx_tech_lead = 2 } random_country = { limit = { techs_researched >= 50 } set_global_variable = { name = crx_tech_leader value = THIS } } }
+		if = { limit = { global_var:crx_tech_lead = 3 } random_country = { limit = { techs_researched >= 75 } set_global_variable = { name = crx_tech_leader value = THIS } } }
+		if = { limit = { global_var:crx_tech_lead = 4 } random_country = { limit = { techs_researched >= 100 } set_global_variable = { name = crx_tech_leader value = THIS } } }
+		if = { limit = { global_var:crx_tech_lead = 5 } random_country = { limit = { techs_researched >= 125 } set_global_variable = { name = crx_tech_leader value = THIS } } }
+		if = { limit = { global_var:crx_tech_lead = 6 } random_country = { limit = { techs_researched >= 150 } set_global_variable = { name = crx_tech_leader value = THIS } } }
+		if = { limit = { global_var:crx_tech_lead = 7 } random_country = { limit = { techs_researched >= 178 } set_global_variable = { name = crx_tech_leader value = THIS } } }
+		if = { limit = { global_var:crx_tech_lead = 8 } random_country = { limit = { techs_researched >= 200 } set_global_variable = { name = crx_tech_leader value = THIS } } }
+		if = { limit = { global_var:crx_tech_lead = 9 } random_country = { limit = { techs_researched >= 225 } set_global_variable = { name = crx_tech_leader value = THIS } } }
+	}
+}
+
+# ---------------------------------------------------------------- queue and start (no scope)
+crx_pick_tech_kind = {
+	if = { limit = { has_global_variable = crx_tech_next } remove_global_variable = crx_tech_next }
+	random_list = {
+		10 = {
+			trigger = { crx_tech_real_ok = yes crx_crash_possible = yes }
+			set_global_variable = { name = crx_tech_next value = 1 }
+		}
+		10 = {
+			trigger = { crx_tech_real_ok = yes crx_smog_possible = yes }
+			set_global_variable = { name = crx_tech_next value = 2 }
+		}
+		8 = {
+			trigger = { crx_tech_unreal_ok = yes crx_sparks_possible = yes }
+			set_global_variable = { name = crx_tech_next value = 3 }
+		}
+		# --- crises of the modern world: more technology (or mods that add it), new dangers ---
+		9 = {
+			trigger = { crx_tech_real_ok = yes crx_chem_possible = yes }
+			set_global_variable = { name = crx_tech_next value = 4 }
+		}
+		9 = {
+			trigger = { crx_tech_real_ok = yes crx_blackout_possible = yes }
+			set_global_variable = { name = crx_tech_next value = 5 }
+		}
+		10 = {
+			trigger = { crx_tech_real_ok = yes crx_atom_possible = yes }
+			set_global_variable = { name = crx_tech_next value = 6 }
+		}
+		7 = {
+			trigger = { crx_tech_unreal_ok = yes crx_automata_possible = yes }
+			set_global_variable = { name = crx_tech_next value = 7 }
+		}
+	}
+}
+
+crx_queue_tech = {
+	crx_settings_init = yes
+	crx_pick_tech_kind = yes
+	if = {
+		limit = { has_global_variable = crx_tech_next }
+		if = {
+			limit = { crx_set_is = { S = omen V = 0 } }
+			set_global_variable = { name = crx_tech_pending value = 4 }
+			every_country = {
+				limit = { is_player = yes }
+				trigger_event = { id = crxo.4 days = 1 }
+			}
+		}
+		else = {
+			set_global_variable = { name = crx_tech_pending value = 1 }
+		}
+	}
+}
+
+crx_start_tech = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = crx_tech_active }
+			has_global_variable = crx_tech_next
+		}
+		set_global_variable = crx_tech_active
+		set_global_variable = { name = crx_tech_kind value = global_var:crx_tech_next }
+		remove_global_variable = crx_tech_next
+		set_global_variable = { name = crx_tech_month value = 0 }
+		set_global_variable = { name = crx_tech_power value = 1 }
+		if = { limit = { crx_window_ok = yes } set_global_variable = crx_tech_in_window }
+		crx_record_population = yes
+		# it begins where the world is most advanced
+		if = {
+			limit = { global_var:crx_tech_kind = 1 }
+			if = {
+				limit = {
+					has_global_variable = crx_tech_leader
+					global_var:crx_tech_leader = { has_technology_researched = stock_exchange }
+				}
+				global_var:crx_tech_leader = { crx_crash_country = { C = 40 } }
+			}
+			else = {
+				random_country = {
+					limit = { has_technology_researched = stock_exchange }
+					crx_crash_country = { C = 40 }
+				}
+			}
+			random_country = {
+				limit = { has_technology_researched = stock_exchange NOT = { has_variable = crx_crash } }
+				crx_crash_country = { C = 25 }
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					has_global_variable = crx_tech_leader
+					global_var:crx_tech_leader = { any_scope_state = { crx_tc_ok = yes } }
+				}
+				global_var:crx_tech_leader = {
+					random_scope_state = {
+						limit = { crx_tc_ok = yes }
+						crx_tc_state = { TC = 35 }
+					}
+				}
+			}
+			random_state = {
+				limit = { crx_tc_ok = yes NOT = { has_variable = crx_tc } }
+				crx_tc_state = { TC = 30 }
+			}
+			random_state = {
+				limit = { crx_tc_ok = yes NOT = { has_variable = crx_tc } }
+				crx_tc_state = { TC = 30 }
+			}
+		}
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { NOT = { has_journal_entry = je_crx_tech } }
+				add_journal_entry = { type = je_crx_tech }
+			}
+			trigger_event = { id = crxt.1 days = 1 }
+		}
+	}
+}
+
+crx_end_tech = {
+	remove_global_variable = crx_tech_active
+	if = { limit = { has_global_variable = crx_tech_recovery } remove_global_variable = crx_tech_recovery }
+	crx_set_tech_cd = yes
+	every_country = {
+		if = { limit = { has_variable = crx_crash } crx_uncrash_country = yes }
+		if = { limit = { has_modifier = crx_law_shutdown } remove_modifier = crx_law_shutdown }
+		if = { limit = { has_variable = crx_law_shutdown } remove_variable = crx_law_shutdown set_variable = crx_mem_shutdown }
+		if = { limit = { has_variable = crx_law_rescue } remove_variable = crx_law_rescue set_variable = crx_mem_rescue }
+		if = {
+			limit = { is_player = yes }
+			trigger_event = { id = crxt.3 days = 1 }
+		}
+	}
+	every_state = {
+		limit = { has_variable = crx_tc }
+		crx_clear_tc_state = yes
+	}
+}
+
+crx_set_tech_cd = {
+	if = {
+		limit = { crx_set_is = { S = freq V = 1 } }
+		set_global_variable = { name = crx_tech_cd days = 4380 }
+	}
+	else_if = {
+		limit = { crx_set_is = { S = freq V = 2 } }
+		set_global_variable = { name = crx_tech_cd days = 1460 }
+	}
+	else_if = {
+		limit = { crx_set_is = { S = freq V = 3 } }
+		set_global_variable = { name = crx_tech_cd days = 5840 }
+	}
+	else_if = {
+		limit = { crx_set_is = { S = freq V = 4 } }
+		set_global_variable = { name = crx_tech_cd days = 1095 }
+	}
+	else = {
+		set_global_variable = { name = crx_tech_cd days = 2920 }
+	}
+}
+
+crx_tech_global_monthly = {
+	change_global_variable = { name = crx_tech_month add = 1 }
+	set_global_variable = { name = crx_tech_power value = crx_tech_power_calc }
+	set_global_variable = { name = crx_world_tech_hit value = crx_world_tech_hit_calc }
+	if = {
+		limit = {
+			global_var:crx_tech_month >= 36
+			NOT = { has_global_variable = crx_tech_recovery }
+		}
+		set_global_variable = crx_tech_recovery
+	}
+	if = {
+		limit = {
+			global_var:crx_tech_month >= 3
+			global_var:crx_world_tech_hit <= 0
+		}
+		crx_end_tech = yes
+	}
+}
+
+# ---------------------------------------------------------------- the crash (root = country)
+crx_crash_country = {
+	if = {
+		limit = {
+			NOT = { has_variable = crx_crash }
+			NOT = { is_country_type = decentralized }
+		}
+		set_variable = { name = crx_crash value = $C$ }
+		add_modifier = { name = crx_crashed days = 35 multiplier = crx_crash_severity }
+		if = {
+			limit = {
+				is_player = yes
+				NOT = { has_journal_entry = je_crx_tech }
+			}
+			add_journal_entry = { type = je_crx_tech }
+		}
+	}
+}
+
+crx_uncrash_country = {
+	remove_variable = crx_crash
+	if = { limit = { has_modifier = crx_crashed } remove_modifier = crx_crashed }
+}
+
+crx_crash_monthly = {
+	change_variable = { name = crx_crash add = crx_crash_change }
+	if = {
+		limit = { var:crx_crash <= 0 }
+		crx_uncrash_country = yes
+	}
+	else = {
+		if = { limit = { var:crx_crash > 100 } set_variable = { name = crx_crash value = 100 } }
+		if = { limit = { has_modifier = crx_crashed } remove_modifier = crx_crashed }
+		add_modifier = { name = crx_crashed days = 35 multiplier = crx_crash_severity }
+		# ruined savers and the unemployed
+		if = {
+			limit = { var:crx_crash >= 40 }
+			random = {
+				chance = 50
+				random_scope_state = {
+					limit = { is_incorporated = yes }
+					add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = middle }
+					add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } pop_type = laborers }
+				}
+			}
+		}
+		# panic travels through trade
+		if = {
+			limit = {
+				var:crx_crash >= 30
+				NOT = { has_global_variable = crx_tech_recovery }
+			}
+			random = {
+				chance = crx_crash_spread_chance
+				random_country = {
+					limit = {
+						NOT = { has_variable = crx_crash }
+						NOT = { is_country_type = decentralized }
+						techs_researched >= 30
+						OR = {
+							market = ROOT.market
+							is_adjacent_to_country = ROOT
+							has_technology_researched = stock_exchange
+						}
+					}
+					crx_crash_country = { C = 20 }
+				}
+			}
+		}
+		# AI: rescue the banks
+		if = {
+			limit = {
+				is_player = no
+				NOT = { has_variable = crx_law_rescue }
+				var:crx_crash >= 40
+				gold_reserves >= 20000
+			}
+			random = {
+				chance = 20
+				crx_enact_rescue = yes
+			}
+		}
+	}
+}
+
+crx_enact_rescue = {
+	set_variable = crx_law_rescue
+	add_treasury = crx_cost_big_neg
+	every_scope_state = {
+		limit = { is_incorporated = yes }
+		add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = lower }
+	}
+}
+
+# ---------------------------------------------------------------- fog and sparks (root = state)
+crx_tc_state = {
+	if = {
+		limit = { NOT = { has_variable = crx_tc } }
+		set_variable = { name = crx_tc value = $TC$ }
+		crx_tc_modifier = yes
+		owner = {
+			if = {
+				limit = {
+					is_player = yes
+					NOT = { has_journal_entry = je_crx_tech }
+				}
+				add_journal_entry = { type = je_crx_tech }
+			}
+		}
+	}
+}
+
+crx_tc_remove_modifiers = {
+	if = { limit = { has_modifier = crx_smog } remove_modifier = crx_smog }
+	if = { limit = { has_modifier = crx_sparks } remove_modifier = crx_sparks }
+	if = { limit = { has_modifier = crx_chem_cloud } remove_modifier = crx_chem_cloud }
+	if = { limit = { has_modifier = crx_blackout } remove_modifier = crx_blackout }
+	if = { limit = { has_modifier = crx_fallout } remove_modifier = crx_fallout }
+	if = { limit = { has_modifier = crx_automata } remove_modifier = crx_automata }
+}
+
+crx_tc_modifier = {
+	crx_tc_remove_modifiers = yes
+	if = {
+		limit = { global_var:crx_tech_kind = 2 }
+		add_modifier = { name = crx_smog days = 35 multiplier = crx_tc_severity }
+	}
+	else_if = {
+		limit = { global_var:crx_tech_kind = 4 }
+		add_modifier = { name = crx_chem_cloud days = 35 multiplier = crx_tc_severity }
+	}
+	else_if = {
+		limit = { global_var:crx_tech_kind = 5 }
+		add_modifier = { name = crx_blackout days = 35 multiplier = crx_tc_severity }
+	}
+	else_if = {
+		limit = { global_var:crx_tech_kind = 6 }
+		add_modifier = { name = crx_fallout days = 35 multiplier = crx_tc_severity }
+	}
+	else_if = {
+		limit = { global_var:crx_tech_kind = 7 }
+		add_modifier = { name = crx_automata days = 35 multiplier = crx_tc_severity }
+	}
+	else = {
+		add_modifier = { name = crx_sparks days = 35 multiplier = crx_tc_severity }
+	}
+}
+
+crx_clear_tc_state = {
+	remove_variable = crx_tc
+	crx_tc_remove_modifiers = yes
+}
+
+crx_tc_monthly = {
+	change_variable = { name = crx_tc add = crx_tc_change }
+	if = {
+		limit = { var:crx_tc <= 0 }
+		crx_clear_tc_state = yes
+	}
+	else = {
+		if = { limit = { var:crx_tc > 100 } set_variable = { name = crx_tc value = 100 } }
+		crx_tc_modifier = yes
+		if = {
+			limit = { crx_tc_severity >= 6 }
+			kill_population_percent_in_state = { percent = 0.0008 }
+			crx_unequal_deaths = { HI = 0.0006 LO = 0.0003 }
+		}
+		# the ash of the atom and the chemical cloud kill even at lower strength
+		if = {
+			limit = {
+				crx_tc_severity >= 3
+				OR = { global_var:crx_tech_kind = 4 global_var:crx_tech_kind = 6 }
+			}
+			kill_population_percent_in_state = { percent = 0.0005 }
+		}
+		# machine-breakers and angry workers
+		if = {
+			limit = { crx_tc_severity >= 4 }
+			random = {
+				chance = 10
+				add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } pop_type = laborers }
+			}
+		}
+		if = {
+			limit = {
+				var:crx_tc >= 30
+				NOT = { has_global_variable = crx_tech_recovery }
+			}
+			random = {
+				chance = crx_tc_spread_chance
+				random_neighbouring_state = {
+					limit = {
+						NOT = { has_variable = crx_tc }
+						crx_tc_ok = yes
+					}
+					crx_tc_state = { TC = 15 }
+				}
+			}
+		}
+	}
+}
+
+crx_tech_country_monthly = {
+	# AI: shut the chimneys or the grid when it hurts
+	if = {
+		limit = {
+			is_player = no
+			NOT = { has_variable = crx_law_shutdown }
+			crx_own_tech_hit >= 3
+			NOT = { global_var:crx_tech_kind = 1 }
+		}
+		random = {
+			chance = 15
+			crx_enact_shutdown = yes
+		}
+	}
+}
+
+crx_enact_shutdown = {
+	set_variable = crx_law_shutdown
+	add_modifier = { name = crx_law_shutdown }
+}

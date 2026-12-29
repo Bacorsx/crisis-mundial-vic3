@@ -1,0 +1,276 @@
+﻿# Crisis Mundial - the almanac and the crisis director
+
+# defaults (no scope). Safe to call any time.
+crx_settings_init = {
+	if = {
+		limit = { NOT = { has_global_variable = crx_set_tec } }
+		set_global_variable = { name = crx_set_tec value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = crx_set_oth } }
+		set_global_variable = { name = crx_set_oth value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = crx_settings_init } }
+		set_global_variable = crx_settings_init
+		set_global_variable = { name = crx_set_dis value = 0 }
+		set_global_variable = { name = crx_set_clim value = 0 }
+		set_global_variable = { name = crx_set_time value = 0 }
+		set_global_variable = { name = crx_set_freq value = 0 }
+		set_global_variable = { name = crx_set_sev value = 0 }
+		set_global_variable = { name = crx_set_omen value = 0 }
+		set_global_variable = { name = crx_set_collapse value = 0 }
+	}
+}
+
+# at the start of a campaign (no scope, players known)
+crx_game_start = {
+	crx_detect_world = yes
+	crx_time_start = yes
+	crx_settings_init = yes
+	every_country = {
+		limit = { is_player = yes }
+		add_journal_entry = { type = je_crx_almanac }
+		trigger_event = { id = crxo.0 days = 2 }
+	}
+}
+
+crx_cycle_setting = {
+	set_global_variable = { name = crx_set_$S$ value = $V$ }
+}
+
+# ---------------------------------------------------------------- queue: omens first, the crisis later
+
+crx_queue_pandemic = {
+	crx_settings_init = yes
+	crx_pick_disease = yes
+	set_global_variable = crx_disease_queued
+	if = {
+		limit = { crx_set_is = { S = omen V = 0 } }
+		set_global_variable = { name = crx_pandemic_pending value = 5 }
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = crxo.1 days = 1 }
+		}
+	}
+	else = {
+		set_global_variable = { name = crx_pandemic_pending value = 1 }
+	}
+}
+
+crx_pick_climate_kind = {
+	if = {
+		limit = { crx_set_is = { S = clim V = 1 } }
+		set_global_variable = { name = crx_next_kind value = 0 }
+	}
+	else_if = {
+		limit = { crx_set_is = { S = clim V = 2 } }
+		set_global_variable = { name = crx_next_kind value = 1 }
+	}
+	else = {
+		random_list = {
+			75 = { set_global_variable = { name = crx_next_kind value = 0 } }
+			25 = { set_global_variable = { name = crx_next_kind value = 1 } }
+		}
+	}
+}
+
+# $C$ = 1 storm, 2 drought
+crx_queue_climate = {
+	crx_settings_init = yes
+	crx_pick_climate_kind = yes
+	set_global_variable = { name = crx_climate_next value = $C$ }
+	if = {
+		limit = { crx_set_is = { S = omen V = 0 } }
+		set_global_variable = { name = crx_climate_pending value = 6 }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { global_var:crx_climate_next = 1 }
+				trigger_event = { id = crxo.2 days = 1 }
+			}
+			else = {
+				trigger_event = { id = crxo.3 days = 1 }
+			}
+		}
+	}
+	else = {
+		set_global_variable = { name = crx_climate_pending value = 1 }
+	}
+}
+
+# called by both climate crises when they start: which kind (0 real, 1 unreal)
+crx_take_climate_kind = {
+	if = {
+		limit = { NOT = { has_global_variable = crx_next_kind } }
+		crx_pick_climate_kind = yes
+	}
+	set_global_variable = { name = crx_climate_kind value = global_var:crx_next_kind }
+	remove_global_variable = crx_next_kind
+	if = {
+		limit = { crx_window_ok = yes }
+		set_global_variable = crx_climate_in_window
+	}
+}
+
+crx_set_pandemic_cd = {
+	if = {
+		limit = { crx_set_is = { S = freq V = 1 } }
+		set_global_variable = { name = crx_pandemic_cd days = 4380 }
+	}
+	else_if = {
+		limit = { crx_set_is = { S = freq V = 2 } }
+		set_global_variable = { name = crx_pandemic_cd days = 1460 }
+	}
+	else_if = {
+		limit = { crx_set_is = { S = freq V = 3 } }
+		set_global_variable = { name = crx_pandemic_cd days = 5840 }
+	}
+	else_if = {
+		limit = { crx_set_is = { S = freq V = 4 } }
+		set_global_variable = { name = crx_pandemic_cd days = 1095 }
+	}
+	else = {
+		set_global_variable = { name = crx_pandemic_cd days = 2920 }
+	}
+}
+
+crx_set_climate_cd = {
+	if = {
+		limit = { crx_set_is = { S = freq V = 1 } }
+		set_global_variable = { name = crx_climate_cd days = 5475 }
+	}
+	else_if = {
+		limit = { crx_set_is = { S = freq V = 2 } }
+		set_global_variable = { name = crx_climate_cd days = 1825 }
+	}
+	else_if = {
+		limit = { crx_set_is = { S = freq V = 3 } }
+		set_global_variable = { name = crx_climate_cd days = 7300 }
+	}
+	else_if = {
+		limit = { crx_set_is = { S = freq V = 4 } }
+		set_global_variable = { name = crx_climate_cd days = 1460 }
+	}
+	else = {
+		set_global_variable = { name = crx_climate_cd days = 3650 }
+	}
+}
+
+# ---------------------------------------------------------------- every month (no scope)
+crx_director_monthly = {
+	# games started before 0.19 find out their world here
+	crx_detect_world = yes
+	crx_settings_init = yes
+	# the almanac closes itself after the first year
+	if = {
+		limit = {
+			NOT = { has_global_variable = crx_settings_done }
+			crx_started = yes
+		}
+		set_global_variable = crx_settings_done
+	}
+	# "at once": as soon as the almanac is sealed (or after a few months)
+	if = {
+		limit = {
+			crx_set_is = { S = time V = 1 }
+			NOT = { has_global_variable = crx_immediate_done }
+			# nothing at all happens in the first year
+			crx_started = yes
+		}
+		set_global_variable = crx_immediate_done
+		if = {
+			limit = {
+				crx_pandemic_allowed = yes
+				NOT = { has_global_variable = crx_active }
+				NOT = { has_global_variable = crx_pandemic_pending }
+			}
+			crx_queue_pandemic = yes
+		}
+		if = {
+			limit = { crx_climate_free = yes }
+			if = {
+				limit = {
+					crx_storm_allowed = yes
+					crx_drought_allowed = yes
+				}
+				random_list = {
+					50 = { crx_queue_climate = { C = 1 } }
+					50 = { crx_queue_climate = { C = 2 } }
+				}
+			}
+			else_if = {
+				limit = { crx_storm_allowed = yes }
+				crx_queue_climate = { C = 1 }
+			}
+			else_if = {
+				limit = { crx_drought_allowed = yes }
+				crx_queue_climate = { C = 2 }
+			}
+		}
+	}
+	# open door for other mods: set one of these global variables to ask for a crisis.
+	#   crx_ext_request_pandemic, crx_ext_request_storm, crx_ext_request_drought, crx_ext_request_tech
+	# The almanac still decides what is allowed.
+	if = {
+		limit = { has_global_variable = crx_ext_request_pandemic crx_started = yes }
+		remove_global_variable = crx_ext_request_pandemic
+		if = {
+			limit = {
+				crx_pandemic_allowed = yes
+				NOT = { has_global_variable = crx_active }
+				NOT = { has_global_variable = crx_pandemic_pending }
+			}
+			crx_queue_pandemic = yes
+		}
+	}
+	if = {
+		limit = { has_global_variable = crx_ext_request_storm crx_started = yes }
+		remove_global_variable = crx_ext_request_storm
+		if = {
+			limit = { crx_storm_allowed = yes crx_climate_free = yes }
+			crx_queue_climate = { C = 1 }
+		}
+	}
+	if = {
+		limit = { has_global_variable = crx_ext_request_drought crx_started = yes }
+		remove_global_variable = crx_ext_request_drought
+		if = {
+			limit = { crx_drought_allowed = yes crx_climate_free = yes }
+			crx_queue_climate = { C = 2 }
+		}
+	}
+	if = {
+		limit = { has_global_variable = crx_ext_request_tech crx_started = yes }
+		remove_global_variable = crx_ext_request_tech
+		if = {
+			limit = { crx_tech_allowed = yes crx_tech_free = yes }
+			crx_queue_tech = yes
+		}
+	}
+	# omens run out: the crisis begins
+	if = {
+		limit = { has_global_variable = crx_pandemic_pending }
+		change_global_variable = { name = crx_pandemic_pending add = -1 }
+		if = {
+			limit = { global_var:crx_pandemic_pending <= 0 }
+			remove_global_variable = crx_pandemic_pending
+			crx_start_pandemic = yes
+		}
+	}
+	if = {
+		limit = { has_global_variable = crx_climate_pending }
+		change_global_variable = { name = crx_climate_pending add = -1 }
+		if = {
+			limit = { global_var:crx_climate_pending <= 0 }
+			remove_global_variable = crx_climate_pending
+			if = {
+				limit = { global_var:crx_climate_next = 1 }
+				crx_start_storm = yes
+			}
+			else = {
+				crx_start_drought = yes
+			}
+		}
+	}
+}

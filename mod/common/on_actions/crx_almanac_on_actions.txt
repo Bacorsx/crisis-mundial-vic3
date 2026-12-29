@@ -1,0 +1,21 @@
+﻿# Crisis Mundial - almanac and director pulses (only appended to base-game lists)
+
+on_game_started_after_lobby = {
+	on_actions = { crx_on_game_start }
+}
+
+on_monthly_pulse = {
+	on_actions = { crx_director_pulse }
+}
+
+crx_on_game_start = {
+	effect = {
+		crx_game_start = yes
+	}
+}
+
+crx_director_pulse = {
+	effect = {
+		crx_director_monthly = yes
+	}
+}

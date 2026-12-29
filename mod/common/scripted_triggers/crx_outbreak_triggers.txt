@@ -1,0 +1,40 @@
+﻿# Crisis Mundial - local outbreaks: several diseases at once, each in its own country
+# Country: crx_lo_kind (1 cholera, 2 typhus, 3 yellow fever, 4 smallpox, 5 diphtheria, 6 infantile paralysis, 7 moon fever)
+# State:   crx_lo (1-100), crx_lo_months
+
+# the local disease is not the same as the world pandemic (D = pandemic id of the same illness)
+crx_lo_not_pandemic = {
+	OR = {
+		NOT = { has_global_variable = crx_active }
+		NOT = { has_global_variable = crx_disease }
+		NOT = { global_var:crx_disease = $D$ }
+	}
+}
+
+crx_lo_origin_ok = {
+	is_incorporated = yes
+	state_population >= 200000
+	NOT = { has_variable = crx_lo }
+	NOT = { has_variable = crx_lo_immune }
+}
+
+# yellow fever needs heat and mosquitoes: never in frozen states
+crx_lo_kind_fits = {
+	OR = {
+		NOT = { owner = { has_variable = crx_lo_kind var:crx_lo_kind = 3 } }
+		AND = {
+			crx_warm_zone = yes
+			NOT = { has_variable = crx_frost }
+		}
+	}
+}
+
+crx_lo_can_start = {
+	crx_pandemic_allowed = yes
+	crx_window_ok = yes
+	NOT = { has_variable = crx_lo_kind }
+	NOT = { has_variable = crx_lo_cd }
+	NOT = { is_country_type = decentralized }
+	any_scope_state = { crx_lo_origin_ok = yes }
+	NOT = { any_country = { count >= 6 has_variable = crx_lo_kind } }
+}

@@ -1,0 +1,142 @@
+﻿namespace = crxb
+
+# Crisis Mundial - balance of power
+
+# crxb.1 the powers close ranks (stage rises)
+crxb.1 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crxb.1.t3 trigger = { var:crx_heg_stage = 3 } }
+			triggered_desc = { desc = crxb.1.t2 trigger = { var:crx_heg_stage = 2 } }
+			desc = crxb.1.t1
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxb.1.d3 trigger = { var:crx_heg_stage = 3 } }
+			triggered_desc = { desc = crxb.1.d2 trigger = { var:crx_heg_stage = 2 } }
+			desc = crxb.1.d1
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { desc = crxb.1.f3 trigger = { var:crx_heg_stage = 3 } }
+			triggered_desc = { desc = crxb.1.f2 trigger = { var:crx_heg_stage = 2 } }
+			desc = crxb.1.f1
+		}
+	}
+	event_image = { trigger = { var:crx_heg_stage = 3 crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_balance_coalition.dds" }
+	event_image = { trigger = { var:crx_heg_stage = 3 crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_balance_coalition.dds" }
+	event_image = { trigger = { var:crx_heg_stage = 3 crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_balance_coalition.dds" }
+	event_image = { trigger = { var:crx_heg_stage = 3 crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_balance_coalition.dds" }
+	event_image = { trigger = { var:crx_heg_stage = 3 NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } } } texture = "gfx/event_pictures/crx_balance_coalition.dds" }
+	event_image = { trigger = { var:crx_heg_stage = 2 } texture = "gfx/event_pictures/crx_balance_containment.dds" }
+	event_image = { trigger = { var:crx_heg_stage < 2 } texture = "gfx/event_pictures/crx_balance_suspicion.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 3
+
+	immediate = {
+		ordered_country = {
+			limit = {
+				OR = {
+					crx_coal_member_of_root = yes
+					crx_coal_candidate = yes
+				}
+			}
+			order_by = gdp
+			position = 0
+			check_range_bounds = no
+			save_scope_as = crx_coal_top
+		}
+	}
+
+	# reassure the chancelleries: give way on trade and pride
+	option = {
+		name = crxb.1.a
+		default_option = yes
+		set_variable = { name = crx_heg_calm value = -20 years = 5 }
+		if = {
+			limit = { has_variable = crx_heg_defy }
+			remove_variable = crx_heg_defy
+		}
+		if = {
+			limit = { has_modifier = crx_heg_defiant }
+			remove_modifier = crx_heg_defiant
+		}
+		add_modifier = { name = crx_heg_concessions years = 5 }
+		every_country = {
+			limit = {
+				OR = {
+					crx_coal_member_of_root = yes
+					crx_coal_candidate = yes
+				}
+			}
+			change_relations = { country = root value = 10 }
+		}
+	}
+
+	# let them tremble
+	option = {
+		name = crxb.1.b
+		set_variable = { name = crx_heg_defy value = 10 years = 5 }
+		if = {
+			limit = { has_variable = crx_heg_calm }
+			remove_variable = crx_heg_calm
+		}
+		if = {
+			limit = { has_modifier = crx_heg_concessions }
+			remove_modifier = crx_heg_concessions
+		}
+		add_modifier = { name = crx_heg_defiant years = 5 }
+	}
+
+	# win over the strongest of them
+	option = {
+		name = crxb.1.c
+		trigger = {
+			var:crx_heg_stage >= 2
+			exists = scope:crx_coal_top
+		}
+		add_modifier = { name = crx_heg_bought_friend years = 3 }
+		scope:crx_coal_top = {
+			set_variable = { name = crx_coal_exempt years = 5 }
+			if = {
+				limit = { has_variable = crx_coal_of }
+				remove_variable = crx_coal_of
+			}
+			set_secret_goal = { country = root secret_goal = befriend }
+			change_relations = { country = root value = 30 }
+		}
+	}
+}
+
+# crxb.2 the fear subsides (stage falls)
+crxb.2 = {
+	type = country_event
+	title = crxb.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxb.2.d0 trigger = { var:crx_heg_stage = 0 } }
+			desc = crxb.2.d
+		}
+	}
+	flavor = crxb.2.f
+	event_image = { texture = "gfx/event_pictures/crx_balance_calm.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 3
+
+	option = {
+		name = crxb.2.a
+		default_option = yes
+	}
+	# celebrate the calm with a diplomatic reception
+	option = {
+		name = crxb.2.b
+		trigger = { NOT = { has_modifier = crx_reception } }
+		add_treasury = crx_cost_small_neg
+		add_modifier = { name = crx_reception days = 730 }
+	}
+}

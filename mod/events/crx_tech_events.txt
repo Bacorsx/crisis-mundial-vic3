@@ -1,0 +1,298 @@
+﻿namespace = crxt
+
+# Crisis Mundial - technological crises (events)
+
+crxt.1 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crxt.1.t_1 trigger = { global_var:crx_tech_kind = 1 } }
+			triggered_desc = { desc = crxt.1.t_2 trigger = { global_var:crx_tech_kind = 2 } }
+			triggered_desc = { desc = crxt.1.t_4 trigger = { global_var:crx_tech_kind = 4 } }
+			triggered_desc = { desc = crxt.1.t_5 trigger = { global_var:crx_tech_kind = 5 } }
+			triggered_desc = { desc = crxt.1.t_6 trigger = { global_var:crx_tech_kind = 6 } }
+			triggered_desc = { desc = crxt.1.t_7 trigger = { global_var:crx_tech_kind = 7 } }
+			desc = crxt.1.t_3
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxt.1.d_1 trigger = { global_var:crx_tech_kind = 1 } }
+			triggered_desc = { desc = crxt.1.d_2 trigger = { global_var:crx_tech_kind = 2 } }
+			triggered_desc = { desc = crxt.1.d_4 trigger = { global_var:crx_tech_kind = 4 } }
+			triggered_desc = { desc = crxt.1.d_5 trigger = { global_var:crx_tech_kind = 5 } }
+			triggered_desc = { desc = crxt.1.d_6 trigger = { global_var:crx_tech_kind = 6 } }
+			triggered_desc = { desc = crxt.1.d_7 trigger = { global_var:crx_tech_kind = 7 } }
+			desc = crxt.1.d_3
+		}
+	}
+	flavor = crxt.1.f
+	event_image = { trigger = { global_var:crx_tech_kind = 1 crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_crash.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 1 crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_crash.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 1 crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_crash.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 1 crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_crash.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 1 NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } } } texture = "gfx/event_pictures/crx_crash.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 2 crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_fog.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 2 crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_fog.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 2 crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_fog.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 2 crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_fog.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 2 NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } } } texture = "gfx/event_pictures/crx_fog.dds" }
+	event_image = { trigger = { NOR = { global_var:crx_tech_kind = 1 global_var:crx_tech_kind = 2 global_var:crx_tech_kind = 4 global_var:crx_tech_kind = 5 global_var:crx_tech_kind = 6 global_var:crx_tech_kind = 7 } } texture = "gfx/event_pictures/crx_sparks.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 4 } texture = "gfx/event_pictures/crx_chem_cloud.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 5 } texture = "gfx/event_pictures/crx_blackout.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 6 } texture = "gfx/event_pictures/crx_fallout.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 7 } texture = "gfx/event_pictures/crx_automata.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+
+	option = {
+		name = crxt.1.a
+		default_option = yes
+	}
+	# a rescue fund keeps the streets calm while the crisis lasts
+	option = {
+		name = crxt.1.b
+		add_treasury = crx_cost_big_neg
+		add_modifier = { name = crx_rescue_fund days = 365 multiplier = crx_relief_power }
+	}
+}
+
+crxt.2 = {
+	type = country_event
+	title = crxt.2.t
+	desc = crxt.2.d
+	flavor = crxt.2.f
+	event_image = { texture = "gfx/event_pictures/crx_bank_run.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+
+	trigger = {
+		has_global_variable = crx_tech_active
+		global_var:crx_tech_kind = 1
+		has_variable = crx_crash
+	}
+	# guarantee the deposits
+	option = {
+		name = crxt.2.a
+		default_option = yes
+		add_treasury = crx_cost_mid_neg
+		change_variable = { name = crx_crash add = -10 }
+		add_modifier = { name = crx_bank_guarantee months = 24 }
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = middle }
+		}
+	}
+	# let the banks fall
+	option = {
+		name = crxt.2.b
+		change_variable = { name = crx_crash add = 10 }
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } strata = middle }
+		}
+	}
+}
+
+crxt.3 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crxt.3.t_1 trigger = { global_var:crx_tech_kind = 1 } }
+			triggered_desc = { desc = crxt.3.t_2 trigger = { global_var:crx_tech_kind = 2 } }
+			triggered_desc = { desc = crxt.3.t_4 trigger = { global_var:crx_tech_kind = 4 } }
+			triggered_desc = { desc = crxt.3.t_5 trigger = { global_var:crx_tech_kind = 5 } }
+			triggered_desc = { desc = crxt.3.t_6 trigger = { global_var:crx_tech_kind = 6 } }
+			triggered_desc = { desc = crxt.3.t_7 trigger = { global_var:crx_tech_kind = 7 } }
+			desc = crxt.3.t_3
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxt.3.d_1 trigger = { global_var:crx_tech_kind = 1 } }
+			triggered_desc = { desc = crxt.3.d_2 trigger = { global_var:crx_tech_kind = 2 } }
+			triggered_desc = { desc = crxt.3.d_4 trigger = { global_var:crx_tech_kind = 4 } }
+			triggered_desc = { desc = crxt.3.d_5 trigger = { global_var:crx_tech_kind = 5 } }
+			triggered_desc = { desc = crxt.3.d_6 trigger = { global_var:crx_tech_kind = 6 } }
+			triggered_desc = { desc = crxt.3.d_7 trigger = { global_var:crx_tech_kind = 7 } }
+			desc = crxt.3.d_3
+		}
+	}
+	flavor = crxt.3.f
+	event_image = { trigger = { global_var:crx_tech_kind = 1 } texture = "gfx/event_pictures/crx_crash_ends.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 2 } texture = "gfx/event_pictures/crx_fog_lifts.dds" }
+	event_image = { trigger = { NOR = { global_var:crx_tech_kind = 1 global_var:crx_tech_kind = 2 global_var:crx_tech_kind = 4 global_var:crx_tech_kind = 5 global_var:crx_tech_kind = 6 global_var:crx_tech_kind = 7 } } texture = "gfx/event_pictures/crx_current_calms.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 4 } texture = "gfx/event_pictures/crx_fog_lifts.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 5 } texture = "gfx/event_pictures/crx_lights_return.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 6 } texture = "gfx/event_pictures/crx_fallout_lingers.dds" }
+	event_image = { trigger = { global_var:crx_tech_kind = 7 } texture = "gfx/event_pictures/crx_current_calms.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+
+	option = {
+		name = crxt.3.a
+		default_option = yes
+		if = {
+			limit = { has_variable = crx_mem_rescue }
+			every_scope_state = {
+				limit = { is_incorporated = yes }
+				add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = middle }
+			}
+		}
+		if = {
+			limit = { has_variable = crx_mem_shutdown }
+			every_scope_state = {
+				limit = { is_incorporated = yes }
+				add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = lower }
+			}
+		}
+	}
+}
+
+crxt.10 = {
+	type = country_event
+	placement = scope:crx_tc_state
+	title = crxt.10.t
+	desc = crxt.10.d
+	flavor = crxt.10.f
+	event_image = { texture = "gfx/event_pictures/crx_black_fog.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+
+	trigger = {
+		has_global_variable = crx_tech_active
+		global_var:crx_tech_kind = 2
+		any_scope_state = { has_variable = crx_tc }
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_tc }
+			save_scope_as = crx_tc_state
+		}
+	}
+
+	# send the children to the countryside
+	option = {
+		name = crxt.10.a
+		default_option = yes
+		add_treasury = crx_cost_mid_neg
+		scope:crx_tc_state ?= {
+			add_modifier = { name = crx_evacuated_children months = 6 }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = lower }
+		}
+	}
+	# the factories must not stop
+	option = {
+		name = crxt.10.b
+		scope:crx_tc_state ?= {
+			kill_population_percent_in_state = { percent = 0.0015 }
+			add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } pop_type = laborers }
+		}
+	}
+}
+
+crxt.11 = {
+	type = country_event
+	placement = scope:crx_tc_state
+	title = crxt.11.t
+	desc = crxt.11.d
+	flavor = crxt.11.f
+	event_image = { texture = "gfx/event_pictures/crx_electric_fire.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	duration = 3
+
+	trigger = {
+		has_global_variable = crx_tech_active
+		global_var:crx_tech_kind = 3
+		any_scope_state = { has_variable = crx_tc }
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_tc }
+			save_scope_as = crx_tc_state
+		}
+	}
+
+	# rebuild with insulated wires
+	option = {
+		name = crxt.11.a
+		default_option = yes
+		add_treasury = crx_cost_mid_neg
+		scope:crx_tc_state ?= {
+			change_variable = { name = crx_tc add = -15 }
+			add_modifier = { name = crx_insulated months = 24 }
+		}
+	}
+	# no electricity after dark
+	option = {
+		name = crxt.11.b
+		scope:crx_tc_state ?= {
+			add_modifier = { name = crx_night_ban months = 12 }
+			change_variable = { name = crx_tc add = -10 }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = upper }
+		}
+	}
+}
+
+crxt.12 = {
+	type = country_event
+	placement = scope:crx_tc_state
+	title = crxt.12.t
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxt.12.d_1 trigger = { global_var:crx_tech_kind = 1 } }
+			triggered_desc = { desc = crxt.12.d_2 trigger = { global_var:crx_tech_kind = 2 } }
+			triggered_desc = { desc = crxt.12.d_4 trigger = { global_var:crx_tech_kind = 4 } }
+			triggered_desc = { desc = crxt.12.d_5 trigger = { global_var:crx_tech_kind = 5 } }
+			triggered_desc = { desc = crxt.12.d_6 trigger = { global_var:crx_tech_kind = 6 } }
+			triggered_desc = { desc = crxt.12.d_7 trigger = { global_var:crx_tech_kind = 7 } }
+			desc = crxt.12.d_3
+		}
+	}
+	flavor = crxt.12.f
+	event_image = { trigger = { global_var:crx_tech_kind = 1 } texture = "gfx/event_pictures/crx_breakers_crash.dds" }
+	event_image = { trigger = { OR = { global_var:crx_tech_kind = 2 global_var:crx_tech_kind = 4 global_var:crx_tech_kind = 6 } } texture = "gfx/event_pictures/crx_breakers_fog.dds" }
+	event_image = { trigger = { NOR = { global_var:crx_tech_kind = 1 global_var:crx_tech_kind = 2 global_var:crx_tech_kind = 4 global_var:crx_tech_kind = 6 } } texture = "gfx/event_pictures/crx_breakers_spark.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+
+	trigger = {
+		has_global_variable = crx_tech_active
+		NOT = { global_var:crx_tech_kind = 1 }
+		any_scope_state = { has_variable = crx_tc }
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_tc }
+			save_scope_as = crx_tc_state
+		}
+	}
+
+	# listen to them
+	option = {
+		name = crxt.12.a
+		default_option = yes
+		scope:crx_tc_state ?= {
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } pop_type = laborers }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } pop_type = capitalists }
+		}
+	}
+	# protect the machines
+	option = {
+		name = crxt.12.b
+		scope:crx_tc_state ?= {
+			add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } pop_type = laborers }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } pop_type = capitalists }
+		}
+	}
+}
+

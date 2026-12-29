@@ -1,0 +1,15 @@
+{
+  "name": "Crisis Mundial",
+  "id": "crisis_mundial",
+  "version": "0.19.3",
+  "supported_game_version": "1.15.*",
+  "short_description": "Pandemias, hielo, sequía, terremotos, conspiraciones y visitantes del cielo, configurables desde un almanaque al inicio de la partida.",
+  "tags": [
+    "Events",
+    "Gameplay"
+  ],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}

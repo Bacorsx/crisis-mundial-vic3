@@ -1,0 +1,21 @@
+﻿# Crisis Mundial - diseases
+
+crx_not_last_disease = {
+	OR = {
+		NOT = { has_global_variable = crx_last_disease }
+		NOT = { global_var:crx_last_disease = $D$ }
+	}
+}
+
+# a state where an outbreak can start (root = state)
+crx_origin_ok = {
+	is_incorporated = yes
+	state_population >= 500000
+	owner = { NOT = { is_country_type = decentralized } }
+	NOT = { has_modifier = crx_recovered }
+}
+
+# global warming already noticeable: Tech & Res or Vic3TimelineExtended (no effect without them)
+crx_warming_high = {
+	crx_warming_temp >= 1
+}

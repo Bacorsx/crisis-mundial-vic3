@@ -1,0 +1,432 @@
+﻿# Crisis Mundial - the great storm
+# A cold front that starts in the cold lands, sweeps across the map for about five years and thaws.
+# Every country keeps hope and discontent; emergency laws trade one for the other.
+
+# ---------------------------------------------------------------- start / end (no scope)
+
+crx_start_storm = {
+	# ice and drought never at the same time
+	if = {
+		limit = { crx_climate_free = yes }
+		set_global_variable = crx_storm_active
+		crx_settings_init = yes
+		crx_take_climate_kind = yes
+		set_global_variable = { name = crx_storm_month value = 0 }
+		set_global_variable = { name = crx_storm_power value = 1 }
+		# global warming (Tech & Res or Vic3TimelineExtended) already noticeable: a harsher peak
+		if = {
+			limit = { crx_warming_high = yes }
+			set_global_variable = crx_storm_climate
+		}
+		# the front starts in three places of the northern cold lands and two of the south:
+		# the whole planet freezes
+		random_state = {
+			limit = { crx_cold_zone = yes is_incorporated = yes }
+			crx_freeze_state = { FROST = 30 }
+		}
+		random_state = {
+			limit = { crx_cold_zone = yes is_incorporated = yes NOT = { has_variable = crx_frost } }
+			crx_freeze_state = { FROST = 30 }
+		}
+		random_state = {
+			limit = { crx_cold_zone = yes is_incorporated = yes NOT = { has_variable = crx_frost } }
+			crx_freeze_state = { FROST = 30 }
+		}
+		random_state = {
+			limit = { crx_southern_seed_zone = yes is_incorporated = yes NOT = { has_variable = crx_frost } }
+			crx_freeze_state = { FROST = 30 }
+		}
+		random_state = {
+			limit = { crx_southern_seed_zone = yes is_incorporated = yes NOT = { has_variable = crx_frost } }
+			crx_freeze_state = { FROST = 30 }
+		}
+		crx_record_population = yes
+		every_country = {
+			crx_climate_reset_mood = yes
+			crx_storm_init_country = yes
+		}
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = crxs.1 days = 1 }
+		}
+	}
+}
+
+crx_storm_init_country = {
+	if = {
+		limit = { NOT = { has_variable = crx_hope } }
+		set_variable = { name = crx_hope value = 60 }
+		set_variable = { name = crx_discontent value = 10 }
+	}
+	# heeded the omens: stores were ready
+	if = {
+		limit = { has_variable = crx_mem_prepared }
+		change_variable = { name = crx_hope add = 10 }
+		remove_variable = crx_mem_prepared
+	}
+	# laughed at the omens: nothing was ready
+	if = {
+		limit = { has_variable = crx_mem_ignored }
+		change_variable = { name = crx_hope add = -10 }
+		remove_variable = crx_mem_ignored
+	}
+	if = {
+		limit = {
+			is_player = yes
+			NOT = { has_journal_entry = je_crx_storm }
+			NOT = { has_journal_entry = je_crx_night }
+		}
+		if = {
+			limit = { global_var:crx_climate_kind = 1 }
+			add_journal_entry = { type = je_crx_night }
+		}
+		else = {
+			add_journal_entry = { type = je_crx_storm }
+		}
+	}
+}
+
+crx_end_storm = {
+	remove_global_variable = crx_storm_active
+	remove_global_variable = crx_storm_thaw
+	set_global_variable = crx_storm_ended
+	if = { limit = { has_global_variable = crx_storm_climate } remove_global_variable = crx_storm_climate }
+	# no new climate crisis for ten years
+	crx_set_climate_cd = yes
+	if = { limit = { has_global_variable = crx_climate_kind } remove_global_variable = crx_climate_kind }
+	every_state = {
+		limit = { has_variable = crx_frost }
+		crx_thaw_state = yes
+	}
+	every_country = {
+		limit = { has_variable = crx_hope }
+		if = {
+			limit = { is_player = yes }
+			trigger_event = { id = crxs.4 days = 1 }
+		}
+		# the emergency laws lapse; the memory stays (crx_mem_*)
+		crx_storm_clear_laws = yes
+	}
+}
+
+crx_storm_clear_laws = {
+	if = { limit = { has_modifier = crx_law_rationing } remove_modifier = crx_law_rationing }
+	if = { limit = { has_modifier = crx_law_shifts } remove_modifier = crx_law_shifts }
+	if = { limit = { has_modifier = crx_law_coal } remove_modifier = crx_law_coal }
+	if = { limit = { has_modifier = crx_law_guard } remove_modifier = crx_law_guard }
+	if = { limit = { has_modifier = crx_path_faith } remove_modifier = crx_path_faith }
+	if = { limit = { has_modifier = crx_path_science } remove_modifier = crx_path_science }
+	if = { limit = { has_modifier = crx_hopeless } remove_modifier = crx_hopeless }
+	if = { limit = { has_modifier = crx_unrest } remove_modifier = crx_unrest }
+	if = { limit = { has_variable = crx_law_rationing } remove_variable = crx_law_rationing set_variable = crx_mem_rationing }
+	if = { limit = { has_variable = crx_law_shifts } remove_variable = crx_law_shifts set_variable = crx_mem_shifts }
+	if = { limit = { has_variable = crx_law_coal } remove_variable = crx_law_coal }
+	if = { limit = { has_variable = crx_law_guard } remove_variable = crx_law_guard set_variable = crx_mem_guard }
+}
+
+# ---------------------------------------------------------------- states (root = state)
+
+# $FROST$ = starting frost. Every land can freeze; warm lands freeze slower (see crx_frost_change).
+crx_freeze_state = {
+	if = {
+		limit = {
+			NOT = { has_variable = crx_frost }
+		}
+		set_variable = { name = crx_frost value = $FROST$ }
+		add_modifier = { name = crx_frozen days = 35 multiplier = crx_frost_severity }
+		owner = {
+			crx_storm_init_country = yes
+			if = {
+				limit = {
+					is_player = yes
+					NOT = { has_variable = crx_frost_reached }
+				}
+				set_variable = crx_frost_reached
+				trigger_event = { id = crxs.2 days = 1 }
+			}
+		}
+	}
+}
+
+crx_thaw_state = {
+	if = { limit = { has_modifier = crx_dark_sky } remove_modifier = crx_dark_sky }
+	if = { limit = { has_modifier = crx_cold_exposure } remove_modifier = crx_cold_exposure }
+	if = { limit = { has_modifier = crx_well_provided } remove_modifier = crx_well_provided }
+	remove_variable = crx_frost
+	if = { limit = { has_modifier = crx_frozen } remove_modifier = crx_frozen }
+}
+
+crx_state_frost_monthly = {
+	change_variable = { name = crx_frost add = crx_frost_change }
+	if = {
+		limit = { var:crx_frost <= 0 }
+		crx_thaw_state = yes
+	}
+	else = {
+		if = {
+			limit = { var:crx_frost > 100 }
+			set_variable = { name = crx_frost value = 100 }
+		}
+		if = { limit = { has_modifier = crx_frozen } remove_modifier = crx_frozen }
+		add_modifier = { name = crx_frozen days = 35 multiplier = crx_frost_severity }
+		# coats, fuel and food decide who lives through the winter
+		if = { limit = { has_modifier = crx_cold_exposure } remove_modifier = crx_cold_exposure }
+		if = { limit = { has_modifier = crx_well_provided } remove_modifier = crx_well_provided }
+		if = {
+			limit = { crx_warmth_gap_pos >= 1 }
+			add_modifier = { name = crx_cold_exposure days = 35 multiplier = crx_warmth_gap_pos }
+		}
+		else_if = {
+			limit = { crx_warmth_gap_neg >= 1 }
+			add_modifier = { name = crx_well_provided days = 35 multiplier = crx_warmth_gap_neg }
+		}
+		crx_frost_deaths = yes
+		# the long night: no sun at all
+		if = { limit = { has_modifier = crx_dark_sky } remove_modifier = crx_dark_sky }
+		if = {
+			limit = {
+				has_global_variable = crx_climate_kind
+				global_var:crx_climate_kind = 1
+			}
+			add_modifier = { name = crx_dark_sky days = 35 }
+		}
+		# no coats and no coal: the workers blame the government
+		if = {
+			limit = {
+				crx_warmth_gap >= 3
+				crx_frost_severity >= 3
+			}
+			random = {
+				chance = 40
+				add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } pop_type = laborers }
+				add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } pop_type = peasants }
+			}
+		}
+		# hunger and cold turn the poor against the government
+		if = {
+			limit = { crx_frost_severity >= 5 }
+			random = {
+				chance = 40
+				add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = lower }
+			}
+		}
+		# the front moves on (not while thawing)
+		if = {
+			limit = {
+				var:crx_frost >= 30
+				NOT = { has_global_variable = crx_storm_thaw }
+			}
+			random = {
+				chance = crx_frost_spread_chance
+				random_neighbouring_state = {
+					limit = {
+						NOT = { has_variable = crx_frost }
+					}
+					if = {
+						limit = { crx_cold_zone = yes }
+						crx_freeze_state = { FROST = 20 }
+					}
+					else_if = {
+						limit = { crx_warm_zone = yes }
+						crx_freeze_state = { FROST = 5 }
+					}
+					else = {
+						crx_freeze_state = { FROST = 10 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------- world (no scope)
+
+crx_storm_global_monthly = {
+	change_global_variable = { name = crx_storm_month add = 1 }
+	set_global_variable = { name = crx_storm_power value = crx_storm_power_calc }
+	set_global_variable = { name = crx_world_frozen value = crx_world_frozen_calc }
+	# warning before the worst
+	if = {
+		limit = { global_var:crx_storm_month = 18 }
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = crxs.3 days = 1 }
+		}
+	}
+	# after five years the thaw begins
+	if = {
+		limit = {
+			global_var:crx_storm_month >= 60
+			NOT = { has_global_variable = crx_storm_thaw }
+		}
+		set_global_variable = crx_storm_thaw
+	}
+	if = {
+		limit = {
+			has_global_variable = crx_storm_thaw
+			global_var:crx_world_frozen <= 0
+		}
+		crx_end_storm = yes
+	}
+}
+
+# ---------------------------------------------------------------- countries (root = country)
+
+crx_storm_country_monthly = {
+	if = {
+		limit = { has_variable = crx_hope }
+		set_variable = { name = crx_own_frozen value = crx_own_frozen }
+		change_variable = { name = crx_hope add = crx_hope_change }
+		change_variable = { name = crx_discontent add = crx_discontent_change }
+		if = { limit = { var:crx_hope < 0 } set_variable = { name = crx_hope value = 0 } }
+		if = { limit = { var:crx_hope > 100 } set_variable = { name = crx_hope value = 100 } }
+		if = { limit = { var:crx_discontent < 0 } set_variable = { name = crx_discontent value = 0 } }
+		if = { limit = { var:crx_discontent > 100 } set_variable = { name = crx_discontent value = 100 } }
+		# moods
+		if = { limit = { has_modifier = crx_hopeless } remove_modifier = crx_hopeless }
+		if = {
+			limit = { var:crx_hope < 30 }
+			add_modifier = { name = crx_hopeless days = 35 }
+		}
+		if = { limit = { has_modifier = crx_unrest } remove_modifier = crx_unrest }
+		if = {
+			limit = { var:crx_discontent > 60 }
+			add_modifier = { name = crx_unrest days = 35 }
+		}
+		# breaking points
+		if = {
+			limit = {
+				var:crx_hope <= 0
+				NOT = { has_variable = crx_hope_crisis_cd }
+			}
+			set_variable = { name = crx_hope_crisis_cd days = 365 }
+			trigger_event = { id = crxs.5 days = 1 }
+		}
+		if = {
+			limit = {
+				var:crx_discontent >= 90
+				NOT = { has_variable = crx_riot_cd }
+			}
+			set_variable = { name = crx_riot_cd days = 365 }
+			trigger_event = { id = crxs.6 days = 1 }
+		}
+		# the AI uses the same laws, one at a time and only when it needs them
+		if = {
+			limit = {
+				is_player = no
+				var:crx_own_frozen >= 1
+			}
+			random_list = {
+				85 = { }
+				4 = {
+					trigger = {
+						NOT = { has_variable = crx_law_coal }
+						var:crx_own_frozen >= 2
+						var:crx_discontent < 50
+					}
+					crx_enact_coal = yes
+				}
+				4 = {
+					trigger = {
+						NOT = { has_variable = crx_law_rationing }
+						var:crx_own_frozen >= 3
+						var:crx_discontent < 60
+					}
+					crx_enact_rationing = yes
+				}
+				1 = {
+					trigger = {
+						NOT = { has_variable = crx_law_shifts }
+						var:crx_discontent < 25
+					}
+					crx_enact_shifts = yes
+				}
+				3 = {
+					trigger = {
+						NOT = { has_variable = crx_law_guard }
+						var:crx_discontent > 70
+					}
+					crx_enact_guard = yes
+				}
+				3 = {
+					trigger = {
+						NOT = { has_variable = crx_path_faith }
+						NOT = { has_variable = crx_path_science }
+						var:crx_hope < 60
+					}
+					random_list = {
+						50 = { crx_enact_faith = yes }
+						50 = { crx_enact_science = yes }
+					}
+				}
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------- emergency laws (root = country)
+# Laws last until the thaw and cannot be repealed: every one is a choice the country lives with.
+
+crx_enact_rationing = {
+	set_variable = crx_law_rationing
+	add_modifier = { name = crx_law_rationing }
+	change_variable = { name = crx_discontent add = 5 }
+}
+
+crx_enact_shifts = {
+	set_variable = crx_law_shifts
+	add_modifier = { name = crx_law_shifts }
+	change_variable = { name = crx_discontent add = 10 }
+}
+
+crx_enact_coal = {
+	set_variable = crx_law_coal
+	add_modifier = { name = crx_law_coal }
+	change_variable = { name = crx_discontent add = 10 }
+}
+
+crx_enact_guard = {
+	set_variable = crx_law_guard
+	add_modifier = { name = crx_law_guard }
+	change_variable = { name = crx_discontent add = -15 }
+	change_variable = { name = crx_hope add = -10 }
+}
+
+crx_enact_faith = {
+	set_variable = crx_path_faith
+	set_variable = crx_mem_faith
+	add_modifier = { name = crx_path_faith }
+	change_variable = { name = crx_hope add = 10 }
+}
+
+crx_enact_science = {
+	set_variable = crx_path_science
+	set_variable = crx_mem_science
+	add_modifier = { name = crx_path_science }
+	change_variable = { name = crx_hope add = 5 }
+}
+
+# Deaths from cold and hunger (root = frozen state), by severity.
+crx_frost_deaths = {
+	# frost severity (1-10) + lack of warmth (-4 to +7)
+	if = {
+		limit = { crx_cold_score >= 12 }
+		kill_population_percent_in_state = { percent = 0.012 }
+		crx_unequal_deaths = { HI = 0.004 LO = 0.002 }
+	}
+	else_if = {
+		limit = { crx_cold_score >= 8 }
+		kill_population_percent_in_state = { percent = 0.007 }
+		crx_unequal_deaths = { HI = 0.002 LO = 0.001 }
+	}
+	else_if = {
+		limit = { crx_cold_score >= 5 }
+		kill_population_percent_in_state = { percent = 0.0035 }
+		crx_unequal_deaths = { HI = 0.001 LO = 0.0005 }
+	}
+	else_if = {
+		limit = { crx_cold_score >= 3 }
+		kill_population_percent_in_state = { percent = 0.0015 }
+		crx_unequal_deaths = { HI = 0.0005 LO = 0.0002 }
+	}
+}

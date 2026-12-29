@@ -1,0 +1,371 @@
+﻿# Crisis Mundial - secret societies and palace intrigue (root = country)
+
+crx_plot_roll = {
+	if = {
+		limit = { crx_plot_can_start = yes }
+		random = {
+			chance = crx_plot_start_chance
+			crx_plot_start = yes
+		}
+	}
+}
+
+crx_plot_pick_kind = {
+	random_list = {
+		# a brotherhood of reformers meeting in back rooms
+		10 = { trigger = { crx_oth_real_ok = yes } set_variable = { name = crx_plot_kind value = 1 } }
+		10 = { trigger = { crx_oth_real_ok = yes OR = { has_law = law_type:law_outlawed_dissent has_law = law_type:law_censorship } } set_variable = { name = crx_plot_kind value = 1 } }
+		# a cabal at court around the throne
+		15 = {
+			trigger = {
+				crx_oth_real_ok = yes
+				OR = {
+					has_law = law_type:law_monarchy
+					has_law = law_type:law_autocracy
+					has_law = law_type:law_neo_absolutism
+					has_law = law_type:law_bakufu
+				}
+			}
+			set_variable = { name = crx_plot_kind value = 2 }
+		}
+		# dynamiters: bombs against the powerful
+		15 = { trigger = { crx_oth_real_ok = yes game_date >= 1875.1.1 } set_variable = { name = crx_plot_kind value = 3 } }
+		10 = { trigger = { crx_oth_real_ok = yes game_date >= 1875.1.1 crx_class_harm >= 4 } set_variable = { name = crx_plot_kind value = 3 } }
+		# a circle of rites that promises to end the crisis with old magic
+		10 = { trigger = { crx_oth_fantasy_ok = yes crx_country_in_crisis = yes } set_variable = { name = crx_plot_kind value = 4 } }
+		15 = { trigger = { crx_oth_fantasy_ok = yes has_global_variable = zombie_started_var } set_variable = { name = crx_plot_kind value = 4 } }
+		10 = { trigger = { crx_oth_fantasy_ok = yes crx_set_is = { S = oth V = 2 } } set_variable = { name = crx_plot_kind value = 4 } }
+		5 = { trigger = { crx_oth_fantasy_ok = yes OR = { has_law = law_type:law_state_religion has_law = law_type:law_theocracy } } set_variable = { name = crx_plot_kind value = 4 } }
+	}
+}
+
+crx_plot_start = {
+	crx_plot_pick_kind = yes
+	if = {
+		limit = { has_variable = crx_plot_kind }
+		set_variable = { name = crx_plot value = 20 }
+		set_variable = { name = crx_plot_months value = 0 }
+		if = {
+			limit = { is_player = yes }
+			add_journal_entry = { type = je_crx_plot }
+			trigger_event = { id = crxp.1 days = 1 }
+		}
+	}
+}
+
+crx_plot_monthly = {
+	if = {
+		limit = { NOT = { has_variable = crx_plot_climax } }
+		change_variable = { name = crx_plot add = crx_plot_change }
+		change_variable = { name = crx_plot_months add = 1 }
+		if = {
+			limit = { var:crx_plot <= 0 }
+			crx_plot_end = yes
+			if = {
+				limit = { is_player = yes }
+				trigger_event = { id = crxp.4 days = 1 }
+			}
+		}
+		else_if = {
+			limit = { var:crx_plot >= 100 }
+			set_variable = { name = crx_plot value = 100 }
+			set_variable = crx_plot_climax
+			if = {
+				limit = { is_player = yes }
+				trigger_event = { id = crxp.3 days = 1 }
+			}
+			else = {
+				crx_plot_resolve = yes
+			}
+		}
+		else = {
+			if = { limit = { has_modifier = crx_conspiracy } remove_modifier = crx_conspiracy }
+			add_modifier = { name = crx_conspiracy days = 35 multiplier = crx_plot_severity }
+			if = {
+				limit = {
+					var:crx_plot >= 50
+					NOT = { has_variable = crx_plot_mid }
+				}
+				set_variable = crx_plot_mid
+				if = {
+					limit = { is_player = yes }
+					trigger_event = { id = crxp.2 days = 1 }
+				}
+			}
+			# AI: raids when it gets serious
+			if = {
+				limit = {
+					is_player = no
+					var:crx_plot >= 60
+					NOT = { has_variable = crx_plot_raid_cd }
+				}
+				random = {
+					chance = 20
+					crx_plot_raid = yes
+				}
+			}
+		}
+	}
+}
+
+crx_plot_end = {
+	remove_variable = crx_plot
+	if = { limit = { has_variable = crx_plot_months } remove_variable = crx_plot_months }
+	if = { limit = { has_variable = crx_plot_climax } remove_variable = crx_plot_climax }
+	if = { limit = { has_variable = crx_plot_mid } remove_variable = crx_plot_mid }
+	if = { limit = { has_modifier = crx_conspiracy } remove_modifier = crx_conspiracy }
+	set_variable = { name = crx_plot_last value = var:crx_plot_kind days = 90 }
+	remove_variable = crx_plot_kind
+	set_variable = { name = crx_plot_cd days = 3650 }
+	if = {
+		limit = {
+			is_player = yes
+			has_variable = crx_rite_result
+		}
+		trigger_event = { id = crxp.5 days = 2 }
+	}
+}
+
+crx_plot_raid = {
+	change_variable = { name = crx_plot add = -30 }
+	set_variable = { name = crx_plot_raid_cd days = 365 }
+	capital = { add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = middle } }
+}
+
+crx_plot_infiltrate = {
+	add_treasury = crx_cost_mid_neg
+	set_variable = { name = crx_plot_infiltrated days = 730 }
+}
+
+# the rite: a miracle, a disaster or nothing at all
+crx_rite_miracle = {
+	every_scope_state = {
+		limit = { has_variable = crx_load }
+		change_variable = { name = crx_load add = -30 }
+	}
+	every_scope_state = {
+		limit = { has_variable = crx_frost }
+		change_variable = { name = crx_frost add = -30 }
+	}
+	every_scope_state = {
+		limit = { has_variable = crx_dry }
+		change_variable = { name = crx_dry add = -30 }
+	}
+	every_scope_state = {
+		limit = { has_variable = crx_lo }
+		change_variable = { name = crx_lo add = -30 }
+	}
+	capital = { add_modifier = { name = crx_miracle days = 730 } }
+	set_variable = { name = crx_rite_result value = 1 days = 90 }
+}
+crx_rite_disaster = {
+	capital = {
+		kill_population_percent_in_state = { percent = 0.003 }
+		crx_unequal_deaths = { HI = 0.002 LO = 0.001 }
+		add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } }
+		if = { limit = { has_modifier = crx_whispers } remove_modifier = crx_whispers }
+		add_modifier = { name = crx_whispers days = 365 multiplier = 3 }
+	}
+	set_variable = { name = crx_rite_result value = 2 days = 90 }
+}
+crx_rite_nothing = {
+	capital = { add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } } }
+	set_variable = { name = crx_rite_result value = 3 days = 90 }
+}
+
+crx_ruler_falls = {
+	if = {
+		limit = { exists = ruler }
+		ruler = { kill_character = yes }
+	}
+}
+
+# climax: resist (crx_plot_resolve) or let it happen / negotiate (crx_plot_yield)
+crx_plot_resolve = {
+	if = {
+		limit = { crx_plot_kind_is = { K = 1 } }
+		add_modifier = { name = crx_plot_aftermath days = 730 }
+		capital = { add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } strata = middle } }
+	}
+	else_if = {
+		limit = { crx_plot_kind_is = { K = 2 } }
+		random = {
+			chance = 25
+			crx_ruler_falls = yes
+		}
+		add_modifier = { name = crx_plot_aftermath days = 365 }
+	}
+	else_if = {
+		limit = { crx_plot_kind_is = { K = 3 } }
+		capital = {
+			kill_population_percent_in_state = { percent = 0.0005 }
+			add_devastation = 5
+		}
+		add_modifier = { name = crx_emergency_powers days = 730 }
+	}
+	else = {
+		random_list = {
+			15 = { crx_rite_miracle = yes }
+			15 = { crx_rite_disaster = yes }
+			70 = { crx_rite_nothing = yes }
+		}
+	}
+	crx_plot_end = yes
+}
+crx_plot_yield = {
+	if = {
+		limit = { crx_plot_kind_is = { K = 1 } }
+		add_modifier = { name = crx_plot_aftermath days = 365 }
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = middle }
+		}
+	}
+	else_if = {
+		limit = { crx_plot_kind_is = { K = 2 } }
+		random = {
+			chance = 50
+			crx_ruler_falls = yes
+		}
+	}
+	else_if = {
+		limit = { crx_plot_kind_is = { K = 3 } }
+		add_treasury = crx_cost_mid_neg
+		capital = { add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = lower } }
+	}
+	else = {
+		random_list = {
+			35 = { crx_rite_miracle = yes }
+			35 = { crx_rite_disaster = yes }
+			30 = { crx_rite_nothing = yes }
+		}
+	}
+	crx_plot_end = yes
+}
+
+# ---------------------------------------------------------------- visitors from beyond the sky (no scope)
+crx_vis_yearly = {
+	if = {
+		limit = {
+			crx_oth_fantasy_ok = yes
+			crx_window_ok = yes
+			crx_vis_free = yes
+		}
+		random = {
+			chance = crx_vis_start_chance
+			random_state = {
+				limit = {
+					exists = owner
+					state_population >= 100000
+				}
+				save_scope_as = crx_vis_target
+			}
+			crx_start_visitors = yes
+		}
+	}
+}
+
+# needs scope:crx_vis_target
+crx_start_visitors = {
+	if = {
+		limit = {
+			exists = scope:crx_vis_target
+			crx_vis_free = yes
+		}
+		set_global_variable = crx_vis_active
+		set_global_variable = { name = crx_vis_month value = 0 }
+		scope:crx_vis_target = {
+			set_variable = { name = crx_vis value = 40 }
+			set_global_variable = { name = crx_vis_landing value = THIS }
+		}
+		every_country = {
+			limit = { is_player = yes }
+			add_journal_entry = { type = je_crx_visitors }
+			trigger_event = { id = crxv.1 days = 1 }
+		}
+	}
+}
+
+crx_vis_global_monthly = {
+	change_global_variable = { name = crx_vis_month add = 1 }
+	if = {
+		limit = {
+			OR = {
+				global_var:crx_vis_month >= 36
+				AND = {
+					global_var:crx_vis_month >= 18
+					NOT = { any_state = { has_variable = crx_vis } }
+				}
+			}
+		}
+		crx_end_visitors = yes
+	}
+}
+
+crx_end_visitors = {
+	remove_global_variable = crx_vis_active
+	set_global_variable = { name = crx_vis_cd days = 10950 }
+	every_state = {
+		limit = { has_variable = crx_vis }
+		remove_variable = crx_vis
+		if = { limit = { has_modifier = crx_sky_lights } remove_modifier = crx_sky_lights }
+	}
+	every_country = {
+		limit = { is_player = yes }
+		trigger_event = { id = crxv.4 days = 1 }
+	}
+}
+
+# root = state with crx_vis
+crx_vis_monthly = {
+	change_variable = { name = crx_vis add = crx_vis_change }
+	if = {
+		limit = { var:crx_vis <= 0 }
+		remove_variable = crx_vis
+		if = { limit = { has_modifier = crx_sky_lights } remove_modifier = crx_sky_lights }
+	}
+	else = {
+		if = { limit = { var:crx_vis > 100 } set_variable = { name = crx_vis value = 100 } }
+		if = { limit = { has_modifier = crx_sky_lights } remove_modifier = crx_sky_lights }
+		add_modifier = { name = crx_sky_lights days = 35 multiplier = crx_vis_severity }
+		# people vanish from the fields at night
+		if = {
+			limit = { crx_vis_severity >= 5 }
+			random = {
+				chance = 15
+				kill_population_percent_in_state = { percent = 0.0005 }
+			}
+		}
+		random = {
+			chance = crx_vis_spread_chance
+			random_neighbouring_state = {
+				limit = {
+					exists = owner
+					NOT = { has_variable = crx_vis }
+				}
+				set_variable = { name = crx_vis value = 10 }
+			}
+		}
+	}
+}
+
+# buttons (root = country)
+crx_vis_study = {
+	set_variable = { name = crx_vis_studied days = 730 }
+	add_modifier = { name = crx_alien_science days = 730 }
+	random = {
+		chance = 25
+		random_scope_state = {
+			limit = { has_variable = crx_vis }
+			kill_population_percent_in_state = { percent = 0.002 }
+			add_devastation = 10
+		}
+	}
+}
+crx_vis_silence = {
+	set_variable = { name = crx_vis_silence days = 1095 }
+	every_scope_state = {
+		limit = { has_variable = crx_vis }
+		add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = middle }
+	}
+}

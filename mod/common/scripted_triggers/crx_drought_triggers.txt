@@ -1,0 +1,9 @@
+﻿# Crisis Mundial - the great drought: zones (root = state)
+
+# Ice and drought never come together: one climate crisis at a time (no scope)
+crx_climate_free = {
+	NOT = { has_global_variable = crx_storm_active }
+	NOT = { has_global_variable = crx_drought_active }
+	NOT = { has_global_variable = crx_climate_cd }
+	NOT = { has_global_variable = crx_climate_pending }
+}

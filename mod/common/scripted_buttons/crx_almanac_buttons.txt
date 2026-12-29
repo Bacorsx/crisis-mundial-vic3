@@ -1,0 +1,668 @@
+﻿# Crisis Mundial - the almanac of calamities: one button per setting shows its current value;
+# pressing it moves to the next value. Locked once the almanac is sealed.
+
+crx_alm_dis_0 = {
+	name = "crx_alm_dis_0"
+	desc = "crx_alm_dis_0_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = dis V = 0 }
+			NOT = { has_global_variable = crx_set_dis }
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = dis V = 1 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_dis_1 = {
+	name = "crx_alm_dis_1"
+	desc = "crx_alm_dis_1_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = dis V = 1 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = dis V = 2 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_dis_2 = {
+	name = "crx_alm_dis_2"
+	desc = "crx_alm_dis_2_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = dis V = 2 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = dis V = 3 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_dis_3 = {
+	name = "crx_alm_dis_3"
+	desc = "crx_alm_dis_3_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = dis V = 3 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = dis V = 0 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_clim_0 = {
+	name = "crx_alm_clim_0"
+	desc = "crx_alm_clim_0_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = clim V = 0 }
+			NOT = { has_global_variable = crx_set_clim }
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = clim V = 1 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_clim_1 = {
+	name = "crx_alm_clim_1"
+	desc = "crx_alm_clim_1_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = clim V = 1 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = clim V = 2 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_clim_2 = {
+	name = "crx_alm_clim_2"
+	desc = "crx_alm_clim_2_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = clim V = 2 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = clim V = 3 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_clim_3 = {
+	name = "crx_alm_clim_3"
+	desc = "crx_alm_clim_3_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = clim V = 3 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = clim V = 0 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_time_0 = {
+	name = "crx_alm_time_0"
+	desc = "crx_alm_time_0_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = time V = 0 }
+			NOT = { has_global_variable = crx_set_time }
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = time V = 1 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_time_1 = {
+	name = "crx_alm_time_1"
+	desc = "crx_alm_time_1_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = time V = 1 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = time V = 2 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_time_2 = {
+	name = "crx_alm_time_2"
+	desc = "crx_alm_time_2_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = time V = 2 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = time V = 3 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_time_3 = {
+	name = "crx_alm_time_3"
+	desc = "crx_alm_time_3_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = time V = 3 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = time V = 4 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_time_4 = {
+	name = "crx_alm_time_4"
+	desc = "crx_alm_time_4_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = time V = 4 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = time V = 0 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_freq_0 = {
+	name = "crx_alm_freq_0"
+	desc = "crx_alm_freq_0_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = freq V = 0 }
+			NOT = { has_global_variable = crx_set_freq }
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = freq V = 2 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_freq_1 = {
+	name = "crx_alm_freq_1"
+	desc = "crx_alm_freq_1_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = freq V = 1 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = freq V = 0 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_freq_2 = {
+	name = "crx_alm_freq_2"
+	desc = "crx_alm_freq_2_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = freq V = 2 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = freq V = 4 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_freq_3 = {
+	name = "crx_alm_freq_3"
+	desc = "crx_alm_freq_3_desc"
+	visible = {
+		crx_set_is = { S = freq V = 3 }
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = freq V = 1 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_freq_4 = {
+	name = "crx_alm_freq_4"
+	desc = "crx_alm_freq_4_desc"
+	visible = {
+		crx_set_is = { S = freq V = 4 }
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = freq V = 3 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_sev_0 = {
+	name = "crx_alm_sev_0"
+	desc = "crx_alm_sev_0_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = sev V = 0 }
+			NOT = { has_global_variable = crx_set_sev }
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = sev V = 2 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_sev_1 = {
+	name = "crx_alm_sev_1"
+	desc = "crx_alm_sev_1_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = sev V = 1 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = sev V = 0 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_sev_2 = {
+	name = "crx_alm_sev_2"
+	desc = "crx_alm_sev_2_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = sev V = 2 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = sev V = 4 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_sev_3 = {
+	name = "crx_alm_sev_3"
+	desc = "crx_alm_sev_3_desc"
+	visible = {
+		crx_set_is = { S = sev V = 3 }
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = sev V = 1 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_sev_4 = {
+	name = "crx_alm_sev_4"
+	desc = "crx_alm_sev_4_desc"
+	visible = {
+		crx_set_is = { S = sev V = 4 }
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = sev V = 3 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_omen_0 = {
+	name = "crx_alm_omen_0"
+	desc = "crx_alm_omen_0_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = omen V = 0 }
+			NOT = { has_global_variable = crx_set_omen }
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = omen V = 1 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_omen_1 = {
+	name = "crx_alm_omen_1"
+	desc = "crx_alm_omen_1_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = omen V = 1 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = omen V = 0 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_collapse_0 = {
+	name = "crx_alm_collapse_0"
+	desc = "crx_alm_collapse_0_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = collapse V = 0 }
+			NOT = { has_global_variable = crx_set_collapse }
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = collapse V = 1 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_collapse_1 = {
+	name = "crx_alm_collapse_1"
+	desc = "crx_alm_collapse_1_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = collapse V = 1 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = collapse V = 0 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_tec_0 = {
+	name = "crx_alm_tec_0"
+	desc = "crx_alm_tec_0_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = tec V = 0 }
+			NOT = { has_global_variable = crx_set_tec }
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = tec V = 1 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_tec_1 = {
+	name = "crx_alm_tec_1"
+	desc = "crx_alm_tec_1_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = tec V = 1 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = tec V = 2 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_tec_2 = {
+	name = "crx_alm_tec_2"
+	desc = "crx_alm_tec_2_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = tec V = 2 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = tec V = 3 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_tec_3 = {
+	name = "crx_alm_tec_3"
+	desc = "crx_alm_tec_3_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = tec V = 3 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = tec V = 0 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_oth_0 = {
+	name = "crx_alm_oth_0"
+	desc = "crx_alm_oth_0_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = oth V = 0 }
+			NOT = { has_global_variable = crx_set_oth }
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = oth V = 1 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_oth_1 = {
+	name = "crx_alm_oth_1"
+	desc = "crx_alm_oth_1_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = oth V = 1 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = oth V = 2 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_oth_2 = {
+	name = "crx_alm_oth_2"
+	desc = "crx_alm_oth_2_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = oth V = 2 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = oth V = 3 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_oth_3 = {
+	name = "crx_alm_oth_3"
+	desc = "crx_alm_oth_3_desc"
+	visible = {
+		OR = {
+			crx_set_is = { S = oth V = 3 }
+			always = no
+		}
+	}
+	possible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		crx_cycle_setting = { S = oth V = 0 }
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_alm_seal = {
+	name = "crx_alm_seal"
+	desc = "crx_alm_seal_desc"
+	visible = {
+		NOT = { has_global_variable = crx_settings_done }
+	}
+	effect = {
+		crx_settings_init = yes
+		set_global_variable = crx_settings_done
+	}
+	ai_chance = { value = 0 }
+}

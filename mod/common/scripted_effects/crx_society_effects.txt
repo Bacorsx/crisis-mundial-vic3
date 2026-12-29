@@ -1,0 +1,118 @@
+﻿# Crisis Mundial - society: who dies first (root = state)
+# Called after every death roll of a crisis. HI and LO are extra fractions of the targeted group.
+
+crx_unequal_deaths = {
+	# the poor: tax, welfare, health, land and labour laws
+	if = {
+		limit = { owner = { crx_class_harm >= 4 } }
+		kill_population_percent_in_state = { percent = $HI$ strata = lower }
+		random = {
+			chance = 15
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = lower }
+		}
+	}
+	else_if = {
+		limit = { owner = { crx_class_harm >= 2 } }
+		kill_population_percent_in_state = { percent = $LO$ strata = lower }
+	}
+	# the excluded: citizenship, religion and caste laws (one shunned community per month)
+	if = {
+		limit = {
+			owner = { crx_exclusion_harm >= 3 }
+			any_scope_pop = { crx_excluded_pop = yes }
+		}
+		random_scope_pop = {
+			limit = { crx_excluded_pop = yes }
+			culture = { save_scope_as = crx_victim }
+			state = {
+				kill_population_percent_in_state = { percent = $HI$ culture = scope:crx_victim }
+				random = {
+					chance = 20
+					add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } culture = scope:crx_victim }
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			owner = { crx_exclusion_harm >= 1 }
+			any_scope_pop = { crx_excluded_pop = yes }
+		}
+		random_scope_pop = {
+			limit = { crx_excluded_pop = yes }
+			culture = { save_scope_as = crx_victim }
+			state = {
+				kill_population_percent_in_state = { percent = $LO$ culture = scope:crx_victim }
+			}
+		}
+	}
+	# the enslaved
+	if = {
+		limit = {
+			owner = { crx_slavery_harm >= 1 }
+			pop_type_percent_state = { target = pop_type:slaves value >= 0.02 }
+		}
+		kill_population_percent_in_state = { percent = $LO$ pop_type = slaves }
+	}
+	# the country notices who is dying (once every five years)
+	owner = {
+		if = {
+			limit = {
+				is_player = yes
+				NOT = { has_variable = crx_unequal_told }
+				OR = {
+					crx_class_harm >= 4
+					crx_exclusion_harm >= 3
+					crx_slavery_harm >= 2
+				}
+			}
+			set_variable = { name = crx_unequal_told days = 1825 }
+			trigger_event = { id = crxc.5 days = 1 }
+		}
+	}
+}
+
+# an outbreak found in a rich country often began in a poorer neighbour (root = none)
+crx_origin_to_poor = {
+	if = {
+		limit = { exists = scope:crx_new_origin }
+		scope:crx_new_origin = {
+			owner = { save_scope_as = crx_rich_origin }
+		}
+		if = {
+			limit = {
+				scope:crx_rich_origin = { crx_poor_country = no }
+				any_state = {
+					crx_origin_ok = yes
+					owner = {
+						crx_poor_country = yes
+						is_adjacent_to_country = scope:crx_rich_origin
+					}
+				}
+			}
+			random = {
+				chance = 50
+				random_state = {
+					limit = {
+						crx_origin_ok = yes
+						owner = {
+							crx_poor_country = yes
+							is_adjacent_to_country = scope:crx_rich_origin
+						}
+					}
+					save_scope_as = crx_new_origin
+				}
+			}
+		}
+	}
+}
+
+# event crxc.5, first option
+crx_enact_care_for_all = {
+	set_variable = { name = crx_care_for_all days = 1095 }
+	add_treasury = crx_cost_big_neg
+	every_scope_state = {
+		limit = { is_incorporated = yes }
+		add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = lower }
+	}
+}

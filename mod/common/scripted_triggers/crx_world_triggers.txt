@@ -1,0 +1,14 @@
+﻿# Crisis Mundial - which world this game is played in (set once at the start, see crx_detect_world)
+# 0 Earth (base game and Earth-map mods), 1 Anbennar, 2 Realms of Exether, 3 Manaflow, 4 The New Order, 5 Atlantropa
+crx_world_is = {
+	has_global_variable = crx_world
+	global_var:crx_world = $W$
+}
+
+# a world that is not Earth: its own regions, no Earth continents
+crx_world_fantasy = {
+	OR = {
+		crx_world_is = { W = 1 }
+		crx_world_is = { W = 2 }
+	}
+}

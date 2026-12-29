@@ -1,0 +1,19 @@
+﻿# Crisis Mundial - brutal war. Only adds to the base-game monthly country pulse.
+
+on_monthly_pulse_country = {
+	on_actions = { crx_war_monthly }
+}
+
+crx_war_monthly = {
+	trigger = {
+		crx_war_on = yes
+		OR = {
+			is_at_war = yes
+			has_variable = crx_war_active
+			has_variable = crx_war_months
+		}
+	}
+	effect = {
+		crx_war_country_monthly = yes
+	}
+}

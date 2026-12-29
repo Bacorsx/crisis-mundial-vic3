@@ -1,0 +1,141 @@
+﻿namespace = crxg
+
+# Crisis Mundial - the earth and the sky
+
+# crxg.1 it struck us
+crxg.1 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crxg.1.t_tsunami trigger = { global_var:crx_geo_kind = 1 has_global_variable = crx_geo_tsunami } }
+			triggered_desc = { desc = crxg.1.t_1 trigger = { global_var:crx_geo_kind = 1 } }
+			triggered_desc = { desc = crxg.1.t_great trigger = { global_var:crx_geo_kind = 2 has_global_variable = crx_geo_great } }
+			triggered_desc = { desc = crxg.1.t_2 trigger = { global_var:crx_geo_kind = 2 } }
+			desc = crxg.1.t_3
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxg.1.d_tsunami trigger = { global_var:crx_geo_kind = 1 has_global_variable = crx_geo_tsunami } }
+			triggered_desc = { desc = crxg.1.d_1 trigger = { global_var:crx_geo_kind = 1 } }
+			triggered_desc = { desc = crxg.1.d_great trigger = { global_var:crx_geo_kind = 2 has_global_variable = crx_geo_great } }
+			triggered_desc = { desc = crxg.1.d_2 trigger = { global_var:crx_geo_kind = 2 } }
+			desc = crxg.1.d_3
+		}
+	}
+	flavor = crxg.1.f
+	event_image = { trigger = { global_var:crx_geo_kind = 1 has_global_variable = crx_geo_tsunami } texture = "gfx/event_pictures/crx_tsunami.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 1 NOT = { has_global_variable = crx_geo_tsunami } crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_earthquake.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 1 NOT = { has_global_variable = crx_geo_tsunami } crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_earthquake.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 1 NOT = { has_global_variable = crx_geo_tsunami } crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_earthquake.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 1 NOT = { has_global_variable = crx_geo_tsunami } crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_earthquake.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 1 NOT = { has_global_variable = crx_geo_tsunami } NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } } } texture = "gfx/event_pictures/crx_earthquake.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 2 has_global_variable = crx_geo_great crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_great_eruption.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 2 has_global_variable = crx_geo_great crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_great_eruption.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 2 has_global_variable = crx_geo_great crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_great_eruption.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 2 has_global_variable = crx_geo_great crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_great_eruption.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 2 has_global_variable = crx_geo_great NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } } } texture = "gfx/event_pictures/crx_great_eruption.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 2 NOT = { has_global_variable = crx_geo_great } } texture = "gfx/event_pictures/crx_eruption.dds" }
+	event_image = { trigger = { NOR = { global_var:crx_geo_kind = 1 global_var:crx_geo_kind = 2 } } texture = "gfx/event_pictures/crx_meteor.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	duration = 3
+
+	immediate = {
+		global_var:crx_geo_state = { save_scope_as = crx_geo_state }
+	}
+
+	option = {
+		name = crxg.1.a
+		default_option = yes
+		crx_geo_rebuild = yes
+	}
+	option = {
+		name = crxg.1.b
+		scope:crx_geo_state ?= {
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = lower }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = upper }
+		}
+	}
+}
+
+# crxg.5 news from abroad
+crxg.5 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crxg.5.t_tsunami trigger = { global_var:crx_geo_kind = 1 has_global_variable = crx_geo_tsunami } }
+			triggered_desc = { desc = crxg.5.t_1 trigger = { global_var:crx_geo_kind = 1 } }
+			triggered_desc = { desc = crxg.5.t_great trigger = { global_var:crx_geo_kind = 2 has_global_variable = crx_geo_great } }
+			triggered_desc = { desc = crxg.5.t_2 trigger = { global_var:crx_geo_kind = 2 } }
+			desc = crxg.5.t_3
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxg.5.d_tsunami trigger = { global_var:crx_geo_kind = 1 has_global_variable = crx_geo_tsunami } }
+			triggered_desc = { desc = crxg.5.d_1_w_tno trigger = { global_var:crx_geo_kind = 1 crx_world_is = { W = 4 } } }
+			triggered_desc = { desc = crxg.5.d_1 trigger = { global_var:crx_geo_kind = 1 } }
+			triggered_desc = { desc = crxg.5.d_great trigger = { global_var:crx_geo_kind = 2 has_global_variable = crx_geo_great } }
+			triggered_desc = { desc = crxg.5.d_2 trigger = { global_var:crx_geo_kind = 2 } }
+			desc = crxg.5.d_3
+		}
+	}
+	flavor = crxg.5.f
+	event_image = { trigger = { global_var:crx_geo_kind = 1 has_global_variable = crx_geo_tsunami } texture = "gfx/event_pictures/crx_tsunami.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 1 NOT = { has_global_variable = crx_geo_tsunami } crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_earthquake.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 1 NOT = { has_global_variable = crx_geo_tsunami } crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_earthquake.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 1 NOT = { has_global_variable = crx_geo_tsunami } crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_earthquake.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 1 NOT = { has_global_variable = crx_geo_tsunami } crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_earthquake.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 1 NOT = { has_global_variable = crx_geo_tsunami } NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } } } texture = "gfx/event_pictures/crx_earthquake.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 2 has_global_variable = crx_geo_great crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_great_eruption.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 2 has_global_variable = crx_geo_great crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_great_eruption.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 2 has_global_variable = crx_geo_great crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_great_eruption.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 2 has_global_variable = crx_geo_great crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_great_eruption.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 2 has_global_variable = crx_geo_great NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } } } texture = "gfx/event_pictures/crx_great_eruption.dds" }
+	event_image = { trigger = { global_var:crx_geo_kind = 2 NOT = { has_global_variable = crx_geo_great } } texture = "gfx/event_pictures/crx_eruption.dds" }
+	event_image = { trigger = { NOR = { global_var:crx_geo_kind = 1 global_var:crx_geo_kind = 2 } } texture = "gfx/event_pictures/crx_meteor.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	duration = 3
+
+	immediate = {
+		global_var:crx_geo_state = { save_scope_as = crx_geo_state }
+	}
+
+	option = {
+		name = crxg.5.a
+		default_option = yes
+	}
+	option = {
+		name = crxg.5.b
+		trigger = { NOT = { has_modifier = crx_sent_relief } }
+		add_treasury = crx_cost_small_neg
+		add_modifier = { name = crx_sent_relief days = 730 }
+	}
+}
+
+# crxg.3 a year without summer
+crxg.3 = {
+	type = country_event
+	title = crxg.3.t
+	desc = crxg.3.d
+	flavor = crxg.3.f
+	event_image = { texture = "gfx/event_pictures/crx_no_summer.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	duration = 3
+
+	option = {
+		name = crxg.3.a
+		default_option = yes
+		add_treasury = crx_cost_small_neg
+		add_modifier = { name = crx_grain_rationing days = 365 }
+	}
+	# buy grain abroad: dear, but nobody starves
+	option = {
+		name = crxg.3.b
+		add_treasury = crx_cost_big_neg
+		add_modifier = { name = crx_grain_bought days = 365 multiplier = crx_relief_power }
+	}
+}

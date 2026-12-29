@@ -1,0 +1,232 @@
+﻿# Crisis Mundial - people: warmth, the role of each kind of pop, depopulation.
+# Only vanilla pop types and goods are named; pops or goods added by other mods
+# are simply not counted, so the mod works with them without patches.
+
+# ---------------------------------------------------------------- warmth (root = state)
+# How badly the people here lack coats, fuel and food. Negative = well provided.
+# Read from local prices: when clothes, coal or bread are dear, the poor go without.
+crx_warmth_gap = {
+	value = 0
+	# coats
+	sg:clothes = {
+		if = { limit = { state_goods_pricier > 0.25 } add = 1 }
+		if = { limit = { state_goods_pricier > 0.6 } add = 1 }
+		if = { limit = { state_goods_cheaper > 0.2 } subtract = 1 }
+	}
+	# fur and fine coats keep the rich alive, and some of their servants
+	sg:luxury_clothes = {
+		if = { limit = { state_goods_pricier > 0.5 } add = 0.5 }
+	}
+	# fuel
+	sg:coal = {
+		# no coal to be had at any price
+		if = { limit = { state_goods_has_local_goods_shortage = yes } add = 1 }
+		if = { limit = { state_goods_pricier > 0.3 } add = 1 }
+		if = { limit = { state_goods_cheaper > 0.2 } subtract = 1 }
+	}
+	sg:wood = {
+		if = { limit = { state_goods_pricier > 0.3 } add = 1 }
+	}
+	# food: a hungry body does not keep warm
+	sg:grain = {
+		if = { limit = { state_goods_pricier > 0.3 } add = 1 }
+		if = { limit = { state_goods_cheaper > 0.2 } subtract = 1 }
+	}
+	sg:groceries = {
+		if = { limit = { state_goods_pricier > 0.3 } add = 0.5 }
+	}
+	if = { limit = { average_sol < 10 } add = 1 }
+	else_if = { limit = { average_sol >= 20 } subtract = 1 }
+	min = -4
+	max = 7
+}
+
+# multiplier of crx_cold_exposure (only when the gap is positive)
+crx_warmth_gap_pos = {
+	value = crx_warmth_gap
+	round = yes
+	min = 0
+}
+
+# multiplier of crx_well_provided (only when the gap is negative)
+crx_warmth_gap_neg = {
+	value = crx_warmth_gap
+	multiply = -1
+	round = yes
+	min = 0
+}
+
+# frost + lack of warmth: picks the death tier of the storm
+crx_cold_score = {
+	value = crx_frost_severity
+	add = crx_warmth_gap
+	add = crx_frailty_deaths
+	min = 0
+}
+
+# ---------------------------------------------------------------- pops and the fever (root = infected state)
+# Added to crx_load_change. Each kind of pop helps or hurts.
+crx_pop_load_change = {
+	value = 0
+	# crowded workshops and tenements
+	if = { limit = { pop_type_percent_state = { target = pop_type:laborers value >= 0.3 } } add = 1 }
+	if = { limit = { pop_type_percent_state = { target = pop_type:machinists value >= 0.08 } } add = 0.5 }
+	# slave quarters: no care, no rest
+	if = { limit = { pop_type_percent_state = { target = pop_type:slaves value >= 0.1 } } add = 1.5 }
+	# markets and shops pass it hand to hand
+	if = { limit = { pop_type_percent_state = { target = pop_type:shopkeepers value >= 0.05 } } add = 0.5 }
+	# crowded churches spread it; the clergy also nurses the sick
+	if = { limit = { pop_type_percent_state = { target = pop_type:clergymen value >= 0.03 } } add = 0.5 }
+	# doctors and scientists
+	if = { limit = { pop_type_percent_state = { target = pop_type:academics value >= 0.01 } } subtract = 1 }
+	# clerks who count the sick and enforce the rules
+	if = { limit = { pop_type_percent_state = { target = pop_type:bureaucrats value >= 0.02 } } subtract = 0.5 }
+	# scattered villages
+	if = { limit = { pop_type_percent_state = { target = pop_type:peasants value >= 0.5 } } subtract = 1 }
+	# soldiers: guard the cordon under quarantine, spread it from the barracks otherwise
+	if = {
+		limit = { pop_type_percent_state = { target = pop_type:soldiers value >= 0.03 } }
+		if = {
+			limit = { owner = { has_modifier = crx_quarantine } }
+			subtract = 1
+		}
+		else = { add = 0.5 }
+	}
+}
+
+# ---------------------------------------------------------------- pops and the storm
+# Extra heat in a frozen state (root = state): those who keep boilers, mines and lines working.
+crx_pop_heat = {
+	value = 0
+	if = { limit = { pop_type_percent_state = { target = pop_type:machinists value >= 0.03 } } add = 1 }
+	if = { limit = { pop_type_percent_state = { target = pop_type:engineers value >= 0.005 } } add = 1 }
+	# great estates hoard the firewood
+	if = { limit = { pop_type_percent_state = { target = pop_type:aristocrats value >= 0.03 } } subtract = 0.5 }
+}
+
+# Hope and discontent by the people of the country (root = country)
+crx_pop_hope_change = {
+	value = 0
+	# priests and pastors keep the people going
+	if = { limit = { pop_type_percent_country = { target = pop_type:clergymen value >= 0.03 } } add = 1 }
+	# scholars who explain the storm
+	if = { limit = { pop_type_percent_country = { target = pop_type:academics value >= 0.01 } } add = 0.5 }
+	# officers who keep order under the guard law
+	if = {
+		limit = {
+			has_variable = crx_law_guard
+			pop_type_percent_country = { target = pop_type:officers value >= 0.005 }
+		}
+		add = 0.5
+	}
+}
+
+crx_pop_discontent_change = {
+	value = 0
+	# workers forced into the cold
+	if = {
+		limit = {
+			has_variable = crx_law_shifts
+			pop_type_percent_country = { target = pop_type:laborers value >= 0.2 }
+		}
+		add = 1
+	}
+	# the rich and the shopkeepers hate rationing (black market)
+	if = {
+		limit = {
+			has_variable = crx_law_rationing
+			OR = {
+				pop_type_percent_country = { target = pop_type:aristocrats value >= 0.02 }
+				pop_type_percent_country = { target = pop_type:shopkeepers value >= 0.05 }
+			}
+		}
+		add = 1
+	}
+	# the peasants live off their own fields and complain less
+	if = { limit = { pop_type_percent_country = { target = pop_type:peasants value >= 0.5 } } subtract = 0.5 }
+	# a poor country with many slaves: revolts
+	if = { limit = { pop_type_percent_country = { target = pop_type:slaves value >= 0.1 } } add = 1 }
+}
+
+# ---------------------------------------------------------------- depopulation
+# Share of the population left since the first crisis started (root = country or state)
+crx_pop_left = {
+	value = 1
+	if = {
+		limit = { has_variable = crx_pop_base var:crx_pop_base > 0 }
+		value = total_population
+		divide = var:crx_pop_base
+	}
+}
+
+crx_state_pop_left = {
+	value = 1
+	if = {
+		limit = { has_variable = crx_pop_base var:crx_pop_base > 0 }
+		value = state_population
+		divide = var:crx_pop_base
+	}
+}
+
+# share of the economy left since before the first crisis (root = country)
+crx_gdp_left = {
+	value = 1
+	if = {
+		limit = { has_variable = crx_gdp_base var:crx_gdp_base > 0 }
+		value = gdp
+		divide = var:crx_gdp_base
+	}
+}
+
+# how heavy a fallen nation is to take in (root = the fallen nation): more land and fewer people = heavier
+crx_absorb_weight = {
+	value = 0
+	every_scope_state = { add = 0.5 }
+	multiply = {
+		value = 1.5
+		subtract = crx_pop_left
+	}
+	min = 1
+}
+
+# how ruined one absorbed state is (root = state, before the annexation): an empty state is a burden, not a prize
+crx_ruin_weight = {
+	value = 2
+	subtract = crx_state_pop_left
+	min = 1
+	max = 2
+}
+
+# root = absorber, during crx_absorb_nation
+crx_absorb_w_value = {
+	value = 1
+	if = { limit = { has_variable = crx_absorb_w } value = var:crx_absorb_w }
+}
+crx_absorb_cost_neg = {
+	value = crx_cost_big_neg
+	multiply = crx_absorb_w_value
+	multiply = 0.5
+}
+crx_absorb_infamy = {
+	value = crx_absorb_w_value
+	multiply = 3
+}
+crx_absorb_relations = {
+	value = scope:crx_taker.crx_absorb_w_value
+	multiply = -6
+}
+
+# migration restrictiveness of a country, from its laws (base game or mods): 0 open, 60 controls, 101 closed
+crx_migration_restrict = {
+	value = modifier:country_migration_restrictiveness_add
+}
+
+# share of the people of each source state who flee to one receiver: more from the border, less from far away
+# (root = pop of the fallen nation, scope:crx_receiver)
+crx_survivor_share = {
+	value = 0.02
+	if = {
+		limit = { scope:crx_receiver = { crx_survivors_near = yes } }
+		value = 0.04
+	}
+}

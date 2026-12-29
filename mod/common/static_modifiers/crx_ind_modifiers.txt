@@ -1,0 +1,55 @@
+﻿# Crisis Mundial - social cost of industrialisation. State modifiers are renewed every year.
+
+# pressure 30+: overcrowded slums
+crx_ind_slums = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_mortality_mult = 0.1
+	state_standard_of_living_add = -0.5
+	state_radicals_and_loyalists_from_sol_change_mult = 0.03
+}
+
+# pressure 60+: labour conflict
+crx_ind_unrest = {
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	state_mortality_mult = 0.15
+	state_standard_of_living_add = -1
+	building_throughput_add = -0.05
+	state_radicals_and_loyalists_from_sol_change_mult = 0.06
+}
+
+# country: the construction boom overheats prices and rents
+crx_ind_overheat = {
+	icon = gfx/interface/icons/event_icons/event_industry.dds
+	country_construction_goods_cost_mult = 0.1
+	state_standard_of_living_add = -0.3
+	state_radicals_and_loyalists_from_sol_change_mult = 0.03
+}
+
+# event choices
+crx_ind_wages = {
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	state_standard_of_living_add = 1
+	building_throughput_add = -0.03
+}
+crx_ind_strike = {
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	building_throughput_add = -0.12
+}
+crx_ind_sanitation = {
+	icon = gfx/interface/icons/event_icons/event_default.dds
+	state_mortality_mult = -0.15
+	state_standard_of_living_add = 0.5
+}
+crx_ind_inspectors = {
+	icon = gfx/interface/icons/event_icons/event_industry.dds
+	building_throughput_add = -0.02
+}
+crx_ind_cooled = {
+	icon = gfx/interface/icons/event_icons/event_industry.dds
+	state_construction_mult = -0.15
+}
+crx_ind_full_steam = {
+	icon = gfx/interface/icons/event_icons/event_industry.dds
+	country_prestige_mult = 0.05
+	state_radicals_and_loyalists_from_sol_change_mult = 0.03
+}

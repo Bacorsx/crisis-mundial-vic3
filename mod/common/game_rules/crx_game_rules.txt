@@ -1,0 +1,103 @@
+﻿# Crisis Mundial: game rules
+crx_pandemic_rule = {
+	default = crx_pandemic_normal
+
+	crx_pandemic_off = {
+	}
+
+	crx_pandemic_normal = {
+	}
+
+	crx_pandemic_severe = {
+	}
+
+	crx_pandemic_early = {
+	}
+
+	# for testing: starts on the first month of the game
+	crx_pandemic_test = {
+	}
+}
+
+crx_storm_rule = {
+	default = crx_storm_normal
+
+	crx_storm_off = {
+	}
+
+	crx_storm_normal = {
+	}
+
+	# for testing: the storm begins in the first month of the game
+	crx_storm_test = {
+	}
+}
+crx_drought_rule = {
+	default = crx_drought_normal
+	crx_drought_off = {
+	}
+	crx_drought_normal = {
+	}
+	# for testing: the drought begins in the first month (if no storm is active)
+	crx_drought_test = {
+	}
+}
+# balance of power: the great powers close ranks against a player who dominates the world
+crx_coalition_rule = {
+	default = crx_coalition_normal
+	crx_coalition_off = {
+	}
+	crx_coalition_normal = {
+	}
+	crx_coalition_hard = {
+	}
+	crx_coalition_brutal = {
+	}
+	# for testing: no grace period and +50 threat
+	crx_coalition_test = {
+	}
+}
+# brutal war: deadlier battles, long wars wear the country down, ravaged states starve
+crx_war_rule = {
+	default = crx_war_normal
+	crx_war_off = {
+	}
+	crx_war_normal = {
+	}
+	crx_war_hard = {
+	}
+	crx_war_brutal = {
+	}
+	# for testing: wear-down stages after 1, 2 and 3 months of war
+	crx_war_test = {
+	}
+}
+# social cost of industrialisation: fast industrial growth breeds slums, strikes and riots
+crx_ind_rule = {
+	default = crx_ind_normal
+	crx_ind_off = {
+	}
+	crx_ind_normal = {
+	}
+	crx_ind_hard = {
+	}
+	crx_ind_brutal = {
+	}
+	# for testing: every new factory level weighs a lot and nothing relieves the pressure
+	crx_ind_test = {
+	}
+}
+
+# which world: found by itself; Atlantropa cannot be told apart from Earth by script, so it is chosen here
+crx_world_rule = {
+	default = crx_world_auto
+
+	crx_world_auto = {
+	}
+
+	crx_world_earth = {
+	}
+
+	crx_world_atlantropa = {
+	}
+}

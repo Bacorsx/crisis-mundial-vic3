@@ -1,0 +1,255 @@
+﻿# Crisis Mundial - technology and the crises
+# Tiers by technologies researched: 1 = 25, 2 = 50, 3 = 75, 4 = 100, 5 = 125, 6 = 150,
+# 7 = 178 (the whole base-game tree), 8 = 200, 9 = 225. Tiers 8-9 can only be reached with mods
+# that add technologies: more knowledge, new dangers.
+
+crx_tech_lead_calc = {
+	value = 0
+	if = { limit = { any_country = { techs_researched >= 25 } } value = 1 }
+	if = { limit = { any_country = { techs_researched >= 50 } } value = 2 }
+	if = { limit = { any_country = { techs_researched >= 75 } } value = 3 }
+	if = { limit = { any_country = { techs_researched >= 100 } } value = 4 }
+	if = { limit = { any_country = { techs_researched >= 125 } } value = 5 }
+	if = { limit = { any_country = { techs_researched >= 150 } } value = 6 }
+	if = { limit = { any_country = { techs_researched >= 178 } } value = 7 }
+	if = { limit = { any_country = { techs_researched >= 200 } } value = 8 }
+	if = { limit = { any_country = { techs_researched >= 225 } } value = 9 }
+}
+
+crx_tech_world_calc = {
+	value = 0
+	if = { limit = { any_country = { count >= 15 techs_researched >= 25 } } value = 1 }
+	if = { limit = { any_country = { count >= 15 techs_researched >= 50 } } value = 2 }
+	if = { limit = { any_country = { count >= 15 techs_researched >= 75 } } value = 3 }
+	if = { limit = { any_country = { count >= 15 techs_researched >= 100 } } value = 4 }
+	if = { limit = { any_country = { count >= 15 techs_researched >= 125 } } value = 5 }
+	if = { limit = { any_country = { count >= 15 techs_researched >= 150 } } value = 6 }
+	if = { limit = { any_country = { count >= 15 techs_researched >= 178 } } value = 7 }
+	if = { limit = { any_country = { count >= 15 techs_researched >= 200 } } value = 8 }
+	if = { limit = { any_country = { count >= 15 techs_researched >= 225 } } value = 9 }
+}
+
+# science of the world: speeds up (or slows) every vaccine. 0.6 in 1836, up to 1.5
+crx_science_factor = {
+	value = 0.6
+	if = {
+		limit = { has_global_variable = crx_tech_world }
+		add = {
+			value = global_var:crx_tech_world
+			multiply = 0.12
+		}
+	}
+	max = 1.5
+}
+
+# pressure from what is happening in the world and in other mods (no scope)
+crx_mod_pressure = {
+	value = 0
+	# Victoria Undead: the dead walk; the living get sick more easily
+	if = { limit = { has_global_variable = zombie_started_var } add = 2 }
+	# Tech & Res or Vic3TimelineExtended: a warming world
+	if = { limit = { crx_warming_high = yes } add = 1 }
+	# technologies beyond the base-game tree (from mods)
+	if = {
+		limit = {
+			has_global_variable = crx_tech_lead
+			global_var:crx_tech_lead >= 8
+		}
+		add = {
+			value = global_var:crx_tech_lead
+			subtract = 7
+			multiply = 2
+		}
+	}
+	# open door for other mods: set_global_variable = { name = crx_ext_pressure value = X }
+	if = {
+		limit = { has_global_variable = crx_ext_pressure }
+		add = global_var:crx_ext_pressure
+	}
+	max = 15
+}
+
+# --- yearly chance (0-100) of a technological crisis (no scope) ---
+crx_tech_start_chance = {
+	value = 2
+	# the further ahead the most advanced country, the more can go wrong
+	if = {
+		limit = { has_global_variable = crx_tech_lead }
+		add = {
+			value = global_var:crx_tech_lead
+			subtract = 2
+			min = 0
+		}
+	}
+	add = crx_mod_pressure
+	max = 20
+	multiply = crx_freq_mult
+	multiply = crx_era_mult
+	if = {
+		limit = {
+			crx_window_closing = yes
+			NOT = { has_global_variable = crx_tech_in_window }
+		}
+		value = 50
+	}
+}
+
+# --- power by month (no scope) ---
+crx_tech_power_calc = {
+	value = 1
+	if = { limit = { global_var:crx_tech_month >= 4 } value = 2 }
+	if = { limit = { global_var:crx_tech_month >= 12 } value = 3 }
+	if = { limit = { global_var:crx_tech_month >= 24 } value = 2 }
+	if = { limit = { global_var:crx_tech_month >= 32 } value = 1 }
+}
+
+# --- the crash: monthly change of crx_crash (root = country) ---
+crx_crash_change = {
+	value = global_var:crx_tech_power
+	multiply = 2
+	# exposed: speculation and free markets
+	if = { limit = { has_technology_researched = mutual_funds } add = 1 }
+	if = { limit = { has_technology_researched = investment_banks } add = 1 }
+	if = { limit = { has_technology_researched = modern_financial_instruments } add = 1 }
+	if = { limit = { has_law = law_type:law_laissez_faire } add = 1 }
+	if = { limit = { has_law = law_type:law_free_trade } add = 1 }
+	# protected: central banks, sound money, planning, closed borders
+	if = { limit = { has_technology_researched = central_banking } subtract = 1.5 }
+	if = { limit = { has_technology_researched = international_exchange_standards } subtract = 1 }
+	if = { limit = { has_technology_researched = macroeconomics } subtract = 2 }
+	if = { limit = { has_law = law_type:law_command_economy } subtract = 2 }
+	if = { limit = { has_law = law_type:law_isolationism } subtract = 2 }
+	if = { limit = { has_institution = institution_social_security } subtract = 1 }
+	if = { limit = { has_variable = crx_law_rescue } subtract = 3 }
+	# bankers and clerks: the panic lives in the cities
+	if = { limit = { pop_type_percent_country = { target = pop_type:capitalists value >= 0.01 } } add = 0.5 }
+	if = { limit = { pop_type_percent_country = { target = pop_type:peasants value >= 0.5 } } subtract = 1 }
+	if = { limit = { has_global_variable = crx_tech_recovery } subtract = 8 }
+}
+
+crx_crash_spread_chance = {
+	value = var:crx_crash
+	divide = 4
+	max = 25
+}
+
+# --- fog and sparks: monthly change of crx_tc (root = state) ---
+crx_tc_change = {
+	value = global_var:crx_tech_power
+	multiply = 2
+	add = crx_intensity_add
+	if = {
+		limit = { global_var:crx_tech_kind = 2 }
+		if = { limit = { has_building = building_coal_mine } add = 2 }
+		if = { limit = { has_building = building_steel_mill } add = 1 }
+		add = {
+			value = state_urbanization_rate
+			multiply = 3
+		}
+		owner = {
+			if = { limit = { has_technology_researched = electrical_generation } subtract = 1 }
+			if = { limit = { has_technology_researched = modern_sewerage } subtract = 1 }
+			if = { limit = { has_technology_researched = urban_planning } subtract = 1 }
+		}
+		# the fog sits on cold, still air
+		if = { limit = { has_variable = crx_frost } add = 2 }
+	}
+	# the chemical cloud: plants and crowded cities; regulation and modern sewers contain it
+	else_if = {
+		limit = { global_var:crx_tech_kind = 4 }
+		if = { limit = { has_building = building_chemical_plant } add = 2 }
+		add = {
+			value = state_urbanization_rate
+			multiply = 2
+		}
+		owner = {
+			if = { limit = { has_technology_researched = modern_sewerage } subtract = 1 }
+			if = { limit = { has_technology_researched = pharmaceuticals } subtract = 1 }
+			if = { limit = { institution_investment_level = { institution = institution_workplace_safety value >= 3 } } subtract = 2 }
+		}
+		if = { limit = { has_variable = crx_dry } add = 1 }
+	}
+	# the great blackout: the more a state lives on the grid, the harder it falls
+	else_if = {
+		limit = { global_var:crx_tech_kind = 5 }
+		if = { limit = { has_building = building_power_plant } add = 2 }
+		if = { limit = { has_variable = crx_frost } add = 2 }
+		owner = {
+			if = { limit = { has_technology_researched = arc_welding } subtract = 1 }
+			if = { limit = { has_technology_researched = oil_turbine } subtract = 1 }
+		}
+		if = { limit = { pop_type_percent_state = { target = pop_type:engineers value >= 0.005 } } subtract = 1 }
+	}
+	# the ash of the atom: it lingers; only time and evacuation clear it
+	else_if = {
+		limit = { global_var:crx_tech_kind = 6 }
+		if = { limit = { has_building = building_power_plant } add = 1 }
+		subtract = 1
+	}
+	# the runaway automata: engineers and shutdowns tame them
+	else_if = {
+		limit = { global_var:crx_tech_kind = 7 }
+		if = { limit = { has_building = building_motor_industry } add = 2 }
+		if = { limit = { has_building = building_automotive_industry } add = 2 }
+		if = { limit = { pop_type_percent_state = { target = pop_type:engineers value >= 0.005 } } subtract = 2 }
+	}
+	else = {
+		if = { limit = { has_building = building_power_plant } add = 2 }
+		owner = {
+			if = { limit = { has_technology_researched = electrical_capacitors } subtract = 2 }
+			if = { limit = { has_technology_researched = arc_welding } subtract = 1 }
+		}
+		# engineers know how to tame the current
+		if = { limit = { pop_type_percent_state = { target = pop_type:engineers value >= 0.005 } } subtract = 1 }
+		# the dry air of a drought feeds the sparks
+		if = { limit = { has_variable = crx_dry } add = 1 }
+	}
+	owner = {
+		if = { limit = { has_variable = crx_law_shutdown } subtract = 3 }
+		if = { limit = { has_variable = crx_tech_prepared } subtract = 1 }
+	}
+	if = { limit = { has_global_variable = crx_tech_recovery } subtract = 8 }
+}
+
+crx_tc_severity = {
+	value = var:crx_tc
+	divide = 10
+	round = yes
+	min = 1
+	max = 10
+}
+
+crx_crash_severity = {
+	value = var:crx_crash
+	divide = 10
+	round = yes
+	min = 1
+	max = 10
+}
+
+crx_tc_spread_chance = {
+	value = global_var:crx_tech_power
+	multiply = 8
+	max = 30
+}
+
+crx_world_tech_hit_calc = {
+	value = 0
+	every_country = {
+		limit = { has_variable = crx_crash }
+		add = 1
+	}
+	every_state = {
+		limit = { has_variable = crx_tc }
+		add = 1
+	}
+}
+
+crx_own_tech_hit = {
+	value = 0
+	if = { limit = { has_variable = crx_crash } value = 1 }
+	every_scope_state = {
+		limit = { has_variable = crx_tc }
+		add = 1
+	}
+}

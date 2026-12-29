@@ -1,0 +1,46 @@
+﻿# Crisis Mundial - campaign time, counted from the start of the game instead of the calendar.
+# Mods that start earlier (1736) or later (1935), or that run past 1936, move every window with them.
+# crx_years is set to 0 when the game starts and grows by 1 on every yearly pulse.
+
+# at least $Y$ years since the game started
+crx_years_min = {
+	has_global_variable = crx_years
+	global_var:crx_years >= $Y$
+}
+
+# fewer than $Y$ years since the game started
+crx_years_below = {
+	NOT = { crx_years_min = { Y = $Y$ } }
+}
+
+# the first year of grace is over: crises may begin (1837 in a base-game start)
+crx_started = {
+	has_global_variable = crx_begun
+	NOT = { has_global_variable = crx_grace }
+}
+
+# the modern world: the world has reached tier $T$, or a century of play has passed with tier $T$ - 1
+# (mods that add technology or extend the timeline bring these crises sooner)
+crx_modern_world = {
+	OR = {
+		crx_world_tier_min = { T = $T$ }
+		AND = {
+			crx_years_min = { Y = 100 }
+			has_global_variable = crx_tech_world
+			global_var:crx_tech_world >= 5
+		}
+		AND = {
+			has_global_variable = crx_tech_lead
+			global_var:crx_tech_lead >= 8
+		}
+	}
+}
+
+# a state with plantations (root = state)
+crx_has_plantation = {
+	OR = {
+		has_building = building_rubber_plantation
+		has_building = building_banana_plantation
+		has_building = building_coffee_plantation
+	}
+}

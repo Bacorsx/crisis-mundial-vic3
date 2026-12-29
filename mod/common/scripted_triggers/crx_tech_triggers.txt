@@ -1,0 +1,116 @@
+﻿# Crisis Mundial - technological crises
+
+# tec: 0 real and unreal, 1 real only, 2 unreal only, 3 none
+crx_tech_allowed = {
+	NOT = { crx_set_is = { S = tec V = 3 } }
+}
+crx_tech_real_ok = {
+	NOT = { crx_set_is = { S = tec V = 2 } }
+}
+crx_tech_unreal_ok = {
+	OR = {
+		crx_set_is = { S = tec V = 0 }
+		crx_set_is = { S = tec V = 2 }
+	}
+}
+
+# what the world must know before each crisis can happen (no scope)
+crx_crash_possible = {
+	any_country = { count >= 5 has_technology_researched = stock_exchange }
+}
+crx_smog_possible = {
+	any_country = { count >= 3 has_technology_researched = bessemer_process }
+}
+crx_sparks_possible = {
+	any_country = { has_technology_researched = electrical_generation }
+}
+# the chemical cloud: synthetic chemistry on a great scale
+crx_chem_possible = {
+	any_country = { count >= 3 has_technology_researched = nitrogen_fixation }
+}
+# the great blackout: whole nations living on the grid
+crx_blackout_possible = {
+	any_country = { count >= 5 has_technology_researched = electrical_capacitors }
+	any_country = { count >= 5 has_technology_researched = electric_railway }
+}
+# the ash of the atom: only past the base-game tree (mods that add atomic power), or after a
+# century of play with the whole tree known
+crx_atom_possible = {
+	OR = {
+		AND = {
+			has_global_variable = crx_tech_lead
+			global_var:crx_tech_lead >= 8
+		}
+		AND = {
+			crx_years_min = { Y = 110 }
+			crx_world_tier_min = { T = 7 }
+		}
+	}
+}
+# the runaway automata (unreal): assembly lines that will not stop
+crx_automata_possible = {
+	any_country = { count >= 3 has_technology_researched = conveyors }
+	crx_world_tier_min = { T = 5 }
+}
+
+# a state that the fog or the sparks can reach (root = state; uses global crx_tech_kind)
+crx_tc_ok = {
+	is_incorporated = yes
+	OR = {
+		AND = {
+			global_var:crx_tech_kind = 2
+			OR = {
+				has_building = building_coal_mine
+				has_building = building_steel_mill
+				state_urbanization_rate >= 0.25
+			}
+		}
+		AND = {
+			global_var:crx_tech_kind = 3
+			OR = {
+				has_building = building_power_plant
+				AND = {
+					state_urbanization_rate >= 0.3
+					owner = { has_technology_researched = electrical_generation }
+				}
+			}
+		}
+		AND = {
+			global_var:crx_tech_kind = 4
+			OR = {
+				has_building = building_chemical_plant
+				AND = {
+					state_urbanization_rate >= 0.3
+					owner = { has_technology_researched = nitrogen_fixation }
+				}
+			}
+		}
+		AND = {
+			OR = { global_var:crx_tech_kind = 5 global_var:crx_tech_kind = 6 }
+			OR = {
+				has_building = building_power_plant
+				AND = {
+					state_urbanization_rate >= 0.35
+					owner = { has_technology_researched = electrical_capacitors }
+				}
+			}
+		}
+		AND = {
+			global_var:crx_tech_kind = 7
+			OR = {
+				has_building = building_motor_industry
+				has_building = building_automotive_industry
+				AND = {
+					state_urbanization_rate >= 0.35
+					owner = { has_technology_researched = conveyors }
+				}
+			}
+		}
+	}
+}
+
+crx_tech_free = {
+	NOT = { has_global_variable = crx_tech_active }
+	NOT = { has_global_variable = crx_tech_pending }
+	NOT = { has_global_variable = crx_tech_cd }
+}

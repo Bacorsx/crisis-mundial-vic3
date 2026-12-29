@@ -1,0 +1,64 @@
+﻿# Crisis Mundial - measures against secret societies, and before the visitors
+
+crx_plot_infiltrate_button = {
+	name = "crx_plot_infiltrate_button"
+	desc = "crx_plot_infiltrate_button_desc"
+	visible = {
+		has_variable = crx_plot
+		NOT = { has_variable = crx_plot_infiltrated }
+	}
+	possible = {
+		gold_reserves >= 10000
+	}
+	effect = {
+		crx_plot_infiltrate = yes
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_plot_raid_button = {
+	name = "crx_plot_raid_button"
+	desc = "crx_plot_raid_button_desc"
+	visible = {
+		has_variable = crx_plot
+	}
+	possible = {
+		NOT = { has_variable = crx_plot_raid_cd }
+	}
+	effect = {
+		crx_plot_raid = yes
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_vis_study_button = {
+	name = "crx_vis_study_button"
+	desc = "crx_vis_study_button_desc"
+	visible = {
+		has_global_variable = crx_vis_active
+	}
+	possible = {
+		any_scope_state = { has_variable = crx_vis }
+		NOT = { has_variable = crx_vis_studied }
+	}
+	effect = {
+		crx_vis_study = yes
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_vis_silence_button = {
+	name = "crx_vis_silence_button"
+	desc = "crx_vis_silence_button_desc"
+	visible = {
+		has_global_variable = crx_vis_active
+		NOT = { has_variable = crx_vis_silence }
+	}
+	possible = {
+		always = yes
+	}
+	effect = {
+		crx_vis_silence = yes
+	}
+	ai_chance = { value = 0 }
+}

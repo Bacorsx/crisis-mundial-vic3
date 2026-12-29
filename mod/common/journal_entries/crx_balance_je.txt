@@ -1,0 +1,39 @@
+﻿# Crisis Mundial - balance of power: how much the world fears us
+
+je_crx_balance = {
+	activation_description = {
+		always = yes
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_crises
+
+	progressbar = yes
+	current_value = { value = crx_heg_threat_current }
+	goal_add_value = { value = 100 }
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = { desc = crx_balance_status_3 trigger = { var:crx_heg_stage = 3 } }
+			triggered_desc = { desc = crx_balance_status_2 trigger = { var:crx_heg_stage = 2 } }
+			desc = crx_balance_status_1
+		}
+	}
+
+	# the world calmed down: close silently (crxb.2 tells the player)
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = crx_balance_over_desc
+		trigger = {
+			OR = {
+				NOT = { has_variable = crx_heg_stage }
+				var:crx_heg_stage = 0
+			}
+		}
+	}
+
+	weight = 800
+	should_be_pinned_by_default_involved = yes
+	can_revolution_inherit = yes
+	transferable = yes
+}

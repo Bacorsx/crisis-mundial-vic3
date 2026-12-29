@@ -1,0 +1,75 @@
+﻿# Crisis Mundial - the great drought in a country
+
+je_crx_drought = {
+	activation_description = {
+		always = yes
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	group = je_group_crises
+
+	scripted_button = crx_law_water_button
+	scripted_button = crx_law_wells_button
+	scripted_button = crx_law_granaries_button
+	scripted_button = crx_law_rationing_button
+	scripted_button = crx_law_guard_button
+	scripted_button = crx_path_faith_button
+	scripted_button = crx_path_science_button
+
+	progressbar = yes
+	current_value = { value = crx_hope_current }
+	goal_add_value = { value = crx_hope_goal_add }
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = crx_drought_status_rains
+				trigger = { has_global_variable = crx_drought_rains }
+			}
+			desc = crx_drought_status
+		}
+	}
+
+	map_color = {
+		if = {
+			limit = {
+				has_variable = crx_dry
+				var:crx_dry >= 50
+			}
+			value = "crx_dry_heavy"
+		}
+		else_if = {
+			limit = { has_variable = crx_dry }
+			value = "crx_dry_light"
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = { has_variable = crx_dry }
+			custom_tooltip_no_bullet = crx_map_dry_tt
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = crx_drought_over_desc
+		trigger = {
+			NOT = { has_global_variable = crx_drought_active }
+		}
+	}
+
+	on_monthly_pulse = {
+		random_events = {
+			70 = 0
+			10 = crxd.10
+			10 = crxd.11
+			10 = crxd.12
+		}
+	}
+
+	weight = 900
+	should_be_pinned_by_default_involved = yes
+	can_revolution_inherit = yes
+	transferable = yes
+}

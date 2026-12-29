@@ -1,0 +1,68 @@
+﻿# Crisis Mundial - depopulation
+
+# Country lost a large share of its people. Survivors are few: labour is dear and
+# wages rise, but the state can barely govern or defend itself.
+crx_depopulated = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	country_legitimacy_base_add = -5
+	country_prestige_mult = -0.1
+	country_construction_add = -5
+	state_standard_of_living_add = 1
+}
+
+# On the edge of collapse.
+crx_collapsing = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	country_legitimacy_base_add = -15
+	country_prestige_mult = -0.25
+	country_radicals_from_legitimacy_mult = 0.25
+}
+
+# Held together by will alone (player choice).
+crx_holding_together = {
+	icon = gfx/interface/icons/event_icons/event_scales.dds
+	country_legitimacy_base_add = 10
+	building_throughput_add = -0.05
+}
+
+# State emptied by the crisis: empty roads and fields; later, settlers come.
+crx_abandoned_state = {
+	icon = gfx/interface/icons/event_icons/event_map.dds
+	state_infrastructure_mult = -0.3
+	building_throughput_add = -0.1
+	state_migration_pull_mult = 0.3
+}
+
+# a fallen nation swallowed whole: scaled by its size, emptiness and the absorber's rank
+crx_absorb_burden = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	country_bureaucracy_add = -25
+	country_authority_mult = -0.04
+	country_legitimacy_base_add = -3
+	country_construction_add = -3
+	country_prestige_mult = -0.05
+	country_radicals_from_legitimacy_mult = 0.1
+}
+
+# the ruins of an absorbed state: empty roads, no taxpayers, angry survivors
+crx_absorbed_ruin = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_construction_mult = -0.2
+	state_infrastructure_mult = -0.25
+	state_tax_capacity_mult = -0.3
+	state_turmoil_effects_mult = 0.15
+}
+
+# Survivors camped in a border state: crowding, want and anger while they settle.
+crx_refugee_camps = {
+	icon = gfx/interface/icons/event_icons/event_map.dds
+	state_standard_of_living_add = -1
+	state_turmoil_effects_mult = 0.1
+	state_infrastructure_mult = -0.05
+}
+
+# Fever spreads through the camps.
+crx_camp_fever = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_mortality_mult = 0.1
+}

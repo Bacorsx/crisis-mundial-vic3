@@ -1,0 +1,31 @@
+﻿# Crisis Mundial - campaign clock (see crx_time_triggers.txt)
+
+# at game start: one year of grace, then the crises may begin
+crx_time_start = {
+	set_global_variable = { name = crx_years value = 0 }
+	set_global_variable = crx_begun
+	set_global_variable = { name = crx_grace years = 1 }
+}
+
+# every yearly pulse
+crx_years_tick = {
+	if = {
+		limit = { has_global_variable = crx_years }
+		change_global_variable = { name = crx_years add = 1 }
+	}
+	else = {
+		# a save from an older version of the mod: guess the years from a base-game start in 1836
+		set_global_variable = crx_begun
+		set_global_variable = { name = crx_years value = 1 }
+		if = { limit = { game_date >= 1839.1.1 } set_global_variable = { name = crx_years value = 3 } }
+		if = { limit = { game_date >= 1859.1.1 } set_global_variable = { name = crx_years value = 23 } }
+		if = { limit = { game_date >= 1860.1.1 } set_global_variable = { name = crx_years value = 24 } }
+		if = { limit = { game_date >= 1866.1.1 } set_global_variable = { name = crx_years value = 30 } }
+		if = { limit = { game_date >= 1870.1.1 } set_global_variable = { name = crx_years value = 34 } }
+		if = { limit = { game_date >= 1893.1.1 } set_global_variable = { name = crx_years value = 57 } }
+		if = { limit = { game_date >= 1895.1.1 } set_global_variable = { name = crx_years value = 59 } }
+		if = { limit = { game_date >= 1900.1.1 } set_global_variable = { name = crx_years value = 64 } }
+		if = { limit = { game_date >= 1905.1.1 } set_global_variable = { name = crx_years value = 69 } }
+		if = { limit = { game_date >= 1936.1.1 } set_global_variable = { name = crx_years value = 100 } }
+	}
+}

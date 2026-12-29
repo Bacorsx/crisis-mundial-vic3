@@ -1,0 +1,147 @@
+﻿# Crisis Mundial - the great storm: modifiers
+
+# Frozen state. Applied every month for 35 days with multiplier = crx_frost_severity (1-10).
+# At full frost: +15% mortality, -3 living standard, -40% farms, -50% ports, -20% railways,
+# -20% infrastructure: food gets scarce and moving goods costs more.
+crx_frozen = {
+	icon = gfx/interface/icons/event_icons/event_map.dds
+	state_mortality_mult = 0.015
+	state_standard_of_living_add = -0.3
+	state_radicals_and_loyalists_from_sol_change_mult = 0.05
+	building_group_bg_agriculture_throughput_add = -0.04
+	building_wheat_farm_throughput_add = -0.03
+	building_rye_farm_throughput_add = -0.03
+	building_rice_farm_throughput_add = -0.03
+	building_maize_farm_throughput_add = -0.03
+	building_millet_farm_throughput_add = -0.03
+	building_subsistence_farm_throughput_add = -0.03
+	building_group_bg_plantations_throughput_add = -0.03
+	building_group_bg_ranching_throughput_add = -0.02
+	building_port_throughput_add = -0.05
+	building_railway_throughput_add = -0.02
+	state_infrastructure_mult = -0.02
+	state_migration_pull_mult = -0.03
+	# market: less food, fish and wood reach the market, subsistence farms keep
+	# their harvest, and every workshop burns more fuel and materials to keep going.
+	# Prices of food, wood and inputs rise where the ice is.
+	building_group_bg_fishing_throughput_add = -0.04
+	building_group_bg_logging_throughput_add = -0.02
+	goods_output_fruit_mult = -0.04
+	goods_output_sugar_mult = -0.03
+	goods_output_hardwood_mult = -0.02
+	state_peasants_consumption_multiplier_add = 0.01
+	building_goods_input_mult = 0.02
+	# who suffers the cold most: those who work outside or sleep in huts
+	state_peasants_mortality_mult = 0.002
+	state_farmers_mortality_mult = 0.001
+	state_laborers_mortality_mult = 0.002
+	state_slaves_mortality_mult = 0.003
+	state_soldiers_mortality_mult = 0.002
+	state_aristocrats_mortality_mult = -0.002
+}
+
+# --- emergency laws (country, while the storm lasts) ---
+crx_law_rationing = {
+	icon = gfx/interface/icons/event_icons/event_scales.dds
+	state_mortality_mult = -0.05
+	state_standard_of_living_add = -1
+}
+
+crx_law_shifts = {
+	icon = gfx/interface/icons/event_icons/event_industry.dds
+	building_throughput_add = 0.08
+	state_mortality_mult = 0.02
+}
+
+crx_law_coal = {
+	icon = gfx/interface/icons/event_icons/event_industry.dds
+	building_coal_mine_throughput_add = 0.2
+	building_throughput_add = -0.03
+}
+
+crx_law_guard = {
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	state_radicals_from_political_movements_mult = -0.25
+	country_legitimacy_base_add = -5
+}
+
+crx_path_faith = {
+	icon = gfx/interface/icons/event_icons/event_portrait.dds
+	interest_group_ig_devout_pol_str_mult = 0.25
+	state_birth_rate_mult = 0.05
+}
+
+crx_path_science = {
+	icon = gfx/interface/icons/event_icons/event_newspaper.dds
+	country_tech_research_speed_mult = 0.1
+}
+
+# --- moods ---
+crx_hopeless = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_migration_pull_mult = -0.2
+	state_birth_rate_mult = -0.1
+	building_throughput_add = -0.03
+}
+
+crx_unrest = {
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	state_radicals_from_political_movements_mult = 0.5
+	state_turmoil_effects_mult = 0.25
+}
+
+crx_relief_spent = {
+	icon = gfx/interface/icons/event_icons/event_trade.dds
+	building_throughput_add = -0.02
+}
+
+# --- event consequences (state) ---
+# Families moved south: the state empties out.
+crx_evacuation = {
+	icon = gfx/interface/icons/event_icons/event_map.dds
+	state_migration_pull_mult = -0.6
+	state_mortality_mult = -0.05
+}
+
+# Factories closed until the cold eases.
+crx_factories_closed = {
+	icon = gfx/interface/icons/event_icons/event_industry.dds
+	building_group_bg_manufacturing_throughput_add = -0.3
+	building_group_bg_manufacturing_mortality_mult = -0.2
+}
+
+# Coal depots and bakeries looted.
+crx_depots_looted = {
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	state_standard_of_living_add = -2
+	building_goods_input_mult = 0.05
+}
+
+# --- warmth (state, monthly; multiplier = lack of coats, fuel and food) ---
+crx_cold_exposure = {
+	icon = gfx/interface/icons/event_icons/event_map.dds
+	state_mortality_mult = 0.01
+	state_standard_of_living_add = -0.3
+	state_lower_strata_expected_sol_add = -0.2
+}
+
+crx_well_provided = {
+	icon = gfx/interface/icons/event_icons/event_trade.dds
+	state_mortality_mult = -0.008
+	state_standard_of_living_add = 0.2
+}
+
+# --- the long night (unreal storm): the sun fades behind a veil of dust ---
+crx_dark_sky = {
+	icon = gfx/interface/icons/event_icons/event_map.dds
+	building_group_bg_agriculture_throughput_add = -0.15
+	building_wheat_farm_throughput_add = -0.25
+	building_rye_farm_throughput_add = -0.25
+	building_rice_farm_throughput_add = -0.25
+	building_maize_farm_throughput_add = -0.25
+	building_millet_farm_throughput_add = -0.25
+	building_subsistence_farm_throughput_add = -0.25
+	building_group_bg_plantations_throughput_add = -0.15
+	state_standard_of_living_add = -1
+	state_radicals_from_political_movements_mult = 0.1
+}

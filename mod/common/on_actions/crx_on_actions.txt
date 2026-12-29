@@ -1,0 +1,76 @@
+﻿# Crisis Mundial - pulses. Only adds to the on_actions lists of base-game pulses, so nothing of the
+# base game or of other mods is replaced.
+
+on_yearly_pulse = {
+	on_actions = { crx_yearly_global }
+}
+
+on_monthly_pulse = {
+	on_actions = { crx_monthly_global }
+}
+
+on_monthly_pulse_state = {
+	on_actions = { crx_monthly_state }
+}
+
+on_monthly_pulse_country = {
+	on_actions = { crx_monthly_country }
+}
+
+# chance each year that the pandemic starts (only one at a time, only once per game in phase 1)
+crx_yearly_global = {
+	effect = {
+		crx_years_tick = yes
+		if = {
+			limit = {
+				crx_pandemic_allowed = yes
+				NOT = { has_global_variable = crx_active }
+				NOT = { has_global_variable = crx_pandemic_pending }
+				NOT = { has_global_variable = crx_pandemic_cd }
+				OR = {
+					crx_window_ok = yes
+					AND = {
+						has_game_rule = crx_pandemic_early
+						crx_set_is = { S = time V = 0 }
+						crx_started = yes
+					}
+				}
+			}
+			random = {
+				chance = crx_pandemic_start_chance
+				crx_queue_pandemic = yes
+			}
+		}
+	}
+}
+
+crx_monthly_global = {
+	effect = {
+		if = {
+			limit = {
+				has_game_rule = crx_pandemic_test
+				NOT = { has_global_variable = crx_active }
+				NOT = { has_global_variable = crx_ended }
+			}
+			crx_start_pandemic = yes
+		}
+		else_if = {
+			limit = { has_global_variable = crx_active }
+			crx_global_monthly = yes
+		}
+	}
+}
+
+crx_monthly_state = {
+	trigger = { has_variable = crx_load }
+	effect = {
+		crx_state_monthly = yes
+	}
+}
+
+crx_monthly_country = {
+	trigger = { has_global_variable = crx_active }
+	effect = {
+		crx_country_monthly = yes
+	}
+}

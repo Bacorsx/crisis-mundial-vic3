@@ -1,0 +1,106 @@
+﻿# Crisis Mundial - emergency laws of the great storm. They last until the thaw and cannot be repealed.
+# The AI uses the same effects from crx_storm_country_monthly.
+
+crx_law_rationing_button = {
+	name = "crx_law_rationing_button"
+	desc = "crx_law_rationing_button_desc"
+	visible = {
+		NOT = { has_variable = crx_law_rationing }
+	}
+	possible = {
+		OR = {
+			has_global_variable = crx_storm_active
+			has_global_variable = crx_drought_active
+		}
+	}
+	effect = {
+		crx_enact_rationing = yes
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_law_coal_button = {
+	name = "crx_law_coal_button"
+	desc = "crx_law_coal_button_desc"
+	visible = {
+		NOT = { has_variable = crx_law_coal }
+	}
+	possible = {
+		has_global_variable = crx_storm_active
+	}
+	effect = {
+		crx_enact_coal = yes
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_law_shifts_button = {
+	name = "crx_law_shifts_button"
+	desc = "crx_law_shifts_button_desc"
+	visible = {
+		NOT = { has_variable = crx_law_shifts }
+	}
+	possible = {
+		has_global_variable = crx_storm_active
+	}
+	effect = {
+		crx_enact_shifts = yes
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_law_guard_button = {
+	name = "crx_law_guard_button"
+	desc = "crx_law_guard_button_desc"
+	visible = {
+		NOT = { has_variable = crx_law_guard }
+	}
+	possible = {
+		OR = {
+			has_global_variable = crx_storm_active
+			has_global_variable = crx_drought_active
+		}
+	}
+	effect = {
+		crx_enact_guard = yes
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_path_faith_button = {
+	name = "crx_path_faith_button"
+	desc = "crx_path_faith_button_desc"
+	visible = {
+		NOT = { has_variable = crx_path_faith }
+		NOT = { has_variable = crx_path_science }
+	}
+	possible = {
+		OR = {
+			has_global_variable = crx_storm_active
+			has_global_variable = crx_drought_active
+		}
+	}
+	effect = {
+		crx_enact_faith = yes
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_path_science_button = {
+	name = "crx_path_science_button"
+	desc = "crx_path_science_button_desc"
+	visible = {
+		NOT = { has_variable = crx_path_science }
+		NOT = { has_variable = crx_path_faith }
+	}
+	possible = {
+		OR = {
+			has_global_variable = crx_storm_active
+			has_global_variable = crx_drought_active
+		}
+	}
+	effect = {
+		crx_enact_science = yes
+	}
+	ai_chance = { value = 0 }
+}

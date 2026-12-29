@@ -1,0 +1,388 @@
+﻿namespace = crxd
+
+# Crisis Mundial - the great drought (events)
+# Memory: crx_mem_wells / crx_mem_granaries / crx_mem_water / crx_mem_shared / crx_mem_crackdown / crx_mem_promise
+
+crxd.1 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crxd.1.t_red trigger = { has_global_variable = crx_climate_kind global_var:crx_climate_kind = 1 } }
+			desc = crxd.1.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxd.1.d_red trigger = { has_global_variable = crx_climate_kind global_var:crx_climate_kind = 1 } }
+			triggered_desc = { desc = crxd.1.d_climate trigger = { has_global_variable = crx_drought_climate } }
+			triggered_desc = { desc = crxd.1.d_w_atlantropa trigger = { crx_world_is = { W = 5 } } }
+			desc = crxd.1.d
+		}
+	}
+	flavor = crxd.1.f
+	event_image = { trigger = { crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_drought.dds" }
+	event_image = { trigger = { crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_drought.dds" }
+	event_image = { trigger = { crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_drought.dds" }
+	event_image = { trigger = { crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_drought.dds" }
+	event_image = { trigger = { crx_world_is = { W = 5 } } texture = "gfx/event_pictures/crx_w/atlantropa/crx_drought.dds" }
+	event_image = { trigger = { NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } crx_world_is = { W = 5 } } } texture = "gfx/event_pictures/crx_drought.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	duration = 3
+
+	option = {
+		name = crxd.1.a
+		default_option = yes
+	}
+	# share out the water: carts, guards and wells cost money, and hope is worth it
+	option = {
+		name = crxd.1.b
+		add_treasury = crx_cost_small_neg
+		if = {
+			limit = { has_variable = crx_hope }
+			change_variable = { name = crx_hope add = { value = 8 multiply = crx_relief_power } }
+		}
+	}
+}
+
+crxd.2 = {
+	type = country_event
+	placement = scope:crx_dry_event_state
+	title = crxd.2.t
+	desc = crxd.2.d
+	flavor = crxd.2.f
+	event_image = { texture = "gfx/event_pictures/crx_drought_here.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	duration = 3
+
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_dry }
+			save_scope_as = crx_dry_event_state
+		}
+	}
+
+	# dig wells at once
+	option = {
+		name = crxd.2.a
+		default_option = yes
+		add_treasury = crx_cost_mid_neg
+		scope:crx_dry_event_state ?= {
+			change_variable = { name = crx_dry add = -15 }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = lower }
+		}
+		change_variable = { name = crx_hope add = 5 }
+	}
+	# pray for rain
+	option = {
+		name = crxd.2.b
+		change_variable = { name = crx_hope add = 5 }
+		change_variable = { name = crx_discontent add = 5 }
+		scope:crx_dry_event_state ?= {
+			kill_population_percent_in_state = { percent = 0.001 }
+		}
+	}
+}
+
+crxd.3 = {
+	type = country_event
+	title = crxd.3.t
+	desc = crxd.3.d
+	flavor = crxd.3.f
+	event_image = { trigger = { crx_world_is = { W = 5 } } texture = "gfx/event_pictures/crx_w/atlantropa/crx_no_rain.dds" }
+	event_image = { trigger = { NOR = { crx_world_is = { W = 5 } } } texture = "gfx/event_pictures/crx_no_rain.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 3
+
+	option = {
+		name = crxd.3.a
+		default_option = yes
+		change_variable = { name = crx_hope add = -5 }
+	}
+	option = {
+		name = crxd.3.b
+		set_variable = crx_mem_promise
+		change_variable = { name = crx_discontent add = 5 }
+		change_variable = { name = crx_hope add = 5 }
+	}
+}
+
+crxd.4 = {
+	type = country_event
+	title = crxd.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxd.4.d_wells trigger = { OR = { has_variable = crx_mem_wells has_variable = crx_mem_granaries } } }
+			triggered_desc = { desc = crxd.4.d_guard trigger = { OR = { has_variable = crx_mem_guard has_variable = crx_mem_crackdown } } }
+			desc = crxd.4.d
+		}
+	}
+	flavor = crxd.4.f
+	event_image = { texture = "gfx/event_pictures/crx_rains_return.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	duration = 3
+
+	option = {
+		name = crxd.4.a
+		default_option = yes
+		# those who dug wells and opened granaries are remembered well
+		if = {
+			limit = {
+				OR = {
+					has_variable = crx_mem_wells
+					has_variable = crx_mem_granaries
+					has_variable = crx_mem_shared
+					var:crx_hope >= 60
+				}
+			}
+			every_scope_state = {
+				limit = { is_incorporated = yes }
+				add_loyalists_in_state = { value = { value = 0.05 multiply = crx_relief_power_s } }
+			}
+		}
+		# soldiers at the wells and broken promises are not forgotten
+		if = {
+			limit = {
+				OR = {
+					has_variable = crx_mem_guard
+					has_variable = crx_mem_crackdown
+					AND = {
+						has_variable = crx_mem_promise
+						var:crx_hope < 40
+					}
+				}
+			}
+			every_scope_state = {
+				limit = { is_incorporated = yes }
+				add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } }
+			}
+		}
+	}
+}
+
+crxd.5 = {
+	type = country_event
+	title = crxd.5.t
+	desc = crxd.5.d
+	flavor = crxd.5.f
+	event_image = { texture = "gfx/event_pictures/crx_hopeless.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+
+	option = {
+		name = crxd.5.a
+		default_option = yes
+		set_variable = crx_mem_promise
+		change_variable = { name = crx_hope add = 25 }
+		change_variable = { name = crx_discontent add = 15 }
+	}
+	option = {
+		name = crxd.5.b
+		set_variable = crx_mem_crackdown
+		change_variable = { name = crx_discontent add = -10 }
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } }
+		}
+	}
+}
+
+crxd.6 = {
+	type = country_event
+	title = crxd.6.t
+	desc = crxd.6.d
+	flavor = crxd.6.f
+	event_image = { texture = "gfx/event_pictures/crx_well_riots.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_dry }
+			add_modifier = { name = crx_depots_looted months = 3 }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = lower }
+		}
+	}
+	# give in: open the water to all
+	option = {
+		name = crxd.6.a
+		default_option = yes
+		every_scope_state = {
+			limit = { has_variable = crx_dry }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = lower }
+		}
+		change_variable = { name = crx_discontent add = -30 }
+		change_variable = { name = crx_hope add = -10 }
+		if = {
+			limit = { has_variable = crx_law_water }
+			remove_variable = crx_law_water
+			remove_modifier = crx_law_water
+		}
+	}
+	# soldiers guard the wells
+	option = {
+		name = crxd.6.b
+		random_scope_state = {
+			limit = { has_variable = crx_dry }
+			kill_population_percent_in_state = { percent = 0.001 }
+		}
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = upper }
+			add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } strata = lower }
+		}
+		set_variable = crx_mem_crackdown
+		change_variable = { name = crx_discontent add = -20 }
+	}
+}
+
+crxd.10 = {
+	type = country_event
+	placement = scope:crx_dry_event_state
+	title = crxd.10.t
+	desc = crxd.10.d
+	flavor = crxd.10.f
+	event_image = { texture = "gfx/event_pictures/crx_wildfire.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	duration = 3
+
+	trigger = {
+		has_global_variable = crx_drought_active
+		any_scope_state = { has_variable = crx_dry }
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_dry }
+			save_scope_as = crx_dry_event_state
+		}
+	}
+
+	# fight the fire
+	option = {
+		name = crxd.10.a
+		default_option = yes
+		add_treasury = crx_cost_mid_neg
+		scope:crx_dry_event_state ?= {
+			add_modifier = { name = crx_wildfire months = 3 }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } }
+		}
+	}
+	# let it burn out
+	option = {
+		name = crxd.10.b
+		scope:crx_dry_event_state ?= {
+			add_modifier = { name = crx_wildfire months = 12 }
+			kill_population_percent_in_state = { percent = 0.001 }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = lower }
+		}
+	}
+}
+
+crxd.11 = {
+	type = country_event
+	title = crxd.11.t
+	desc = crxd.11.d
+	flavor = crxd.11.f
+	event_image = { trigger = { crx_world_is = { W = 5 } } texture = "gfx/event_pictures/crx_w/atlantropa/crx_drought_refugees.dds" }
+	event_image = { trigger = { NOR = { crx_world_is = { W = 5 } } } texture = "gfx/event_pictures/crx_drought_refugees.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	duration = 3
+
+	trigger = {
+		has_global_variable = crx_drought_active
+		any_country = {
+			is_adjacent_to_country = ROOT
+			crx_own_dry >= 2
+		}
+		any_scope_state = { NOT = { has_variable = crx_dry } }
+	}
+	immediate = {
+		random_country = {
+			limit = {
+				is_adjacent_to_country = ROOT
+				crx_own_dry >= 2
+			}
+			save_scope_as = crx_dry_neighbour
+		}
+		random_scope_state = {
+			limit = { NOT = { has_variable = crx_dry } }
+			save_scope_as = crx_dry_event_state
+		}
+	}
+	# let them in
+	option = {
+		name = crxd.11.a
+		default_option = yes
+		set_variable = crx_mem_shared
+		scope:crx_dry_event_state ?= {
+			add_modifier = { name = crx_refugees months = 12 }
+		}
+		change_relations = { country = scope:crx_dry_neighbour value = 30 }
+		change_variable = { name = crx_hope add = 5 }
+	}
+	# close the border
+	option = {
+		name = crxd.11.b
+		change_relations = { country = scope:crx_dry_neighbour value = -20 }
+		change_variable = { name = crx_hope add = -3 }
+		scope:crx_dry_neighbour ?= {
+			random_scope_state = {
+				limit = { has_variable = crx_dry }
+				kill_population_percent_in_state = { percent = 0.001 }
+			}
+		}
+	}
+}
+
+crxd.12 = {
+	type = country_event
+	placement = scope:crx_dry_event_state
+	title = crxd.12.t
+	desc = crxd.12.d
+	flavor = crxd.12.f
+	event_image = { texture = "gfx/event_pictures/crx_hoarded_grain.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+
+	trigger = {
+		has_global_variable = crx_drought_active
+		any_scope_state = { has_variable = crx_dry }
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_dry }
+			save_scope_as = crx_dry_event_state
+		}
+	}
+
+	# seize the hoarded grain
+	option = {
+		name = crxd.12.a
+		default_option = yes
+		scope:crx_dry_event_state ?= {
+			add_modifier = { name = crx_granary_opened months = 6 }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = lower }
+			add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } strata = upper }
+		}
+	}
+	# property is sacred
+	option = {
+		name = crxd.12.b
+		scope:crx_dry_event_state ?= {
+			kill_population_percent_in_state = { percent = 0.0015 }
+			add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } strata = lower }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = upper }
+		}
+	}
+}
+

@@ -1,0 +1,21 @@
+﻿# Crisis Mundial - brutal war
+
+crx_war_on = {
+	NOT = { has_game_rule = crx_war_off }
+}
+
+# state scope: devastated or held by the enemy
+crx_war_ravaged = {
+	OR = {
+		devastation > 0.2
+		controller ?= { NOT = { this = prev.owner } }
+	}
+}
+
+# country scope: has an army in the field
+crx_war_has_mobilized = {
+	any_military_formation = {
+		is_army = yes
+		is_mobilized = yes
+	}
+}

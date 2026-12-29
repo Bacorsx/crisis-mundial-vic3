@@ -1,0 +1,91 @@
+﻿[h1]Crisis Mundial[/h1]
+[i]«¡Dios mío, qué solos se quedan los muertos!» — Bécquer[/i]
+
+El siglo XIX no fue solo progreso. Este mod añade pandemias y calamidades mundiales que avanzan estado a estado, golpean los mercados y la población, y ponen a prueba tus leyes y tu gobierno.
+
+[h2]Qué añade[/h2]
+[list]
+[*][b]Almanaque de las calamidades:[/b] al empezar la partida eliges una dificultad con un clic, de [i]Una crónica tranquila[/i] (muy fácil) a [i]El fin del mundo[/i] (brutal). Después puedes afinarlo todo en el diario hasta que acabe el primer año: qué crisis vivir, cuándo, la frecuencia y la dureza (cinco niveles cada una), los presagios, el colapso de naciones y si quieres solo males históricos o también fantásticos.
+[*][b]Pandemias:[/b] cólera, tifus, fiebre amarilla, gripe, peste, tisis y parálisis infantil, más males legendarios para quien los active. Se propagan por tierra y por mar, mutan y, con el progreso, aparecen otras nuevas. Puedes imponer cuarentenas, cerrar puertos o financiar la vacuna.
+[*][b]Brotes locales[/b] que nacen dentro de tu país, ajenos a la pandemia mundial.
+[*][b]Crisis del clima:[/b] la gran tormenta de hielo, la gran sequía, la larga noche y el sol rojo, cada una con sus leyes de emergencia. El hielo y la sequía nunca coinciden.
+[*][b]Terremotos, maremotos, volcanes y meteoritos.[/b] Una gran erupción puede traer años sin verano.
+[*][b]Crisis del progreso:[/b] el gran crac, la gran niebla del carbón y, opcionalmente, las chispas errantes. Cuando el mundo se moderniza (por la tecnología o con mods que alargan la partida) llegan la nube química, el gran apagón y la ceniza del átomo, y como calamidad irreal, los autómatas desbocados.
+[*][b]Enfermedades modernas:[/b] la fiebre de la selva de las plantaciones, el virus que viaja en avión y los gérmenes que resisten los antibióticos. Solo aparecen cuando el mundo ha avanzado lo suficiente.
+[*][b]Sociedades secretas:[/b] hermandades reformistas, camarillas de palacio, dinamiteros y círculos de ritos antiguos.
+[*][b]Visitantes de más allá del cielo[/b], solo si activas las calamidades irreales.
+[*][b]Consecuencias reales:[/b] los precios suben, la gente pasa hambre o frío según lo que puede comprar, los radicales crecen, los estados vacíos se abandonan y una nación casi despoblada y en quiebra puede desaparecer. Un vecino (también tú) puede absorberla, pero hereda sus ruinas, deudas y rencores: cuanto más grande y vacía, y cuanto más poderoso el que la absorbe, más cara sale.
+[*][b]Las leyes deciden quién muere primero:[/b] los pobres, los esclavizados y las comunidades discriminadas sufren más.
+[*][b]Cada decisión cuesta según tu país:[/b] el gasto de cada medida es una parte de tu PIB y cambia con tus leyes (sanidad, bienestar, sistema económico), la banca, el ferrocarril, la deuda y las reservas de oro. Las leyes también deciden cuántos leales gana una ayuda y cuántos radicales deja la mano dura.
+[*][b]Opciones según tus instituciones:[/b] sin sistema sanitario no hay hospitales que preparar ni médicos que enviar, y sin policía la manda la milicia. Los avisos ofrecen medidas de pago con efecto real, e ignorar un presagio se paga cuando llega la crisis.
+[*][b]Las noticias viajan según la técnica:[/b] llegan en barco correo, por el telégrafo de los vecinos, por telégrafo propio o por radio, según tu tecnología, la de tus vecinos y la de tu continente.
+[*][b]Cosechas perdidas:[/b] las sequías, el frío, la ceniza volcánica y los años sin verano recortan las granjas de cereal, y el precio del grano lo nota.
+[*][b]Coste social de la industrialización:[/b] cada fábrica o mina nueva suma presión social en su estado: barrios insalubres, cólera, huelgas, rompedores de máquinas y accidentes. Las leyes laborales, la sanidad y la seguridad laboral la alivian, y un auge de construcción demasiado rápido recalienta precios y alquileres.
+[*][b]Guerra brutal:[/b] las batallas matan más y menos heridos vuelven a filas; las guerras largas desgastan el nivel de vida, el crédito y la producción; la movilización vacía las fábricas y los estados arrasados u ocupados pasan hambre. Eventos de listas de bajas, fiebre en los campamentos, hambre tras el frente, crédito de guerra y veteranos que vuelven. Afecta a todos los países.
+[*][b]Equilibrio de poder:[/b] si dominas el mundo en riqueza, prestigio o infamia, las potencias se unen contra ti por etapas (recelo, contención y gran coalición). Puedes calmarlas, desafiarlas o ganarte a la más fuerte. Regla de partida con niveles Normal, Duro y Brutal.
+[*][b]Valores más duros (siempre activos):[/b] los precios pueden ir de 0,1 a 1,9 veces su base (la escasez duele y la sobreproducción arruina), declararse en bancarrota radicaliza al 25 % de la población y la mitad de las bajas por desgaste son muertos.
+[*]Los países pobres y atrasados son más vulnerables. Ninguna crisis empieza en el primer año de partida (1836 en el juego base).
+[/list]
+
+[h2]Compatibilidad[/h2]
+[list]
+[*]Victoria 3 1.15. No sobrescribe ningún archivo del juego base, así que funciona con la mayoría de mods.
+[*]Cambia cuatro valores del juego (defines). Gana el último mod cargado: E&F (0,99) y The Great Revision (0,85) también cambian el rango de precios; carga Crisis Mundial después de ellos si prefieres su valor de 0,9.
+[*]Probado a nivel de archivos con The Great Revision, E&F, Tech & Res, Morgenröte, Power Blocs Expanded, Speculative Markets, Super Victoria Events y otros: ninguno pisa sus archivos. Con mods de ciclos económicos (TGR, Speculative Markets, E&F) las crisis se suman; si te parece demasiado, en el almanaque elige «Técnica: solo crisis irreales» o «ninguna».
+[*][b]Mods que cambian la época:[/b] los plazos se cuentan desde el inicio de la partida, no desde 1836, y las enfermedades llegan por fecha histórica o por nivel tecnológico, lo que ocurra antes. Se adapta a mods que empiezan antes (Basileia Romaion 1736), después (Interwar Timeline 1935–2026, Youjo Senki 1900) o que alargan la partida más allá de 1936 (Project Utopia - Extended Timeline, Vic3TimelineExtended): pasados 100 años de partida, las crisis vuelven a ser frecuentes.
+[*][b]Según su descripción, sin choques:[/b] Shocks to the System, Headlines, Newspaper World News, War Is Politics, Ultra Historical Demography y Workforce, Grey's Soft Pop Adjustments, Political & Economic Changes, Less Annoying General Strike y An Gorta Mór (su hambruna se suma a la sequía).
+[*][b]Compatibles, pero los efectos se suman:[/b] mods de guerra como War Support Rework, Waddle War Rework, Art of War, Maneuver Warfare o Concert of Powers; con ellos, la regla de guerra brutal en «Normal» suele bastar.
+[*][b]Otros mundos y conversiones totales[/b] (Anbennar, Realms of Exether, Manaflow, The New Order, Atlantropa, Randomised World, Unwritten History): funcionan [b]sin parches[/b]. Al empezar la partida el mod reconoce solo Anbennar, Realms of Exether, Manaflow y The New Order: las crisis siguen el clima del propio mapa (heladas, sequías, terremotos, mares helados) y los textos y grabados principales se adaptan a cada mundo. Atlantropa no se puede reconocer automáticamente: elige [i]Crisis Mundial: mundo → Atlantropa[/i] en las reglas de la partida y el Mediterráneo desecado entrará en la sequía. Randomised World y Unwritten History usan el mapa de la Tierra. Probado en partida con Realms of Exether. [i]Nota:[/i] la versión actual de Anbennar está hecha para el parche 1.13; Crisis Mundial la reconocerá en cuanto Anbennar se actualice a 1.15.
+[*]Con Tech & Res o Vic3TimelineExtended, su calentamiento global hace más probable la sequía y menos probable el gran invierno. Crisis Mundial no añade un calentamiento propio, así que no se castiga dos veces.
+[*]Idiomas: español e inglés.
+[/list]
+
+[h2]Aviso sobre el uso de IA[/h2]
+Este mod se ha creado con ayuda de inteligencia artificial (Claude, de Anthropic) para el código y los textos. La portada y los grabados de los eventos se generaron con una IA de imágenes en local; después solo se recortaron y ajustaron de tamaño. Los versos citados en los eventos pertenecen a poemas de dominio público y llevan indicado su autor.
+
+----------------------------------------
+
+[h1]World Crisis (Crisis Mundial)[/h1]
+[i]"Nothing beside remains." — Shelley[/i]
+
+The nineteenth century was not only progress. This mod adds world pandemics and calamities that spread state by state, hit markets and population, and put your laws and your government to the test.
+
+[h2]Features[/h2]
+[list]
+[*][b]Almanac of Calamities:[/b] at the start of the game you pick a difficulty in one click, from [i]A Quiet Chronicle[/i] (very easy) to [i]The End of the World[/i] (brutal). You can then fine-tune everything in the journal until the first year ends: which crises, when, frequency and harshness (five levels each), omens, the collapse of nations, and whether you want only historical evils or fantastic ones too.
+[*][b]Pandemics:[/b] cholera, typhus, yellow fever, influenza, plague, consumption and infantile paralysis, plus legendary diseases if you enable them. They spread over land and sea and mutate, and progress brings new ones. You can quarantine, close the ports or fund a vaccine.
+[*][b]Local outbreaks[/b] that start inside your own country, separate from the world pandemic.
+[*][b]Climate crises:[/b] the great ice storm, the great drought, the long night and the red sun, each with its own emergency laws. Ice and drought never overlap.
+[*][b]Earthquakes, tsunamis, volcanoes and meteors.[/b] A great eruption can bring years without a summer.
+[*][b]Crises of progress:[/b] the great crash, the great coal fog and, optionally, the wandering sparks. When the world modernises (through technology, or with mods that lengthen the game) come the chemical cloud, the great blackout and the ash of the atom, and, as an unreal calamity, the runaway automata.
+[*][b]Modern diseases:[/b] the jungle fever of the plantations, the virus that travels by air and the germs that resist antibiotics. They only appear once the world has advanced far enough.
+[*][b]Secret societies:[/b] reformist brotherhoods, palace cabals, dynamiters and circles of ancient rites.
+[*][b]Visitors from beyond the sky[/b], only if you enable unreal calamities.
+[*][b]Real consequences:[/b] prices rise, people go hungry or cold depending on what they can afford, radicals grow, empty states are abandoned and a nearly depopulated, bankrupt nation can vanish. A neighbour (you too) can absorb it, but inherits its ruins, debts and grudges: the bigger and emptier it is, and the more powerful the absorber, the more it costs.
+[*][b]Laws decide who dies first:[/b] the poor, the enslaved and discriminated communities suffer most.
+[*][b]Every decision costs according to your country:[/b] each measure costs a share of your GDP and changes with your laws (health, welfare, economic system), banking, railways, debt and gold reserves. Laws also decide how much loyalty relief wins and how many radicals a crackdown leaves.
+[*][b]Options follow your institutions:[/b] without a health system there are no hospitals to prepare or doctors to send, and without police the militia goes instead. Notices offer paid measures with real effects, and ignoring an omen costs you when the crisis comes.
+[*][b]News travels with technology:[/b] it arrives by mail ship, through a neighbour's telegraph, by your own telegraph or by radio, depending on your technology, your neighbours' and your continent's.
+[*][b]Lost harvests:[/b] droughts, frost, volcanic ash and years without summer cut grain farms, and the price of grain feels it.
+[*][b]Social cost of industrialisation:[/b] every new factory or mine adds social pressure in its state: slums, cholera, strikes, machine breakers and accidents. Labour laws, health care and workplace safety relieve it, and a construction boom that grows too fast overheats prices and rents.
+[*][b]Brutal war:[/b] battles kill more and fewer wounded return; long wars wear down living standards, credit and output; mobilisation empties the factories and ravaged or occupied states go hungry. Events for casualty lists, camp fever, hunger behind the front, war credit and returning veterans. It affects every country.
+[*][b]Balance of power:[/b] if you dominate the world in wealth, prestige or infamy, the powers band together against you in stages (suspicion, containment and grand coalition). You can calm them, defy them or win over the strongest. Game rule with Normal, Hard and Brutal levels.
+[*][b]Harsher values (always on):[/b] prices can range from 0.1x to 1.9x their base (shortages hurt and gluts ruin producers), declaring bankruptcy radicalises 25 % of all pops, and half of attrition losses are deaths.
+[*]Poor and backward countries are more vulnerable. No crisis begins in the first year of the game (1836 in the base game).
+[/list]
+
+[h2]Compatibility[/h2]
+[list]
+[*]Victoria 3 1.15. It does not overwrite any base-game file, so it works with most mods.
+[*]It changes four game values (defines). The last loaded mod wins: E&F (0.99) and The Great Revision (0.85) also change the price range; load Crisis Mundial after them to use its 0.9.
+[*]File-checked against The Great Revision, E&F, Tech & Res, Morgenröte, Power Blocs Expanded, Speculative Markets, Super Victoria Events and others: none of them touches its files. With economic-cycle mods (TGR, Speculative Markets, E&F) the crises add up; if that is too much, pick "Progress: Unreal Only" or "Progress: None" in the almanac.
+[*][b]Mods that change the era:[/b] every deadline is counted from the start of the game, not from 1836, and diseases arrive by historical date or by technology level, whichever comes first. It adapts to mods that start earlier (Basileia Romaion 1736), later (Interwar Timeline 1935–2026, Youjo Senki 1900) or run past 1936 (Project Utopia - Extended Timeline, Vic3TimelineExtended): after 100 years of play, crises become frequent again.
+[*][b]No clashes expected, judging by their descriptions:[/b] Shocks to the System, Headlines, Newspaper World News, War Is Politics, Ultra Historical Demography and Workforce, Grey's Soft Pop Adjustments, Political & Economic Changes, Less Annoying General Strike and An Gorta Mór (its famine adds to the drought).
+[*][b]Compatible, but the effects add up:[/b] war mods such as War Support Rework, Waddle War Rework, Art of War, Maneuver Warfare or Concert of Powers; with them, the brutal war rule on "Normal" is usually enough.
+[*][b]Other worlds and total conversions[/b] (Anbennar, Realms of Exether, Manaflow, The New Order, Atlantropa, Randomised World, Unwritten History): they work [b]without patches[/b]. At the start of the game the mod detects Anbennar, Realms of Exether, Manaflow and The New Order on its own: the crises follow the map's own climate (frosts, droughts, earthquakes, frozen seas) and the texts and main engravings adapt to each world. Atlantropa cannot be detected automatically: choose [i]Crisis Mundial: world → Atlantropa[/i] in the game rules and the drained Mediterranean will join the drought. Randomised World and Unwritten History use the Earth map. Tested in play with Realms of Exether. [i]Note:[/i] the current Anbennar release is built for patch 1.13; Crisis Mundial will detect it once Anbennar is updated to 1.15.
+[*]With Tech & Res or Vic3TimelineExtended, their global warming makes drought more likely and the great winter less likely. Crisis Mundial adds no warming of its own, so it is never counted twice.
+[*]Languages: Spanish and English.
+[/list]
+
+[h2]AI disclosure[/h2]
+This mod was made with the help of artificial intelligence (Claude, by Anthropic) for code and text. The cover and the event engravings were made with an image-generating AI run locally; they were only cropped and resized afterwards. The verses quoted in events come from public-domain poems and are credited to their authors.

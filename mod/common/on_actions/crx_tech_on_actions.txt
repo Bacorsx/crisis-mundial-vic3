@@ -1,0 +1,79 @@
+﻿# Crisis Mundial - technology pulses (only appended to base-game lists)
+
+on_yearly_pulse = {
+	on_actions = { crx_tech_yearly }
+}
+
+on_monthly_pulse = {
+	on_actions = { crx_tech_monthly }
+}
+
+on_monthly_pulse_state = {
+	on_actions = { crx_tech_monthly_state }
+}
+
+on_monthly_pulse_country = {
+	on_actions = { crx_tech_monthly_country }
+}
+
+crx_tech_yearly = {
+	effect = {
+		crx_update_tech_level = yes
+		if = {
+			limit = {
+				crx_tech_allowed = yes
+				crx_tech_free = yes
+				crx_window_ok = yes
+				OR = {
+					AND = { crx_tech_real_ok = yes crx_crash_possible = yes }
+					AND = { crx_tech_real_ok = yes crx_smog_possible = yes }
+					AND = { crx_tech_unreal_ok = yes crx_sparks_possible = yes }
+				}
+			}
+			random = {
+				chance = crx_tech_start_chance
+				crx_queue_tech = yes
+			}
+		}
+	}
+}
+
+crx_tech_monthly = {
+	effect = {
+		if = {
+			limit = { NOT = { has_global_variable = crx_tech_lead } }
+			crx_update_tech_level = yes
+		}
+		if = {
+			limit = { has_global_variable = crx_tech_pending }
+			change_global_variable = { name = crx_tech_pending add = -1 }
+			if = {
+				limit = { global_var:crx_tech_pending <= 0 }
+				remove_global_variable = crx_tech_pending
+				crx_start_tech = yes
+			}
+		}
+		if = {
+			limit = { has_global_variable = crx_tech_active }
+			crx_tech_global_monthly = yes
+		}
+	}
+}
+
+crx_tech_monthly_state = {
+	trigger = { has_variable = crx_tc }
+	effect = {
+		crx_tc_monthly = yes
+	}
+}
+
+crx_tech_monthly_country = {
+	trigger = { has_global_variable = crx_tech_active }
+	effect = {
+		if = {
+			limit = { has_variable = crx_crash }
+			crx_crash_monthly = yes
+		}
+		crx_tech_country_monthly = yes
+	}
+}

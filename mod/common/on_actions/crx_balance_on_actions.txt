@@ -1,0 +1,15 @@
+﻿# Crisis Mundial - balance of power. Only adds to the base-game half-yearly country pulse.
+
+on_half_yearly_pulse_country = {
+	on_actions = { crx_balance_pulse }
+}
+
+crx_balance_pulse = {
+	trigger = {
+		is_player = yes
+		crx_coalition_on = yes
+	}
+	effect = {
+		crx_heg_update = yes
+	}
+}

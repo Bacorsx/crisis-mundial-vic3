@@ -1,0 +1,9 @@
+﻿# Crisis Mundial - the earth and the sky (only appended to base-game lists)
+
+on_yearly_pulse = {
+	on_actions = { crx_geo_yearly_pulse }
+}
+
+crx_geo_yearly_pulse = {
+	effect = { crx_geo_yearly = yes }
+}

@@ -1,0 +1,15 @@
+﻿# Crisis Mundial - social cost of industrialisation
+
+crx_ind_on = {
+	NOT = { has_game_rule = crx_ind_off }
+}
+
+# state scope: has industry or mining
+crx_ind_has_industry = {
+	any_scope_building = {
+		OR = {
+			is_building_group = bg_manufacturing
+			is_building_group = bg_mining
+		}
+	}
+}

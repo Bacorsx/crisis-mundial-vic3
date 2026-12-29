@@ -1,0 +1,15 @@
+﻿# Crisis Mundial - the earth and the sky: yearly chances (0-100, no scope).
+# Geology does not care about the era of the game: only the almanac frequency applies.
+
+crx_quake_chance = {
+	value = 7
+	multiply = crx_freq_mult
+}
+crx_volcano_chance = {
+	value = 4
+	multiply = crx_freq_mult
+}
+crx_meteor_chance = {
+	value = 1
+	multiply = crx_freq_mult
+}

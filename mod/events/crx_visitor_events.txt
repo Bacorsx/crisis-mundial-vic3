@@ -1,0 +1,123 @@
+﻿namespace = crxv
+
+# Crisis Mundial - visitors from beyond the sky (unreal)
+
+crxv.1 = {
+	type = country_event
+	title = crxv.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxv.1.d_star trigger = { has_global_variable = crx_geo_kind global_var:crx_geo_kind = 4 } }
+			triggered_desc = { desc = crxv.1.d_w_anbennar trigger = { crx_world_is = { W = 1 } } }
+			triggered_desc = { desc = crxv.1.d_w_exether trigger = { crx_world_is = { W = 2 } } }
+			triggered_desc = { desc = crxv.1.d_w_manaflow trigger = { crx_world_is = { W = 3 } } }
+			triggered_desc = { desc = crxv.1.d_w_tno trigger = { crx_world_is = { W = 4 } } }
+			desc = crxv.1.d
+		}
+	}
+	flavor = crxv.1.f
+	event_image = { trigger = { crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_lights.dds" }
+	event_image = { trigger = { crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_lights.dds" }
+	event_image = { trigger = { crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_lights.dds" }
+	event_image = { trigger = { crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_lights.dds" }
+	event_image = { trigger = { NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } } } texture = "gfx/event_pictures/crx_lights.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	duration = 3
+
+	immediate = {
+		global_var:crx_vis_landing = { save_scope_as = crx_vis_state }
+	}
+
+	option = {
+		name = crxv.1.a
+		default_option = yes
+	}
+	option = {
+		name = crxv.1.b
+		crx_vis_silence = yes
+	}
+}
+
+crxv.2 = {
+	type = country_event
+	title = crxv.2.t
+	desc = crxv.2.d
+	flavor = crxv.2.f
+	event_image = { texture = "gfx/event_pictures/crx_vanished.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	duration = 3
+
+	trigger = { any_scope_state = { has_variable = crx_vis } }
+
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_vis }
+			save_scope_as = crx_vis_state
+		}
+	}
+
+	option = {
+		name = crxv.2.a
+		default_option = yes
+		add_treasury = crx_cost_small_neg
+		scope:crx_vis_state ?= { add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = lower } }
+	}
+	option = {
+		name = crxv.2.b
+		scope:crx_vis_state ?= { add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = middle } }
+	}
+}
+
+crxv.3 = {
+	type = country_event
+	title = crxv.3.t
+	desc = crxv.3.d
+	flavor = crxv.3.f
+	event_image = { texture = "gfx/event_pictures/crx_gift.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+
+	trigger = { any_scope_state = { has_variable = crx_vis } }
+
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_vis }
+			save_scope_as = crx_vis_state
+		}
+	}
+
+	option = {
+		name = crxv.3.a
+		default_option = yes
+		add_modifier = { name = crx_alien_science days = 365 }
+	}
+	option = {
+		name = crxv.3.b
+		capital = { add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = upper } }
+	}
+}
+
+crxv.4 = {
+	type = country_event
+	title = crxv.4.t
+	desc = crxv.4.d
+	flavor = crxv.4.f
+	event_image = { texture = "gfx/event_pictures/crx_gone.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	duration = 2
+
+	option = {
+		name = crxv.4.a
+		default_option = yes
+	}
+	# build an observatory to watch the sky
+	option = {
+		name = crxv.4.b
+		add_treasury = crx_cost_small_neg
+		add_modifier = { name = crx_observatory days = 3650 }
+	}
+}

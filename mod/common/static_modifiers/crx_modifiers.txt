@@ -1,0 +1,105 @@
+﻿# Crisis Mundial - modifiers of the pandemic (phase 1)
+
+# Infected state. Applied every month for 35 days with multiplier = crx_state_severity (1-10),
+# so at full load: +30% mortality, -15% throughput, -20% farms, -30% urban centers, -3 living
+# standard, -20% ports and trade capacity, +50% radicals and loyalists from living-standard changes.
+crx_infected = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_mortality_mult = 0.03
+	building_throughput_add = -0.015
+	state_infrastructure_mult = -0.01
+	building_port_throughput_add = -0.02
+	state_trade_capacity_mult = -0.02
+	# market: sick workers, closed shops, hoarding
+	building_urban_center_throughput_add = -0.03
+	building_group_bg_agriculture_throughput_add = -0.02
+	state_peasants_consumption_multiplier_add = 0.005
+	state_standard_of_living_add = -0.3
+	state_radicals_and_loyalists_from_sol_change_mult = 0.05
+	# who dies most: the poor in crowded places, and the doctors who treat them
+	state_slaves_mortality_mult = 0.003
+	state_laborers_mortality_mult = 0.002
+	state_machinists_mortality_mult = 0.002
+	state_academics_mortality_mult = 0.002
+	state_soldiers_mortality_mult = 0.001
+	state_aristocrats_mortality_mult = -0.002
+}
+
+# Recently recovered: cannot be reinfected for a while
+crx_recovered = {
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	state_mortality_mult = 0.01
+}
+
+# National quarantine (button). Slows the outbreak; the economy pays for it.
+crx_quarantine = {
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	building_throughput_add = -0.05
+	state_trade_capacity_mult = -0.15
+	state_infrastructure_mult = -0.1
+}
+
+# Ports closed (button). No contagion by sea, much less trade.
+crx_ports_closed = {
+	icon = gfx/interface/icons/event_icons/event_map.dds
+	building_port_throughput_add = -0.4
+	state_trade_capacity_mult = -0.3
+}
+
+# Public alarm after admitting the outbreak
+crx_public_alarm = {
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	building_throughput_add = -0.03
+}
+
+# The cover-up came out
+crx_scandal_modifier = {
+	icon = gfx/interface/icons/event_icons/event_scales.dds
+	country_legitimacy_base_add = -10
+}
+
+# Our scientists helped make the vaccine
+crx_vaccine_pride = {
+	icon = gfx/interface/icons/event_icons/event_scales.dds
+	country_prestige_mult = 0.1
+}
+
+# Rationing during panic buying: calmer streets, slower economy
+crx_rationing = {
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	building_throughput_add = -0.03
+	state_radicals_from_political_movements_mult = -0.1
+}
+
+# Panic buying left to the market: prices soar in the state.
+crx_panic_prices = {
+	icon = gfx/interface/icons/event_icons/event_scales.dds
+	state_standard_of_living_add = -3
+	state_peasants_consumption_multiplier_add = 0.1
+	building_goods_input_mult = 0.08
+	state_mortality_mult = 0.1
+	building_group_bg_agriculture_throughput_add = -0.25
+	goods_output_fruit_mult = -0.2
+	building_group_bg_ranching_throughput_add = -0.2
+}
+
+
+# --- legendary diseases (state, monthly; multiplier = severity 1-10) ---
+crx_leaden_sleep = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	building_throughput_add = -0.015
+	state_mortality_mult = 0.001
+}
+
+crx_ash_fever = {
+	icon = gfx/interface/icons/event_icons/event_industry.dds
+	building_group_bg_mining_throughput_add = -0.03
+	state_laborers_mortality_mult = 0.003
+	state_mortality_mult = 0.003
+}
+
+crx_whispers = {
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	state_radicals_from_political_movements_mult = 0.03
+	building_throughput_add = -0.005
+}

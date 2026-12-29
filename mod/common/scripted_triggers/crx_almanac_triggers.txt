@@ -1,0 +1,98 @@
+﻿# Crisis Mundial - the almanac (settings chosen at the start of each game) and the crisis director
+
+# crx_set_is = { S = dis V = 2 }  ->  global_var:crx_set_dis = 2 (safe if not set yet)
+crx_set_is = {
+	has_global_variable = crx_set_$S$
+	global_var:crx_set_$S$ = $V$
+}
+
+# disease kinds allowed (dis: 0 all, 1 real only, 2 legendary only, 3 none)
+crx_real_ok = {
+	NOT = { crx_set_is = { S = dis V = 2 } }
+}
+crx_fantasy_ok = {
+	OR = {
+		crx_set_is = { S = dis V = 0 }
+		crx_set_is = { S = dis V = 2 }
+	}
+}
+
+crx_pandemic_allowed = {
+	NOT = { has_game_rule = crx_pandemic_off }
+	NOT = { crx_set_is = { S = dis V = 3 } }
+}
+crx_storm_allowed = {
+	NOT = { has_game_rule = crx_storm_off }
+	NOT = { crx_set_is = { S = clim V = 3 } }
+}
+crx_drought_allowed = {
+	NOT = { has_game_rule = crx_drought_off }
+	# ash in the sky after a great eruption or impact: no heat drought
+	NOT = { has_global_variable = crx_volcanic_veil }
+	NOT = { crx_set_is = { S = clim V = 3 } }
+}
+
+# time, in years since the game started (base-game dates in brackets):
+# 0 any time after the first year, 1 at once, 2 early (years 1-29, 1837-1865), 3 mid (24-63, 1860-1899), 4 late (59+, 1895-)
+crx_window_ok = {
+	OR = {
+		AND = { crx_set_is = { S = time V = 0 } crx_started = yes }
+		AND = { crx_set_is = { S = time V = 1 } crx_started = yes }
+		AND = { crx_set_is = { S = time V = 2 } crx_started = yes crx_years_below = { Y = 30 } }
+		AND = { crx_set_is = { S = time V = 3 } crx_years_min = { Y = 24 } crx_years_below = { Y = 64 } }
+		AND = { crx_set_is = { S = time V = 4 } crx_years_min = { Y = 59 } }
+		AND = { NOT = { has_global_variable = crx_set_time } crx_started = yes }
+	}
+}
+
+# the last years of the chosen window: if nothing has happened yet, it happens now
+crx_window_closing = {
+	OR = {
+		AND = { crx_set_is = { S = time V = 2 } crx_years_min = { Y = 23 } crx_years_below = { Y = 30 } }
+		AND = { crx_set_is = { S = time V = 3 } crx_years_min = { Y = 57 } crx_years_below = { Y = 64 } }
+		AND = { crx_set_is = { S = time V = 4 } crx_years_min = { Y = 69 } }
+	}
+}
+
+# other calamities (oth: 0 all, 1 real only, 2 unreal only, 3 none):
+# earthquakes, volcanoes, meteors, secret societies (real); rituals, visitors (unreal)
+crx_oth_real_ok = {
+	OR = {
+		crx_set_is = { S = oth V = 0 }
+		crx_set_is = { S = oth V = 1 }
+		NOT = { has_global_variable = crx_set_oth }
+	}
+}
+crx_oth_fantasy_ok = {
+	OR = {
+		crx_set_is = { S = oth V = 0 }
+		crx_set_is = { S = oth V = 2 }
+		NOT = { has_global_variable = crx_set_oth }
+	}
+}
+
+# world technology tier at least / below T (no scope)
+crx_world_tier_min = {
+	has_global_variable = crx_tech_world
+	global_var:crx_tech_world >= $T$
+}
+crx_world_tier_below = {
+	NOT = { crx_world_tier_min = { T = $T$ } }
+}
+
+# a country living through any crisis of this mod (root = country)
+crx_country_in_crisis = {
+	OR = {
+		has_variable = crx_crash
+		any_scope_state = {
+			OR = {
+				has_variable = crx_load
+				has_variable = crx_frost
+				has_variable = crx_dry
+				has_variable = crx_lo
+				has_variable = crx_tc
+				has_variable = crx_vis
+			}
+		}
+	}
+}

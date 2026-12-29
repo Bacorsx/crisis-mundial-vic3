@@ -1,0 +1,136 @@
+﻿# Crisis Mundial - local outbreaks: effects
+
+# yearly roll (root = country)
+crx_lo_roll = {
+	if = {
+		limit = { crx_lo_can_start = yes }
+		random = {
+			chance = crx_lo_start_chance
+			crx_lo_start = yes
+		}
+	}
+}
+
+crx_lo_pick_kind = {
+	random_list = {
+		20 = { trigger = { crx_real_ok = yes crx_lo_not_pandemic = { D = 1 } } set_variable = { name = crx_lo_kind value = 1 } }
+		15 = { trigger = { crx_real_ok = yes crx_lo_not_pandemic = { D = 1 } any_scope_state = { has_variable = crx_dry } } set_variable = { name = crx_lo_kind value = 1 } }
+		12 = { trigger = { crx_real_ok = yes crx_lo_not_pandemic = { D = 2 } } set_variable = { name = crx_lo_kind value = 2 } }
+		20 = { trigger = { crx_real_ok = yes crx_lo_not_pandemic = { D = 2 } is_at_war = yes } set_variable = { name = crx_lo_kind value = 2 } }
+		15 = { trigger = { crx_real_ok = yes crx_lo_not_pandemic = { D = 2 } any_scope_state = { has_variable = crx_frost } } set_variable = { name = crx_lo_kind value = 2 } }
+		15 = { trigger = { crx_real_ok = yes crx_lo_not_pandemic = { D = 3 } any_scope_state = { crx_lo_origin_ok = yes crx_warm_zone = yes NOT = { has_variable = crx_frost } } } set_variable = { name = crx_lo_kind value = 3 } }
+		15 = { trigger = { crx_real_ok = yes } set_variable = { name = crx_lo_kind value = 4 } }
+		10 = { trigger = { crx_real_ok = yes } set_variable = { name = crx_lo_kind value = 5 } }
+		10 = { trigger = { crx_real_ok = yes crx_world_tier_min = { T = 3 } } set_variable = { name = crx_lo_kind value = 5 } }
+		12 = { trigger = { crx_real_ok = yes crx_lo_not_pandemic = { D = 9 } crx_world_tier_min = { T = 5 } } set_variable = { name = crx_lo_kind value = 6 } }
+		8 = { trigger = { crx_fantasy_ok = yes } set_variable = { name = crx_lo_kind value = 7 } }
+		15 = { trigger = { crx_set_is = { S = dis V = 2 } } set_variable = { name = crx_lo_kind value = 7 } }
+	}
+}
+
+crx_lo_start = {
+	crx_lo_pick_kind = yes
+	if = {
+		limit = {
+			has_variable = crx_lo_kind
+			any_scope_state = { crx_lo_origin_ok = yes crx_lo_kind_fits = yes }
+		}
+		crx_record_population = yes
+		random_scope_state = {
+			limit = { crx_lo_origin_ok = yes crx_lo_kind_fits = yes }
+			set_variable = { name = crx_lo value = 25 }
+			set_variable = { name = crx_lo_months value = 0 }
+			save_scope_as = crx_lo_new
+			owner = { set_variable = { name = crx_lo_origin value = scope:crx_lo_new } }
+		}
+		if = {
+			limit = { is_player = yes }
+			trigger_event = { id = crxl.1 days = 1 }
+		}
+	}
+	else_if = {
+		limit = { has_variable = crx_lo_kind }
+		remove_variable = crx_lo_kind
+	}
+}
+
+crx_lo_do_quarantine = {
+	set_variable = { name = crx_lo_quarantine days = 365 }
+	add_modifier = { name = crx_lo_quarantine days = 365 }
+}
+
+# monthly (root = state with crx_lo)
+crx_lo_monthly = {
+	change_variable = { name = crx_lo add = crx_lo_change }
+	change_variable = { name = crx_lo_months add = 1 }
+	if = {
+		limit = { var:crx_lo <= 0 }
+		crx_lo_clear = yes
+	}
+	else = {
+		if = { limit = { var:crx_lo > 100 } set_variable = { name = crx_lo value = 100 } }
+		if = { limit = { has_modifier = crx_local_outbreak } remove_modifier = crx_local_outbreak }
+		add_modifier = { name = crx_local_outbreak days = 35 multiplier = crx_lo_severity }
+		if = {
+			limit = { crx_lo_severity >= 7 }
+			kill_population_percent_in_state = { percent = 0.005 }
+			crx_unequal_deaths = { HI = 0.0015 LO = 0.0008 }
+		}
+		else_if = {
+			limit = { crx_lo_severity >= 4 }
+			kill_population_percent_in_state = { percent = 0.0025 }
+			crx_unequal_deaths = { HI = 0.0008 LO = 0.0004 }
+		}
+		else = {
+			kill_population_percent_in_state = { percent = 0.0008 }
+			crx_unequal_deaths = { HI = 0.0003 LO = 0.0001 }
+		}
+		# it stays inside the country: roads, markets, barracks
+		owner = { save_scope_as = crx_lo_owner }
+		random = {
+			chance = crx_lo_spread_chance
+			random_neighbouring_state = {
+				limit = {
+					owner = scope:crx_lo_owner
+					crx_lo_origin_ok = yes
+					crx_lo_kind_fits = yes
+				}
+				set_variable = { name = crx_lo value = 10 }
+				set_variable = { name = crx_lo_months value = 0 }
+			}
+		}
+	}
+}
+
+crx_lo_clear = {
+	remove_variable = crx_lo
+	if = { limit = { has_variable = crx_lo_months } remove_variable = crx_lo_months }
+	if = { limit = { has_modifier = crx_local_outbreak } remove_modifier = crx_local_outbreak }
+	set_variable = { name = crx_lo_immune days = 1825 }
+}
+
+# monthly (root = country with crx_lo_kind)
+crx_lo_country_monthly = {
+	if = {
+		limit = { NOT = { any_scope_state = { has_variable = crx_lo } } }
+		set_variable = { name = crx_lo_last value = var:crx_lo_kind days = 90 }
+		remove_variable = crx_lo_kind
+		if = { limit = { has_variable = crx_lo_hidden } remove_variable = crx_lo_hidden }
+		set_variable = { name = crx_lo_cd days = 3650 }
+		if = {
+			limit = { is_player = yes }
+			trigger_event = { id = crxl.2 days = 1 }
+		}
+	}
+	else_if = {
+		limit = {
+			is_player = no
+			NOT = { has_variable = crx_lo_quarantine }
+			any_scope_state = { count >= 3 has_variable = crx_lo }
+		}
+		random = {
+			chance = 30
+			crx_lo_do_quarantine = yes
+		}
+	}
+}

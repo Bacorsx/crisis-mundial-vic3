@@ -1,0 +1,66 @@
+﻿# Crisis Mundial - balance of power
+# Player modifiers last 7 months and are renewed every half year, so they vanish by themselves.
+
+# stage 1: the chancelleries watch us
+crx_heg_watched = {
+	icon = gfx/interface/icons/event_icons/event_scales.dds
+	country_infamy_generation_mult = 0.15
+	country_leverage_generation_mult = -0.1
+}
+
+# stage 2: containment
+crx_heg_contained = {
+	icon = gfx/interface/icons/event_icons/event_scales.dds
+	country_infamy_generation_mult = 0.3
+	country_infamy_decay_mult = -0.15
+	country_leverage_generation_mult = -0.2
+}
+
+# stage 3: grand coalition
+crx_heg_coalition = {
+	icon = gfx/interface/icons/event_icons/event_military.dds
+	country_infamy_generation_mult = 0.5
+	country_infamy_decay_mult = -0.3
+	country_leverage_generation_mult = -0.3
+	country_diplomatic_play_maneuvers_add = -10
+}
+
+# choices (5 years)
+crx_heg_concessions = {
+	icon = gfx/interface/icons/event_icons/event_scales.dds
+	country_construction_goods_cost_mult = 0.1
+	country_prestige_mult = -0.15
+}
+
+crx_heg_defiant = {
+	icon = gfx/interface/icons/event_icons/event_military.dds
+	country_prestige_mult = 0.15
+	country_authority_mult = 0.05
+}
+
+crx_heg_bought_friend = {
+	icon = gfx/interface/icons/event_icons/event_scales.dds
+	country_influence_mult = -0.15
+}
+
+# coalition members (AI only), renewed every half year
+crx_coal_member_1 = {
+	icon = gfx/interface/icons/event_icons/event_military.dds
+	unit_offense_mult = 0.05
+	unit_defense_mult = 0.05
+}
+
+crx_coal_member_2 = {
+	icon = gfx/interface/icons/event_icons/event_military.dds
+	unit_offense_mult = 0.1
+	unit_defense_mult = 0.1
+	country_military_goods_cost_mult = -0.1
+}
+
+crx_coal_member_3 = {
+	icon = gfx/interface/icons/event_icons/event_military.dds
+	unit_offense_mult = 0.15
+	unit_defense_mult = 0.15
+	country_military_goods_cost_mult = -0.2
+	building_training_rate_mult = 0.25
+}

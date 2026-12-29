@@ -1,0 +1,38 @@
+﻿# Crisis Mundial - depopulation pulses. Only adds to the base-game pulse lists.
+on_monthly_pulse_state = {
+	on_actions = { crx_people_monthly_state }
+}
+on_monthly_pulse_country = {
+	on_actions = { crx_people_monthly_country }
+}
+
+crx_people_monthly_state = {
+	trigger = {
+		NOT = { crx_set_is = { S = collapse V = 1 } }
+		has_variable = crx_pop_base
+		OR = {
+			has_variable = crx_load
+			has_variable = crx_frost
+			has_variable = crx_dry
+		}
+	}
+	effect = {
+		crx_state_depopulation = yes
+	}
+}
+
+crx_people_monthly_country = {
+	trigger = {
+		NOT = { crx_set_is = { S = collapse V = 1 } }
+		has_variable = crx_pop_base
+		NOT = { is_country_type = decentralized }
+		OR = {
+			has_global_variable = crx_active
+			has_global_variable = crx_storm_active
+			has_global_variable = crx_drought_active
+		}
+	}
+	effect = {
+		crx_country_depopulation = yes
+	}
+}

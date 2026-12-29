@@ -1,0 +1,266 @@
+﻿namespace = crxo
+
+# Crisis Mundial - the almanac and the omens that come before each crisis
+
+crxo.0 = {
+	type = country_event
+	title = crxo.0.t
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxo.0.d_w_anbennar trigger = { crx_world_is = { W = 1 } } }
+			triggered_desc = { desc = crxo.0.d_w_exether trigger = { crx_world_is = { W = 2 } } }
+			triggered_desc = { desc = crxo.0.d_w_manaflow trigger = { crx_world_is = { W = 3 } } }
+			triggered_desc = { desc = crxo.0.d_w_tno trigger = { crx_world_is = { W = 4 } } }
+			desc = crxo.0.d
+		}
+	}
+	flavor = crxo.0.f
+	event_image = { trigger = { crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_almanac.dds" }
+	event_image = { trigger = { crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_almanac.dds" }
+	event_image = { trigger = { crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_almanac.dds" }
+	event_image = { trigger = { crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_almanac.dds" }
+	event_image = { trigger = { NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } } } texture = "gfx/event_pictures/crx_almanac.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 3
+
+	# difficulty presets: they fill the almanac at once; it can still be fine-tuned in the journal until the first year ends
+	option = {
+		name = crxo.0.a
+		crx_settings_init = yes
+		set_global_variable = { name = crx_set_sev value = 3 }
+		set_global_variable = { name = crx_set_freq value = 3 }
+		set_global_variable = { name = crx_set_omen value = 0 }
+		set_global_variable = { name = crx_set_collapse value = 1 }
+		custom_tooltip = crxo.0.a_tt
+	}
+	option = {
+		name = crxo.0.b
+		crx_settings_init = yes
+		set_global_variable = { name = crx_set_sev value = 1 }
+		set_global_variable = { name = crx_set_freq value = 1 }
+		set_global_variable = { name = crx_set_omen value = 0 }
+		set_global_variable = { name = crx_set_collapse value = 1 }
+		custom_tooltip = crxo.0.b_tt
+	}
+	option = {
+		name = crxo.0.c
+		default_option = yes
+		crx_settings_init = yes
+		set_global_variable = { name = crx_set_sev value = 0 }
+		set_global_variable = { name = crx_set_freq value = 0 }
+		set_global_variable = { name = crx_set_omen value = 0 }
+		set_global_variable = { name = crx_set_collapse value = 0 }
+		custom_tooltip = crxo.0.c_tt
+	}
+	option = {
+		name = crxo.0.d_preset
+		crx_settings_init = yes
+		set_global_variable = { name = crx_set_sev value = 2 }
+		set_global_variable = { name = crx_set_freq value = 2 }
+		set_global_variable = { name = crx_set_omen value = 0 }
+		set_global_variable = { name = crx_set_collapse value = 0 }
+		custom_tooltip = crxo.0.d_preset_tt
+	}
+	option = {
+		name = crxo.0.e
+		crx_settings_init = yes
+		set_global_variable = { name = crx_set_sev value = 4 }
+		set_global_variable = { name = crx_set_freq value = 4 }
+		set_global_variable = { name = crx_set_omen value = 1 }
+		set_global_variable = { name = crx_set_collapse value = 0 }
+		custom_tooltip = crxo.0.e_tt
+	}
+	# leave everything as it is and adjust it in the journal
+	option = {
+		name = crxo.0.f_opt
+		crx_settings_init = yes
+		custom_tooltip = crxo.0.f_opt_tt
+	}
+}
+
+crxo.1 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crxo.1.t_d1 trigger = { global_var:crx_disease = 1 } }
+			triggered_desc = { desc = crxo.1.t_d2 trigger = { global_var:crx_disease = 2 } }
+			triggered_desc = { desc = crxo.1.t_d3 trigger = { global_var:crx_disease = 3 } }
+			triggered_desc = { desc = crxo.1.t_d4 trigger = { global_var:crx_disease = 4 } }
+			triggered_desc = { desc = crxo.1.t_d5 trigger = { global_var:crx_disease = 5 } }
+			triggered_desc = { desc = crxo.1.t_d6 trigger = { global_var:crx_disease = 6 } }
+			triggered_desc = { desc = crxo.1.t_d7 trigger = { global_var:crx_disease = 7 } }
+			triggered_desc = { desc = crxo.1.t_d8 trigger = { global_var:crx_disease = 8 } }
+			triggered_desc = { desc = crxo.1.t_d9 trigger = { global_var:crx_disease = 9 } }
+			triggered_desc = { desc = crxo.1.t_d10 trigger = { global_var:crx_disease = 10 } }
+			triggered_desc = { desc = crxo.1.t_d11 trigger = { global_var:crx_disease = 11 } }
+			triggered_desc = { desc = crxo.1.t_d12 trigger = { global_var:crx_disease = 12 } }
+			triggered_desc = { desc = crxo.1.t_d13 trigger = { global_var:crx_disease = 13 } }
+			triggered_desc = { desc = crxo.1.t_d14 trigger = { global_var:crx_disease = 14 } }
+			desc = crxo.1.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxo.1.d_d1 trigger = { global_var:crx_disease = 1 } }
+			triggered_desc = { desc = crxo.1.d_d2 trigger = { global_var:crx_disease = 2 } }
+			triggered_desc = { desc = crxo.1.d_d3 trigger = { global_var:crx_disease = 3 } }
+			triggered_desc = { desc = crxo.1.d_d4 trigger = { global_var:crx_disease = 4 } }
+			triggered_desc = { desc = crxo.1.d_d5 trigger = { global_var:crx_disease = 5 } }
+			triggered_desc = { desc = crxo.1.d_d6 trigger = { global_var:crx_disease = 6 } }
+			triggered_desc = { desc = crxo.1.d_d7 trigger = { global_var:crx_disease = 7 } }
+			triggered_desc = { desc = crxo.1.d_d8 trigger = { global_var:crx_disease = 8 } }
+			triggered_desc = { desc = crxo.1.d_d9 trigger = { global_var:crx_disease = 9 } }
+			triggered_desc = { desc = crxo.1.d_d10 trigger = { global_var:crx_disease = 10 } }
+			triggered_desc = { desc = crxo.1.d_d11 trigger = { global_var:crx_disease = 11 } }
+			triggered_desc = { desc = crxo.1.d_d12 trigger = { global_var:crx_disease = 12 } }
+			triggered_desc = { desc = crxo.1.d_d13 trigger = { global_var:crx_disease = 13 } }
+			triggered_desc = { desc = crxo.1.d_d14 trigger = { global_var:crx_disease = 14 } }
+			desc = crxo.1.d
+		}
+	}
+	flavor = crxo.1.f
+	event_image = { texture = "gfx/event_pictures/crx_omen_fever.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	duration = 3
+
+	# prepare the hospitals: a little money now
+	option = {
+		name = crxo.1.a
+		trigger = { NOT = { has_law = law_type:law_no_health_system } }
+		default_option = yes
+		add_treasury = crx_cost_small_neg
+		set_variable = crx_mem_prepared
+	}
+	option = {
+		name = crxo.1.c
+		trigger = { has_law = law_type:law_no_health_system }
+		default_option = yes
+		add_treasury = crx_cost_mid_neg
+		set_variable = crx_mem_prepared
+	}
+	option = {
+		name = crxo.1.b
+		set_variable = { name = crx_mem_ignored years = 10 }
+	}
+}
+
+crxo.2 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crxo.2.t_unreal trigger = { has_global_variable = crx_next_kind global_var:crx_next_kind = 1 } }
+			desc = crxo.2.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxo.2.d_unreal trigger = { has_global_variable = crx_next_kind global_var:crx_next_kind = 1 } }
+			desc = crxo.2.d
+		}
+	}
+	flavor = crxo.2.f
+	event_image = { texture = "gfx/event_pictures/crx_omen_cold.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	duration = 3
+
+	# store coal and grain
+	option = {
+		name = crxo.2.a
+		default_option = yes
+		add_treasury = crx_cost_small_neg
+		set_variable = crx_mem_prepared
+	}
+	option = {
+		name = crxo.2.b
+		set_variable = { name = crx_mem_ignored years = 10 }
+	}
+}
+
+crxo.3 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crxo.3.t_unreal trigger = { has_global_variable = crx_next_kind global_var:crx_next_kind = 1 } }
+			desc = crxo.3.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxo.3.d_unreal trigger = { has_global_variable = crx_next_kind global_var:crx_next_kind = 1 } }
+			desc = crxo.3.d
+		}
+	}
+	flavor = crxo.3.f
+	event_image = { texture = "gfx/event_pictures/crx_omen_wells.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	duration = 3
+
+	# fill the granaries and cisterns
+	option = {
+		name = crxo.3.a
+		default_option = yes
+		add_treasury = crx_cost_small_neg
+		set_variable = crx_mem_prepared
+	}
+	option = {
+		name = crxo.3.b
+		set_variable = { name = crx_mem_ignored years = 10 }
+	}
+}
+
+crxo.4 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crxo.4.t_1 trigger = { global_var:crx_tech_next = 1 } }
+			triggered_desc = { desc = crxo.4.t_2 trigger = { global_var:crx_tech_next = 2 } }
+			triggered_desc = { desc = crxo.4.t_4 trigger = { global_var:crx_tech_next = 4 } }
+			triggered_desc = { desc = crxo.4.t_5 trigger = { global_var:crx_tech_next = 5 } }
+			triggered_desc = { desc = crxo.4.t_6 trigger = { global_var:crx_tech_next = 6 } }
+			triggered_desc = { desc = crxo.4.t_7 trigger = { global_var:crx_tech_next = 7 } }
+			desc = crxo.4.t_3
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxo.4.d_1 trigger = { global_var:crx_tech_next = 1 } }
+			triggered_desc = { desc = crxo.4.d_2 trigger = { global_var:crx_tech_next = 2 } }
+			triggered_desc = { desc = crxo.4.d_4 trigger = { global_var:crx_tech_next = 4 } }
+			triggered_desc = { desc = crxo.4.d_5 trigger = { global_var:crx_tech_next = 5 } }
+			triggered_desc = { desc = crxo.4.d_6 trigger = { global_var:crx_tech_next = 6 } }
+			triggered_desc = { desc = crxo.4.d_7 trigger = { global_var:crx_tech_next = 7 } }
+			desc = crxo.4.d_3
+		}
+	}
+	flavor = crxo.4.f
+	event_image = { trigger = { global_var:crx_tech_next = 1 } texture = "gfx/event_pictures/crx_omen_spec.dds" }
+	event_image = { trigger = { global_var:crx_tech_next = 2 } texture = "gfx/event_pictures/crx_omen_sky.dds" }
+	event_image = { trigger = { NOR = { global_var:crx_tech_next = 1 global_var:crx_tech_next = 2 global_var:crx_tech_next = 4 global_var:crx_tech_next = 6 } } texture = "gfx/event_pictures/crx_omen_cables.dds" }
+	event_image = { trigger = { global_var:crx_tech_next = 4 } texture = "gfx/event_pictures/crx_omen_sky.dds" }
+	event_image = { trigger = { global_var:crx_tech_next = 6 } texture = "gfx/event_pictures/crx_omen_atom.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+
+	# prepare: costs a little now
+	option = {
+		name = crxo.4.a
+		default_option = yes
+		add_treasury = crx_cost_small_neg
+		if = {
+			limit = { global_var:crx_tech_next = 1 }
+			set_variable = { name = crx_law_rescue days = 365 }
+		}
+		else = {
+			set_variable = { name = crx_tech_prepared days = 730 }
+		}
+	}
+	option = {
+		name = crxo.4.b
+		set_variable = { name = crx_mem_ignored years = 10 }
+	}
+}

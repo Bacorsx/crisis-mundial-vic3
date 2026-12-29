@@ -1,0 +1,222 @@
+﻿# Crisis Mundial - balance of power
+# Runs every half year in the scope of each player country (root = the player).
+# Stages: 0 calm, 1 watched (45+), 2 containment (65+), 3 grand coalition (85+).
+# It rises one stage at a time and only falls 10 points below the threshold.
+
+crx_heg_update = {
+	set_variable = { name = crx_heg_threat value = crx_heg_threat_value }
+	set_local_variable = { name = crx_old value = 0 }
+	if = {
+		limit = { has_variable = crx_heg_stage }
+		set_local_variable = { name = crx_old value = var:crx_heg_stage }
+	}
+	set_local_variable = { name = crx_new value = 0 }
+	if = {
+		limit = { var:crx_heg_threat >= 85 }
+		set_local_variable = { name = crx_new value = 3 }
+	}
+	else_if = {
+		limit = { var:crx_heg_threat >= 65 }
+		set_local_variable = { name = crx_new value = 2 }
+	}
+	else_if = {
+		limit = { var:crx_heg_threat >= 45 }
+		set_local_variable = { name = crx_new value = 1 }
+	}
+	# hysteresis
+	if = {
+		limit = {
+			local_var:crx_new < local_var:crx_old
+			OR = {
+				AND = { local_var:crx_old = 3 var:crx_heg_threat >= 75 }
+				AND = { local_var:crx_old = 2 var:crx_heg_threat >= 55 }
+				AND = { local_var:crx_old = 1 var:crx_heg_threat >= 35 }
+			}
+		}
+		set_local_variable = { name = crx_new value = local_var:crx_old }
+	}
+	# one stage up at a time
+	if = {
+		limit = { local_var:crx_new > local_var:crx_old }
+		set_local_variable = { name = crx_new value = local_var:crx_old }
+		change_local_variable = { name = crx_new add = 1 }
+	}
+	set_variable = { name = crx_heg_stage value = local_var:crx_new }
+
+	# tell the player
+	if = {
+		limit = { local_var:crx_new > local_var:crx_old }
+		trigger_event = { id = crxb.1 popup = yes }
+	}
+	else_if = {
+		limit = { local_var:crx_new < local_var:crx_old }
+		trigger_event = { id = crxb.2 popup = yes }
+	}
+	if = {
+		limit = {
+			var:crx_heg_stage >= 1
+			NOT = { has_journal_entry = je_crx_balance }
+		}
+		add_journal_entry = { type = je_crx_balance }
+	}
+
+	crx_heg_apply = yes
+}
+
+crx_heg_clear_player_modifiers = {
+	if = {
+		limit = { has_modifier = crx_heg_watched }
+		remove_modifier = crx_heg_watched
+	}
+	if = {
+		limit = { has_modifier = crx_heg_contained }
+		remove_modifier = crx_heg_contained
+	}
+	if = {
+		limit = { has_modifier = crx_heg_coalition }
+		remove_modifier = crx_heg_coalition
+	}
+}
+
+# country scope = a coalition member; renews its modifier. $N$ = 1-3
+crx_coal_set_member_modifier = {
+	if = {
+		limit = { has_modifier = crx_coal_member_1 }
+		remove_modifier = crx_coal_member_1
+	}
+	if = {
+		limit = { has_modifier = crx_coal_member_2 }
+		remove_modifier = crx_coal_member_2
+	}
+	if = {
+		limit = { has_modifier = crx_coal_member_3 }
+		remove_modifier = crx_coal_member_3
+	}
+	add_modifier = { name = crx_coal_member_$N$ months = 7 }
+}
+
+# root = the player; the coalition against root breaks up
+crx_coal_dissolve = {
+	every_country = {
+		limit = { crx_coal_member_of_root = yes }
+		set_secret_goal = { country = root secret_goal = none }
+		remove_variable = crx_coal_of
+	}
+}
+
+crx_heg_apply = {
+	crx_heg_clear_player_modifiers = yes
+
+	# stage 1: worse relations with the powers, the player is watched
+	if = {
+		limit = { var:crx_heg_stage = 1 }
+		add_modifier = { name = crx_heg_watched months = 7 }
+		every_country = {
+			limit = { crx_coal_candidate = yes }
+			change_relations = { country = root value = -5 }
+		}
+	}
+
+	# stage 2 and 3: the powers take us as their target and draw closer to each other
+	if = {
+		limit = { var:crx_heg_stage >= 2 }
+		if = {
+			limit = { var:crx_heg_stage = 2 }
+			add_modifier = { name = crx_heg_contained months = 7 }
+		}
+		else = {
+			add_modifier = { name = crx_heg_coalition months = 7 }
+		}
+		every_country = {
+			limit = { crx_coal_candidate = yes }
+			set_variable = { name = crx_coal_of value = root }
+			set_secret_goal = { country = root secret_goal = antagonize }
+			if = {
+				limit = { root.var:crx_heg_stage = 3 }
+				change_relations = { country = root value = -12 }
+			}
+			else = {
+				change_relations = { country = root value = -8 }
+			}
+		}
+		# members warm to each other: shared enemy, easier treaties among them
+		every_country = {
+			limit = { crx_coal_member_of_root = yes }
+			every_country = {
+				limit = {
+					crx_coal_member_of_root = yes
+					NOT = { this = prev }
+				}
+				change_relations = { country = prev value = 3 }
+			}
+		}
+		# military help for the members
+		every_country = {
+			limit = { crx_coal_member_of_root = yes }
+			if = {
+				limit = { root.var:crx_heg_stage = 3 }
+				if = {
+					limit = { has_game_rule = crx_coalition_brutal }
+					crx_coal_set_member_modifier = { N = 3 }
+				}
+				else_if = {
+					limit = { has_game_rule = crx_coalition_hard }
+					crx_coal_set_member_modifier = { N = 2 }
+				}
+				else = {
+					crx_coal_set_member_modifier = { N = 1 }
+				}
+			}
+			else_if = {
+				limit = { has_game_rule = crx_coalition_brutal }
+				crx_coal_set_member_modifier = { N = 2 }
+			}
+			else_if = {
+				limit = { has_game_rule = crx_coalition_hard }
+				crx_coal_set_member_modifier = { N = 1 }
+			}
+		}
+	}
+	else = {
+		crx_coal_dissolve = yes
+	}
+
+	# stage 3: the two richest great powers of the coalition declare open rivalry; on brutal the richest also embargoes us
+	if = {
+		limit = { var:crx_heg_stage = 3 }
+		ordered_country = {
+			limit = {
+				crx_coal_member_of_root = yes
+				country_rank >= rank_value:great_power
+			}
+			order_by = gdp
+			min = 0
+			max = 1
+			check_range_bounds = no
+			if = {
+				limit = {
+					NOT = { has_diplomatic_pact = { who = root type = rivalry } }
+				}
+				create_diplomatic_pact = { country = root type = rivalry }
+			}
+		}
+		if = {
+			limit = { has_game_rule = crx_coalition_brutal }
+			ordered_country = {
+				limit = {
+					crx_coal_member_of_root = yes
+					country_rank >= rank_value:great_power
+				}
+				order_by = gdp
+				position = 0
+				check_range_bounds = no
+				if = {
+					limit = {
+						NOT = { has_diplomatic_pact = { who = root type = embargo } }
+					}
+					create_diplomatic_pact = { country = root type = embargo }
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,116 @@
+﻿# Crisis Mundial - brutal war. Renewed every month while it applies, so they vanish by themselves.
+
+# deadlier battles: more of the fallen die, fewer wounded return, more devastation
+crx_war_lethal_1 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_kill_rate_add = 0.1
+	unit_recovery_rate_add = -0.1
+	unit_devastation_mult = 0.25
+}
+crx_war_lethal_2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_kill_rate_add = 0.2
+	unit_recovery_rate_add = -0.2
+	unit_devastation_mult = 0.5
+}
+crx_war_lethal_3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_kill_rate_add = 0.3
+	unit_recovery_rate_add = -0.3
+	unit_devastation_mult = 0.75
+}
+
+# long wars wear the country down (and the wear lingers after the peace)
+crx_war_strain_1 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	state_standard_of_living_add = -0.3
+	country_loan_interest_rate_add = 0.005
+	state_radicals_and_loyalists_from_sol_change_mult = 0.03
+}
+crx_war_strain_2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	state_standard_of_living_add = -0.7
+	country_loan_interest_rate_add = 0.01
+	building_throughput_add = -0.03
+	country_war_support_casualties_mult = 0.25
+	state_radicals_and_loyalists_from_sol_change_mult = 0.05
+}
+crx_war_strain_3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	state_standard_of_living_add = -1.2
+	country_loan_interest_rate_add = 0.02
+	building_throughput_add = -0.06
+	country_war_support_casualties_mult = 0.5
+	state_radicals_and_loyalists_from_sol_change_mult = 0.08
+}
+
+# the workers are at the front
+crx_war_mobilized_1 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	building_group_bg_manufacturing_throughput_add = -0.04
+	building_group_bg_agriculture_throughput_add = -0.03
+}
+crx_war_mobilized_2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	building_group_bg_manufacturing_throughput_add = -0.07
+	building_group_bg_agriculture_throughput_add = -0.05
+}
+crx_war_mobilized_3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	building_group_bg_manufacturing_throughput_add = -0.1
+	building_group_bg_agriculture_throughput_add = -0.08
+}
+
+# state: devastated or occupied
+crx_war_ravaged_state = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	state_mortality_mult = 0.15
+	state_food_security_add = -0.1
+	state_standard_of_living_add = -1
+}
+
+# event choices
+crx_war_honest = {
+	icon = gfx/interface/icons/event_icons/event_newspaper.dds
+	country_war_support_casualties_mult = -0.2
+}
+crx_war_censored = {
+	icon = gfx/interface/icons/event_icons/event_newspaper.dds
+	country_war_support_casualties_mult = 0.1
+}
+crx_war_camp_fever_mild = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	military_formation_attrition_risk_add = 0.03
+}
+crx_war_camp_fever = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	military_formation_attrition_risk_add = 0.1
+	unit_morale_loss_mult = 0.15
+}
+crx_war_relief = {
+	icon = gfx/interface/icons/event_icons/event_default.dds
+	state_food_security_add = 0.1
+	state_mortality_mult = -0.1
+}
+crx_war_requisition = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = -0.1
+}
+crx_war_pensions = {
+	icon = gfx/interface/icons/event_icons/event_default.dds
+	country_military_wages_mult = 0.1
+}
+crx_war_beggars = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	state_standard_of_living_add = -0.3
+	state_radicals_and_loyalists_from_sol_change_mult = 0.03
+}
+crx_war_printing = {
+	icon = gfx/interface/icons/event_icons/event_trade.dds
+	country_minting_mult = 0.5
+	state_standard_of_living_add = -0.6
+}
+crx_war_bonds = {
+	icon = gfx/interface/icons/event_icons/event_trade.dds
+	country_loan_interest_rate_add = -0.01
+}

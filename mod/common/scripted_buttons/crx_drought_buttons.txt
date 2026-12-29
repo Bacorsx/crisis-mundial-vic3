@@ -1,0 +1,49 @@
+﻿# Crisis Mundial - measures of the great drought. They last until the rains.
+
+crx_law_water_button = {
+	name = "crx_law_water_button"
+	desc = "crx_law_water_button_desc"
+	visible = {
+		NOT = { has_variable = crx_law_water }
+	}
+	possible = {
+		has_global_variable = crx_drought_active
+	}
+	effect = {
+		crx_enact_water = yes
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_law_wells_button = {
+	name = "crx_law_wells_button"
+	desc = "crx_law_wells_button_desc"
+	visible = {
+		NOT = { has_variable = crx_law_wells }
+	}
+	possible = {
+		has_global_variable = crx_drought_active
+		gold_reserves >= 15000
+	}
+	effect = {
+		crx_enact_wells = yes
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_law_granaries_button = {
+	name = "crx_law_granaries_button"
+	desc = "crx_law_granaries_button_desc"
+	visible = {
+		NOT = { has_variable = crx_law_granaries }
+	}
+	possible = {
+		has_global_variable = crx_drought_active
+		gold_reserves >= 25000
+	}
+	effect = {
+		crx_enact_granaries = yes
+	}
+	ai_chance = { value = 0 }
+}
+

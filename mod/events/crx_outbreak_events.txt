@@ -1,0 +1,96 @@
+﻿namespace = crxl
+
+# Crisis Mundial - local outbreaks
+
+# ------------------------------------------------------------------ crxl.1 an epidemic in our country
+crxl.1 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crxl.1.t_1 trigger = { var:crx_lo_kind = 1 } }
+			triggered_desc = { desc = crxl.1.t_2 trigger = { var:crx_lo_kind = 2 } }
+			triggered_desc = { desc = crxl.1.t_3 trigger = { var:crx_lo_kind = 3 } }
+			triggered_desc = { desc = crxl.1.t_4 trigger = { var:crx_lo_kind = 4 } }
+			triggered_desc = { desc = crxl.1.t_5 trigger = { var:crx_lo_kind = 5 } }
+			triggered_desc = { desc = crxl.1.t_6 trigger = { var:crx_lo_kind = 6 } }
+			desc = crxl.1.t_7
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxl.1.d_1 trigger = { var:crx_lo_kind = 1 } }
+			triggered_desc = { desc = crxl.1.d_2 trigger = { var:crx_lo_kind = 2 } }
+			triggered_desc = { desc = crxl.1.d_3 trigger = { var:crx_lo_kind = 3 } }
+			triggered_desc = { desc = crxl.1.d_4 trigger = { var:crx_lo_kind = 4 } }
+			triggered_desc = { desc = crxl.1.d_5 trigger = { var:crx_lo_kind = 5 } }
+			triggered_desc = { desc = crxl.1.d_6 trigger = { var:crx_lo_kind = 6 } }
+			desc = crxl.1.d_7
+		}
+	}
+	flavor = crxl.1.f
+	event_image = { trigger = { var:crx_lo_kind = 1 } texture = "gfx/event_pictures/crx_cholera.dds" }
+	event_image = { trigger = { var:crx_lo_kind = 2 } texture = "gfx/event_pictures/crx_typhus.dds" }
+	event_image = { trigger = { var:crx_lo_kind = 3 } texture = "gfx/event_pictures/crx_yellow_fever.dds" }
+	event_image = { trigger = { var:crx_lo_kind = 4 } texture = "gfx/event_pictures/crx_smallpox.dds" }
+	event_image = { trigger = { var:crx_lo_kind = 5 } texture = "gfx/event_pictures/crx_diphtheria.dds" }
+	event_image = { trigger = { var:crx_lo_kind = 6 } texture = "gfx/event_pictures/crx_polio.dds" }
+	event_image = { trigger = { NOR = { var:crx_lo_kind = 1 var:crx_lo_kind = 2 var:crx_lo_kind = 3 var:crx_lo_kind = 4 var:crx_lo_kind = 5 var:crx_lo_kind = 6 } } texture = "gfx/event_pictures/crx_moon_fever.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	duration = 3
+
+	trigger = { has_variable = crx_lo_kind }
+
+	immediate = {
+		if = {
+			limit = { has_variable = crx_lo_origin }
+			var:crx_lo_origin = { save_scope_as = crx_lo_state }
+		}
+		else = {
+			capital = { save_scope_as = crx_lo_state }
+		}
+	}
+
+	option = {
+		name = crxl.1.a
+		default_option = yes
+		crx_lo_do_quarantine = yes
+	}
+	option = {
+		name = crxl.1.b
+		set_variable = { name = crx_lo_hidden days = 365 }
+	}
+}
+
+# ------------------------------------------------------------------ crxl.2 it is over
+crxl.2 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crxl.2.t_1 trigger = { var:crx_lo_last = 1 } }
+			triggered_desc = { desc = crxl.2.t_2 trigger = { var:crx_lo_last = 2 } }
+			triggered_desc = { desc = crxl.2.t_3 trigger = { var:crx_lo_last = 3 } }
+			triggered_desc = { desc = crxl.2.t_4 trigger = { var:crx_lo_last = 4 } }
+			triggered_desc = { desc = crxl.2.t_5 trigger = { var:crx_lo_last = 5 } }
+			triggered_desc = { desc = crxl.2.t_6 trigger = { var:crx_lo_last = 6 } }
+			desc = crxl.2.t_7
+		}
+	}
+	desc = crxl.2.d
+	flavor = crxl.2.f
+	event_image = { texture = "gfx/event_pictures/crx_outbreak_remits.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	duration = 2
+
+	option = {
+		name = crxl.2.a
+		default_option = yes
+	}
+	# clean up the stricken quarter so it does not happen again
+	option = {
+		name = crxl.2.b
+		add_treasury = crx_cost_small_neg
+		add_modifier = { name = crx_sanitised days = 1825 multiplier = crx_relief_power }
+	}
+}

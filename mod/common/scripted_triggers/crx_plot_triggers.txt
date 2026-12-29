@@ -1,0 +1,25 @@
+﻿# Crisis Mundial - secret societies and palace intrigue
+# Country: crx_plot (0-100), crx_plot_kind (1 brotherhood, 2 palace cabal, 3 dynamiters, 4 circle of rites)
+
+crx_plot_can_start = {
+	OR = {
+		crx_oth_real_ok = yes
+		crx_oth_fantasy_ok = yes
+	}
+	crx_window_ok = yes
+	exists = capital
+	NOT = { has_variable = crx_plot }
+	NOT = { has_variable = crx_plot_cd }
+	NOT = { is_country_type = decentralized }
+	NOT = { any_country = { count >= 5 has_variable = crx_plot } }
+}
+
+crx_plot_kind_is = {
+	has_variable = crx_plot_kind
+	var:crx_plot_kind = $K$
+}
+
+crx_vis_free = {
+	NOT = { has_global_variable = crx_vis_active }
+	NOT = { has_global_variable = crx_vis_cd }
+}

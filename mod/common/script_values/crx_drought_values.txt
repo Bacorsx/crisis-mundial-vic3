@@ -1,0 +1,209 @@
+﻿# Crisis Mundial - the great drought: values
+# Global: crx_drought_active, crx_drought_month, crx_drought_power (1-4), crx_drought_rains,
+#         crx_drought_climate (harsher, with Tech & Res or Timeline Extended warming), crx_world_dry
+# State:  crx_dry (1-100) = how dry the state is. Present = in drought.
+
+# --- yearly chance (0-100) of a drought (no scope). Global warming makes it far likelier ---
+crx_drought_start_chance = {
+	value = 2
+	add = {
+		value = crx_warming_temp
+		multiply = 6
+	}
+	max = 25
+	# other mods and the state of the world (half weight for the climate)
+	add = {
+		value = crx_mod_pressure
+		divide = 2
+	}
+	multiply = crx_freq_mult
+	multiply = crx_era_mult
+	if = {
+		limit = {
+			crx_window_closing = yes
+			NOT = { has_global_variable = crx_climate_in_window }
+		}
+		value = 60
+	}
+}
+
+# --- power by month (no scope): builds up, peaks, fades; the rains come after four years ---
+crx_drought_power_calc = {
+	value = 1
+	if = {
+		limit = { global_var:crx_drought_month >= 6 }
+		value = 2
+	}
+	if = {
+		limit = { global_var:crx_drought_month >= 15 }
+		value = 3
+		if = {
+			limit = { has_global_variable = crx_drought_climate }
+			value = 4
+		}
+	}
+	if = {
+		limit = { global_var:crx_drought_month >= 32 }
+		value = 2
+	}
+	if = {
+		limit = { global_var:crx_drought_month >= 42 }
+		value = 1
+	}
+}
+
+# --- monthly change of crx_dry (root = state) ---
+crx_dry_change = {
+	value = global_var:crx_drought_power
+	multiply = 2
+	# volcanic veil: cooler, the rains return sooner
+	if = { limit = { has_global_variable = crx_volcanic_veil } add = -3 }
+	if = {
+		limit = { crx_dry_zone = yes }
+		add = 2
+	}
+	else_if = {
+		limit = { crx_wet_zone = yes }
+		subtract = 1
+	}
+	subtract = crx_water
+	add = crx_intensity_add
+	add = crx_unreal_climate_add
+	if = {
+		limit = { has_global_variable = crx_drought_rains }
+		subtract = 10
+	}
+}
+
+# --- water that fights the drought (root = state) ---
+crx_water = {
+	value = 1
+	if = { limit = { is_coastal = yes } add = 0.5 }
+	# engineers dig wells and canals
+	if = { limit = { pop_type_percent_state = { target = pop_type:engineers value >= 0.005 } } add = 1 }
+	owner = {
+		if = {
+			limit = { has_variable = crx_law_wells }
+			add = 3
+		}
+		# steam pumps, dams and modern farming
+		if = { limit = { has_technology_researched = mechanized_farming } add = 0.5 }
+		if = { limit = { has_technology_researched = reinforced_concrete } add = 1 }
+		if = { limit = { has_technology_researched = nitrogen_fixation } add = 0.5 }
+	}
+}
+
+# --- multiplier of crx_parched: 1 per 10 dryness ---
+crx_dry_severity = {
+	value = var:crx_dry
+	divide = 10
+	round = yes
+	min = 1
+	max = 10
+}
+
+# --- monthly chance (0-100) that the drought moves to a neighbour ---
+crx_dry_spread_chance = {
+	value = global_var:crx_drought_power
+	multiply = 7
+	max = 35
+}
+
+# --- hunger: how badly people here lack food (root = state). Negative = well fed ---
+crx_food_gap = {
+	value = 0
+	sg:grain = {
+		# bread missing from the market altogether
+		if = { limit = { state_goods_has_local_goods_shortage = yes } add = 1 }
+		if = { limit = { state_goods_pricier > 0.25 } add = 1 }
+		if = { limit = { state_goods_pricier > 0.6 } add = 1 }
+		if = { limit = { state_goods_cheaper > 0.2 } subtract = 1 }
+	}
+	sg:groceries = {
+		if = { limit = { state_goods_pricier > 0.3 } add = 1 }
+	}
+	sg:meat = {
+		if = { limit = { state_goods_pricier > 0.4 } add = 0.5 }
+	}
+	sg:fish = {
+		if = { limit = { state_goods_cheaper > 0.2 } subtract = 0.5 }
+	}
+	sg:fruit = {
+		if = { limit = { state_goods_pricier > 0.4 } add = 0.5 }
+	}
+	# peasants eat their own harvest, and the harvest failed
+	if = { limit = { pop_type_percent_state = { target = pop_type:peasants value >= 0.5 } } add = 1 }
+	if = { limit = { average_sol < 10 } add = 1 }
+	else_if = { limit = { average_sol >= 20 } subtract = 1 }
+	owner = {
+		if = { limit = { has_variable = crx_law_granaries } subtract = 2 }
+	}
+	min = -4
+	max = 7
+}
+
+crx_food_gap_pos = {
+	value = crx_food_gap
+	round = yes
+	min = 0
+}
+
+crx_food_gap_neg = {
+	value = crx_food_gap
+	multiply = -1
+	round = yes
+	min = 0
+}
+
+crx_hunger_score = {
+	value = crx_dry_severity
+	add = crx_food_gap
+	add = crx_frailty_deaths
+	min = 0
+}
+
+# --- counts ---
+crx_world_dry_calc = {
+	value = 0
+	every_state = {
+		limit = { has_variable = crx_dry }
+		add = 1
+	}
+}
+
+crx_own_dry = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = crx_dry }
+		add = 1
+	}
+}
+
+# --- hope and discontent in a drought (root = country) ---
+crx_drought_hope_change = {
+	value = 0
+	add = crx_pop_hope_change
+	subtract = {
+		value = crx_own_dry
+		divide = 3
+		max = 4
+	}
+	if = { limit = { crx_own_dry = 0 } add = 1 }
+	if = { limit = { has_variable = crx_path_faith } add = 2 }
+	if = { limit = { has_variable = crx_path_science } add = 1 }
+	if = { limit = { has_variable = crx_law_guard } subtract = 1 }
+	if = { limit = { has_variable = crx_law_granaries } add = 1 }
+}
+
+crx_drought_discontent_change = {
+	value = -1
+	add = crx_pop_discontent_change
+	add = {
+		value = crx_own_dry
+		divide = 4
+		max = 4
+	}
+	if = { limit = { has_variable = crx_law_rationing } add = 1 }
+	if = { limit = { has_variable = crx_law_water } add = 1 }
+	if = { limit = { has_variable = crx_law_guard } subtract = 2 }
+}

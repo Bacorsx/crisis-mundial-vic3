@@ -1,0 +1,23 @@
+﻿# Crisis Mundial - local outbreaks (only appended to base-game lists)
+
+on_yearly_pulse_country = {
+	on_actions = { crx_lo_yearly_country }
+}
+on_monthly_pulse_country = {
+	on_actions = { crx_lo_monthly_country }
+}
+on_monthly_pulse_state = {
+	on_actions = { crx_lo_monthly_state }
+}
+
+crx_lo_yearly_country = {
+	effect = { crx_lo_roll = yes }
+}
+crx_lo_monthly_country = {
+	trigger = { has_variable = crx_lo_kind }
+	effect = { crx_lo_country_monthly = yes }
+}
+crx_lo_monthly_state = {
+	trigger = { has_variable = crx_lo }
+	effect = { crx_lo_monthly = yes }
+}

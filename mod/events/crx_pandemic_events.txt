@@ -1,0 +1,473 @@
+﻿namespace = crx
+
+# Choices leave a memory (country variables crx_mem_*) that later events read:
+#   crx.1  admit -> crx_mem_admitted (better containment) / hide -> crx_mem_hid (scandal later: crx.7)
+#   crx.2  close ports early -> crx_mem_ports / send doctors -> crx_mem_helped
+#   crx.12 scapegoat -> crx_mem_scapegoat (remembered when the outbreak ends: crx.6)
+
+# ------------------------------------------------------------------ crx.1 the outbreak starts here
+crx.1 = {
+	type = country_event
+	placement = scope:crx_event_state
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crx.1.t_d1 trigger = { global_var:crx_disease = 1 } }
+			triggered_desc = { desc = crx.1.t_d2 trigger = { global_var:crx_disease = 2 } }
+			triggered_desc = { desc = crx.1.t_d3 trigger = { global_var:crx_disease = 3 } }
+			triggered_desc = { desc = crx.1.t_d4 trigger = { global_var:crx_disease = 4 } }
+			triggered_desc = { desc = crx.1.t_d5 trigger = { global_var:crx_disease = 5 } }
+			triggered_desc = { desc = crx.1.t_d6 trigger = { global_var:crx_disease = 6 } }
+			triggered_desc = { desc = crx.1.t_d7 trigger = { global_var:crx_disease = 7 } }
+			triggered_desc = { desc = crx.1.t_d8 trigger = { global_var:crx_disease = 8 } }
+			triggered_desc = { desc = crx.1.t_d9 trigger = { global_var:crx_disease = 9 } }
+			triggered_desc = { desc = crx.1.t_d10 trigger = { global_var:crx_disease = 10 } }
+			triggered_desc = { desc = crx.1.t_d11 trigger = { global_var:crx_disease = 11 } }
+			triggered_desc = { desc = crx.1.t_d12 trigger = { global_var:crx_disease = 12 } }
+			triggered_desc = { desc = crx.1.t_d13 trigger = { global_var:crx_disease = 13 } }
+			triggered_desc = { desc = crx.1.t_d14 trigger = { global_var:crx_disease = 14 } }
+			desc = crx.1.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crx.1.d_d1 trigger = { global_var:crx_disease = 1 } }
+			triggered_desc = { desc = crx.1.d_d2 trigger = { global_var:crx_disease = 2 } }
+			triggered_desc = { desc = crx.1.d_d3 trigger = { global_var:crx_disease = 3 } }
+			triggered_desc = { desc = crx.1.d_d4 trigger = { global_var:crx_disease = 4 } }
+			triggered_desc = { desc = crx.1.d_d5 trigger = { global_var:crx_disease = 5 } }
+			triggered_desc = { desc = crx.1.d_d6 trigger = { global_var:crx_disease = 6 } }
+			triggered_desc = { desc = crx.1.d_d7 trigger = { global_var:crx_disease = 7 } }
+			triggered_desc = { desc = crx.1.d_d8 trigger = { global_var:crx_disease = 8 } }
+			triggered_desc = { desc = crx.1.d_d9 trigger = { global_var:crx_disease = 9 } }
+			triggered_desc = { desc = crx.1.d_d10 trigger = { global_var:crx_disease = 10 } }
+			triggered_desc = { desc = crx.1.d_d11 trigger = { global_var:crx_disease = 11 } }
+			triggered_desc = { desc = crx.1.d_d12 trigger = { global_var:crx_disease = 12 } }
+			triggered_desc = { desc = crx.1.d_d13 trigger = { global_var:crx_disease = 13 } }
+			triggered_desc = { desc = crx.1.d_d14 trigger = { global_var:crx_disease = 14 } }
+			desc = crx.1.d
+		}
+	}
+	flavor = crx.1.f
+	event_image = { trigger = { NOR = { global_var:crx_disease = 12 global_var:crx_disease = 13 global_var:crx_disease = 14 } crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_fever.dds" }
+	event_image = { trigger = { NOR = { global_var:crx_disease = 12 global_var:crx_disease = 13 global_var:crx_disease = 14 } crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_fever.dds" }
+	event_image = { trigger = { NOR = { global_var:crx_disease = 12 global_var:crx_disease = 13 global_var:crx_disease = 14 } crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_fever.dds" }
+	event_image = { trigger = { NOR = { global_var:crx_disease = 12 global_var:crx_disease = 13 global_var:crx_disease = 14 } crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_fever.dds" }
+	event_image = { trigger = { NOR = { global_var:crx_disease = 12 global_var:crx_disease = 13 global_var:crx_disease = 14 } NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } } } texture = "gfx/event_pictures/crx_fever.dds" }
+	event_image = { trigger = { global_var:crx_disease = 12 } texture = "gfx/event_pictures/crx_jungle_fever.dds" }
+	event_image = { trigger = { global_var:crx_disease = 13 } texture = "gfx/event_pictures/crx_airway_virus.dds" }
+	event_image = { trigger = { global_var:crx_disease = 14 } texture = "gfx/event_pictures/crx_germs.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	duration = 3
+
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_load }
+			save_scope_as = crx_event_state
+		}
+	}
+
+	# tell the truth: alarm now, trust later
+	option = {
+		name = crx.1.a
+		default_option = yes
+		set_variable = crx_mem_admitted
+		add_modifier = { name = crx_public_alarm months = 6 }
+		custom_tooltip = crx_trust_tt
+	}
+	# hide it: business as usual... for now
+	option = {
+		name = crx.1.b
+		set_variable = crx_mem_hid
+		custom_tooltip = crx_hide_tt
+		trigger_event = { id = crx.7 days = 300 }
+	}
+}
+
+# ------------------------------------------------------------------ crx.2 news from abroad
+crx.2 = {
+	type = country_event
+	placement = scope:crx_event_state
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crx.2.t_d1 trigger = { global_var:crx_disease = 1 } }
+			triggered_desc = { desc = crx.2.t_d2 trigger = { global_var:crx_disease = 2 } }
+			triggered_desc = { desc = crx.2.t_d3 trigger = { global_var:crx_disease = 3 } }
+			triggered_desc = { desc = crx.2.t_d4 trigger = { global_var:crx_disease = 4 } }
+			triggered_desc = { desc = crx.2.t_d5 trigger = { global_var:crx_disease = 5 } }
+			triggered_desc = { desc = crx.2.t_d6 trigger = { global_var:crx_disease = 6 } }
+			triggered_desc = { desc = crx.2.t_d7 trigger = { global_var:crx_disease = 7 } }
+			triggered_desc = { desc = crx.2.t_d8 trigger = { global_var:crx_disease = 8 } }
+			triggered_desc = { desc = crx.2.t_d9 trigger = { global_var:crx_disease = 9 } }
+			triggered_desc = { desc = crx.2.t_d10 trigger = { global_var:crx_disease = 10 } }
+			triggered_desc = { desc = crx.2.t_d11 trigger = { global_var:crx_disease = 11 } }
+			triggered_desc = { desc = crx.2.t_d12 trigger = { global_var:crx_disease = 12 } }
+			triggered_desc = { desc = crx.2.t_d13 trigger = { global_var:crx_disease = 13 } }
+			triggered_desc = { desc = crx.2.t_d14 trigger = { global_var:crx_disease = 14 } }
+			desc = crx.2.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crx.2.d_d1 trigger = { global_var:crx_disease = 1 } }
+			triggered_desc = { desc = crx.2.d_d2 trigger = { global_var:crx_disease = 2 } }
+			triggered_desc = { desc = crx.2.d_d3 trigger = { global_var:crx_disease = 3 } }
+			triggered_desc = { desc = crx.2.d_d4 trigger = { global_var:crx_disease = 4 } }
+			triggered_desc = { desc = crx.2.d_d5 trigger = { global_var:crx_disease = 5 } }
+			triggered_desc = { desc = crx.2.d_d6 trigger = { global_var:crx_disease = 6 } }
+			triggered_desc = { desc = crx.2.d_d7 trigger = { global_var:crx_disease = 7 } }
+			triggered_desc = { desc = crx.2.d_d8 trigger = { global_var:crx_disease = 8 } }
+			triggered_desc = { desc = crx.2.d_d9 trigger = { global_var:crx_disease = 9 } }
+			triggered_desc = { desc = crx.2.d_d10 trigger = { global_var:crx_disease = 10 } }
+			triggered_desc = { desc = crx.2.d_d11 trigger = { global_var:crx_disease = 11 } }
+			triggered_desc = { desc = crx.2.d_d12 trigger = { global_var:crx_disease = 12 } }
+			triggered_desc = { desc = crx.2.d_d13 trigger = { global_var:crx_disease = 13 } }
+			triggered_desc = { desc = crx.2.d_d14 trigger = { global_var:crx_disease = 14 } }
+			desc = crx.2.d
+		}
+	}
+	flavor = crx.2.f
+	event_image = { texture = "gfx/event_pictures/crx_fever_abroad.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	duration = 3
+
+	immediate = {
+		global_var:crx_origin_country = { save_scope_as = crx_origin }
+		global_var:crx_origin_state = { save_scope_as = crx_event_state }
+	}
+
+	# watch and wait
+	option = {
+		name = crx.2.a
+		default_option = yes
+	}
+	# close the ports at once
+	option = {
+		name = crx.2.b
+		crx_do_close_ports = yes
+	}
+	# send doctors: costly, they will remember it
+	option = {
+		name = crx.2.c
+		trigger = { NOT = { has_law = law_type:law_no_health_system } }
+		add_treasury = crx_cost_big_neg
+		set_variable = crx_mem_helped
+		change_relations = { country = scope:crx_origin value = 30 }
+		change_global_variable = { name = crx_vaccine add = 3 }
+	}
+	# without a health system we have no doctors to spare: we can only send money for medicines
+	option = {
+		name = crx.2.e
+		trigger = { has_law = law_type:law_no_health_system }
+		add_treasury = crx_cost_mid_neg
+		set_variable = crx_mem_helped
+		change_relations = { country = scope:crx_origin value = 15 }
+	}
+}
+
+# ------------------------------------------------------------------ crx.3 mutation
+crx.3 = {
+	type = country_event
+	title = crx.3.t
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crx.3.d1 trigger = { global_var:crx_last_mutation = 1 } }
+			triggered_desc = { desc = crx.3.d2 trigger = { global_var:crx_last_mutation = 2 } }
+			triggered_desc = { desc = crx.3.d4 trigger = { global_var:crx_last_mutation = 4 } }
+			desc = crx.3.d3
+		}
+	}
+	flavor = crx.3.f
+	event_image = { texture = "gfx/event_pictures/crx_mutation.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	duration = 2
+
+	option = {
+		name = crx.3.a
+		default_option = yes
+	}
+	# fund new studies of the changed disease
+	option = {
+		name = crx.3.b
+		add_treasury = crx_cost_mid_neg
+		if = {
+			limit = { has_global_variable = crx_vaccine }
+			change_global_variable = { name = crx_vaccine add = { value = 4 multiply = crx_relief_power } }
+		}
+	}
+}
+
+# ------------------------------------------------------------------ crx.4 the pandemic is over
+crx.4 = {
+	type = country_event
+	title = crx.4.t
+	desc = crx.4.d
+	flavor = crx.4.f
+	event_image = { texture = "gfx/event_pictures/crx_pandemic_end.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	duration = 3
+
+	option = {
+		name = crx.4.a
+		default_option = yes
+	}
+	# raise a monument to the dead
+	option = {
+		name = crx.4.b
+		add_treasury = crx_cost_small_neg
+		add_modifier = { name = crx_memorial days = 1825 }
+	}
+}
+
+# ------------------------------------------------------------------ crx.5 vaccine ready
+crx.5 = {
+	type = country_event
+	title = crx.5.t
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crx.5.d_funder trigger = { OR = { has_variable = crx_funding has_variable = crx_mem_helped } } }
+			desc = crx.5.d
+		}
+	}
+	flavor = crx.5.f
+	event_image = { trigger = { crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_vaccine.dds" }
+	event_image = { trigger = { crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_vaccine.dds" }
+	event_image = { trigger = { crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_vaccine.dds" }
+	event_image = { trigger = { crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_vaccine.dds" }
+	event_image = { trigger = { NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } } } texture = "gfx/event_pictures/crx_vaccine.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	duration = 3
+
+	option = {
+		name = crx.5.a
+		default_option = yes
+		if = {
+			limit = { OR = { has_variable = crx_funding has_variable = crx_mem_helped } }
+			add_modifier = { name = crx_vaccine_pride months = 60 }
+		}
+	}
+}
+
+# ------------------------------------------------------------------ crx.6 contained at home (reads the memory)
+crx.6 = {
+	type = country_event
+	title = crx.6.t
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crx.6.d_scapegoat trigger = { has_variable = crx_mem_scapegoat } }
+			triggered_desc = { desc = crx.6.d_hid trigger = { has_variable = crx_mem_hid NOT = { has_variable = crx_scandal } } }
+			triggered_desc = { desc = crx.6.d_scandal trigger = { has_variable = crx_scandal } }
+			triggered_desc = { desc = crx.6.d_quarantine trigger = { has_variable = crx_mem_quarantine } }
+			desc = crx.6.d
+		}
+	}
+	flavor = crx.6.f
+	event_image = { texture = "gfx/event_pictures/crx_outbreak_over.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+
+	option = {
+		name = crx.6.a
+		default_option = yes
+		# ports closed early can reopen now that the outbreak is over here
+		if = {
+			limit = { has_variable = crx_mem_ports }
+			remove_modifier = crx_ports_closed
+		}
+		# those who were blamed do not forget
+		if = {
+			limit = { has_variable = crx_mem_scapegoat }
+			every_scope_state = {
+				limit = { is_incorporated = yes }
+				add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } }
+			}
+		}
+		# an honest, hard quarantine earned respect
+		else_if = {
+			limit = {
+				has_variable = crx_mem_admitted
+				has_variable = crx_mem_quarantine
+			}
+			every_scope_state = {
+				limit = { is_incorporated = yes }
+				add_loyalists_in_state = { value = { value = 0.05 multiply = crx_relief_power_s } }
+			}
+		}
+	}
+}
+
+# ------------------------------------------------------------------ crx.7 the cover-up comes out
+crx.7 = {
+	type = country_event
+	title = crx.7.t
+	desc = crx.7.d
+	flavor = crx.7.f
+	event_image = { texture = "gfx/event_pictures/crx_coverup.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 3
+
+	trigger = {
+		has_variable = crx_mem_hid
+		has_global_variable = crx_active
+	}
+
+	immediate = {
+		set_variable = crx_scandal
+	}
+
+	# deny everything
+	option = {
+		name = crx.7.a
+		default_option = yes
+		add_modifier = { name = crx_scandal_modifier months = 24 }
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } }
+		}
+	}
+	# a public apology: it hurts less now, and from here on we tell the truth
+	option = {
+		name = crx.7.b
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } }
+		}
+		add_modifier = { name = crx_scandal_modifier months = 12 }
+		add_modifier = { name = crx_public_alarm months = 6 }
+		set_variable = crx_mem_admitted
+	}
+}
+
+# ------------------------------------------------------------------ crx.10 doctors (random, from the journal)
+crx.10 = {
+	type = country_event
+	placement = scope:crx_event_state
+	title = crx.10.t
+	desc = crx.10.d
+	flavor = crx.10.f
+	event_image = { texture = "gfx/event_pictures/crx_doctors_tired.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+
+	trigger = {
+		any_scope_state = { has_variable = crx_load var:crx_load >= 30 }
+	}
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_load var:crx_load >= 30 }
+			save_scope_as = crx_event_state
+		}
+	}
+
+	# pay them
+	option = {
+		name = crx.10.a
+		scope:crx_event_state ?= { add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } pop_type = academics } }
+		default_option = yes
+		add_treasury = crx_cost_mid_neg
+		scope:crx_event_state ?= { change_variable = { name = crx_load add = -10 } }
+	}
+	# order them back to work
+	option = {
+		name = crx.10.b
+		scope:crx_event_state ?= { change_variable = { name = crx_load add = 5 } }
+		scope:crx_event_state ?= {
+			add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } pop_type = academics }
+		}
+	}
+}
+
+# ------------------------------------------------------------------ crx.11 panic buying
+crx.11 = {
+	type = country_event
+	placement = scope:crx_event_state
+	title = crx.11.t
+	desc = crx.11.d
+	flavor = crx.11.f
+	event_image = { texture = "gfx/event_pictures/crx_panic_buying.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+
+	trigger = {
+		any_scope_state = { has_variable = crx_load }
+	}
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_load }
+			save_scope_as = crx_event_state
+		}
+	}
+
+	# ration
+	option = {
+		name = crx.11.a
+		scope:crx_event_state ?= { add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = lower } }
+		default_option = yes
+		add_modifier = { name = crx_rationing months = 6 }
+	}
+	# let the market sort it out
+	option = {
+		name = crx.11.b
+		scope:crx_event_state ?= { add_modifier = { name = crx_panic_prices months = 6 } }
+		scope:crx_event_state ?= {
+			add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } }
+		}
+	}
+}
+
+# ------------------------------------------------------------------ crx.12 rumours and a scapegoat
+crx.12 = {
+	type = country_event
+	placement = scope:crx_event_state
+	title = crx.12.t
+	desc = crx.12.d
+	flavor = crx.12.f
+	event_image = { texture = "gfx/event_pictures/crx_scapegoat.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+
+	trigger = {
+		NOT = { has_variable = crx_mem_scapegoat }
+		any_scope_state = { has_variable = crx_load }
+	}
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_load }
+			save_scope_as = crx_event_state
+		}
+	}
+
+	# calm the crowds: costs money, nothing to remember
+	option = {
+		name = crx.12.a
+		trigger = { NOT = { has_law = law_type:law_no_police } }
+		scope:crx_event_state ?= { add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } pop_type = shopkeepers } }
+		default_option = yes
+		add_treasury = crx_cost_mid_neg
+	}
+	option = {
+		name = crx.12.c
+		trigger = { has_law = law_type:law_no_police }
+		scope:crx_event_state ?= { add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } pop_type = shopkeepers } }
+		default_option = yes
+		add_treasury = crx_cost_mid_neg
+	}
+	# let them blame the foreigners: loyal now, remembered later
+	option = {
+		name = crx.12.b
+		scope:crx_event_state ?= { add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } pop_type = shopkeepers } }
+		set_variable = crx_mem_scapegoat
+		scope:crx_event_state ?= {
+			add_loyalists_in_state = { value = { value = 0.05 multiply = crx_relief_power_s } }
+		}
+	}
+}

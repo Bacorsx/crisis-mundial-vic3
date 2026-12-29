@@ -1,0 +1,300 @@
+﻿# Crisis Mundial - depopulation and collapse
+
+# Population before the first crisis (no scope). Kept for the rest of the game.
+crx_record_population = {
+	if = {
+		limit = { NOT = { has_global_variable = crx_pop_recorded } }
+		set_global_variable = crx_pop_recorded
+		every_country = {
+			set_variable = { name = crx_pop_base value = total_population }
+			set_variable = { name = crx_gdp_base value = gdp }
+		}
+		every_state = {
+			set_variable = { name = crx_pop_base value = state_population }
+		}
+	}
+}
+
+# ---------------------------------------------------------------- states (root = state)
+crx_state_depopulation = {
+	if = {
+		limit = {
+			NOT = { has_variable = crx_abandoned }
+			var:crx_pop_base >= 20000
+			crx_state_pop_left < 0.4
+			is_capital = no
+		}
+		set_variable = crx_abandoned
+		add_modifier = { name = crx_abandoned_state years = 10 }
+		if = {
+			limit = { is_incorporated = yes }
+			set_state_type = unincorporated
+		}
+		set_variable = crx_abandoned_new
+		owner = {
+			if = {
+				limit = { is_player = yes }
+				trigger_event = { id = crxc.1 days = 1 }
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------- countries (root = country)
+crx_country_depopulation = {
+	# a third of the people gone
+	if = {
+		limit = {
+			NOT = { has_variable = crx_depop_1 }
+			crx_pop_left < 0.67
+		}
+		set_variable = crx_depop_1
+		add_modifier = { name = crx_depopulated years = 15 }
+		if = {
+			limit = { is_player = yes }
+			trigger_event = { id = crxc.2 days = 1 }
+		}
+	}
+	# more than half gone: the state falls apart
+	if = {
+		limit = {
+			NOT = { has_variable = crx_depop_2 }
+			crx_pop_left < 0.45
+		}
+		set_variable = crx_depop_2
+		add_modifier = { name = crx_collapsing years = 5 }
+		# survivors of a nation of some size look for a new land: a near one, or kin or allies far away,
+		# only where borders are open and the citizenship law lets them in (crx_can_receive_survivors).
+		# Any country can be asked, at most once every two years: players choose, the AI decides.
+		if = {
+			limit = {
+				has_variable = crx_pop_base
+				var:crx_pop_base >= 300000
+			}
+			save_scope_as = crx_fallen
+			every_country = {
+				limit = {
+					is_player = yes
+					crx_can_receive_survivors = yes
+				}
+				set_variable = { name = crx_survivors_from value = ROOT days = 30 }
+				set_variable = { name = crx_survivors_cd years = 2 }
+				trigger_event = { id = crxc.11 days = 2 }
+			}
+			# up to three AI countries take them in
+			while = {
+				count = 3
+				random_country = {
+					limit = {
+						is_player = no
+						crx_can_receive_survivors = yes
+					}
+					set_variable = { name = crx_survivors_cd years = 2 }
+					if = {
+						limit = { crx_survivors_can_buy = yes }
+						crx_buy_survivors = yes
+					}
+					else = {
+						random = {
+							chance = 60
+							crx_welcome_refugees = yes
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { is_player = yes }
+			trigger_event = { id = crxc.3 days = 1 }
+		}
+	}
+	# a nation fails only when the people AND the state are gone (economy, money, government), not from emptiness alone
+	if = {
+		limit = {
+			crx_nation_failing = yes
+			is_at_war = no
+			any_country = { crx_can_absorb = yes }
+		}
+		random = {
+			chance = 5
+			random_country = {
+				limit = { crx_can_absorb = yes }
+				save_scope_as = crx_absorber
+			}
+			set_global_variable = { name = crx_last_absorber value = scope:crx_absorber }
+			set_global_variable = { name = crx_failing_nation value = ROOT }
+			if = {
+				# a player is asked: absorbing is a choice with a price
+				limit = { scope:crx_absorber = { is_player = yes } }
+				scope:crx_absorber = { trigger_event = { id = crxc.10 days = 0 } }
+			}
+			else = {
+				# the news reaches the players who border the fallen nation or its taker
+				every_country = {
+					limit = {
+						is_player = yes
+						NOT = { THIS = scope:crx_absorber }
+						OR = {
+							is_adjacent_to_country = ROOT
+							is_adjacent_to_country = scope:crx_absorber
+						}
+					}
+					trigger_event = { id = crxc.4 days = 0 }
+				}
+				scope:crx_absorber = { crx_absorb_nation = { NATION = ROOT } }
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------- absorbing a fallen nation (root = absorber)
+# the same rules for the AI and for players: the absorber inherits ruins, debts and anger
+crx_absorb_nation = {
+	save_scope_as = crx_taker
+	set_variable = { name = crx_absorb_w value = $NATION$.crx_absorb_weight }
+	if = {
+		limit = { country_rank >= rank_value:great_power }
+		change_variable = { name = crx_absorb_w multiply = 1.5 }
+	}
+	if = {
+		limit = { has_variable = crx_absorbed_recently }
+		change_variable = { name = crx_absorb_w multiply = 1.5 }
+	}
+	clamp_variable = { name = crx_absorb_w min = 1 max = 8 }
+	$NATION$ = {
+		every_scope_state = {
+			set_variable = { name = crx_absorbed_new value = crx_ruin_weight }
+		}
+	}
+	add_treasury = crx_absorb_cost_neg
+	change_infamy = crx_absorb_infamy
+	add_modifier = { name = crx_absorb_burden years = 10 multiplier = crx_absorb_w_value }
+	set_variable = { name = crx_absorbed_recently years = 10 }
+	every_country = {
+		limit = {
+			NOT = { THIS = scope:crx_taker }
+			is_adjacent_to_country = scope:crx_taker
+		}
+		change_relations = { country = scope:crx_taker value = crx_absorb_relations }
+	}
+	annex = $NATION$
+	every_scope_state = {
+		limit = { has_variable = crx_absorbed_new }
+		add_modifier = { name = crx_absorbed_ruin years = 10 multiplier = var:crx_absorbed_new }
+		add_radicals_in_state = { value = { value = small_radicals multiply = var:crx_absorbed_new } }
+		remove_variable = crx_absorbed_new
+	}
+	remove_variable = crx_absorb_w
+}
+
+# ---------------------------------------------------------------- welcoming the survivors (root = country)
+# can be chosen every time; the bonus comes once every five years
+crx_welcome_refugees = {
+	save_scope_as = crx_receiver
+	add_treasury = crx_cost_mid_neg
+	if = {
+		limit = { NOT = { has_variable = crx_refugee_cd } }
+		add_modifier = { name = crx_refugees_welcomed days = 1825 }
+		set_variable = { name = crx_refugee_cd years = 5 }
+	}
+	else = {
+		custom_tooltip = crx_refugees_no_bonus_tt
+	}
+	# the survivors bring their own troubles: camps in the border states (or the capital), anger, and sometimes fever
+	custom_tooltip = crx_refugees_burden_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				any_scope_state = { crx_survivor_border = yes }
+			}
+			every_scope_state = {
+				limit = { crx_survivor_border = yes }
+				crx_refugee_camp = yes
+			}
+		}
+		else = {
+			capital = { crx_refugee_camp = yes }
+		}
+		# the people really come: part of the fallen nation's people move to us
+		if = {
+			limit = { exists = scope:crx_fallen }
+			crx_pick_haven = yes
+			scope:crx_fallen = {
+				every_scope_state = {
+					limit = { crx_survivor_source = yes }
+					every_scope_pop = {
+						limit = { NOT = { is_pop_type = slaves } }
+						move_partial_pop = { state = scope:crx_haven population_ratio = crx_survivor_share }
+					}
+				}
+			}
+		}
+	}
+}
+
+# where the survivors settle (root = receiver): a border state, or the capital
+crx_pick_haven = {
+	if = {
+		limit = { any_scope_state = { crx_survivor_border = yes } }
+		random_scope_state = {
+			limit = { crx_survivor_border = yes }
+			save_scope_as = crx_haven
+		}
+	}
+	else = {
+		capital = { save_scope_as = crx_haven }
+	}
+}
+
+# slave-trading countries buy the survivors instead (root = receiver)
+crx_buy_survivors = {
+	save_scope_as = crx_receiver
+	add_treasury = crx_cost_small_neg
+	change_infamy = 3
+	change_relations = { country = scope:crx_fallen value = -30 }
+	custom_tooltip = crx_survivors_slaves_tt
+	hidden_effect = {
+		crx_pick_haven = yes
+		scope:crx_fallen = {
+			every_scope_state = {
+				limit = { crx_survivor_source = yes }
+				# their slaves are sold on to us
+				every_scope_pop = {
+					limit = { is_pop_type = slaves }
+					move_partial_pop = { state = scope:crx_haven population_ratio = 0.1 }
+				}
+				# the poorest are carried off as bonded labour
+				every_scope_pop = {
+					limit = { strata = lower NOT = { is_pop_type = slaves } }
+					move_partial_pop = { state = scope:crx_haven population_ratio = 0.03 }
+				}
+			}
+		}
+		scope:crx_haven = {
+			add_radicals_in_state = { value = small_radicals }
+			random = { chance = 40 add_modifier = { name = crx_camp_fever years = 1 } }
+		}
+	}
+}
+
+# a camp of survivors in this state (root = state)
+crx_refugee_camp = {
+	add_modifier = { name = crx_refugee_camps years = 2 }
+	add_radicals_in_state = { value = small_radicals }
+	# another faith: the quarrel is louder
+	if = {
+		limit = {
+			exists = scope:crx_fallen
+			NOT = { scope:crx_receiver = { crx_survivors_same_faith = yes } }
+		}
+		add_radicals_in_state = { value = small_radicals }
+	}
+	# fever: one camp in four, three in four if the land they flee is sick
+	if = {
+		limit = { any_neighbouring_state = { OR = { has_variable = crx_load has_modifier = crx_infected } } }
+		random = { chance = 75 add_modifier = { name = crx_camp_fever years = 1 } }
+	}
+	else = {
+		random = { chance = 25 add_modifier = { name = crx_camp_fever years = 1 } }
+	}
+}

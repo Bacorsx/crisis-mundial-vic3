@@ -1,0 +1,389 @@
+﻿# Crisis Mundial - the geography of the crises, all in one file.
+# Every trigger is on a state (root = state).
+# The map climate triggers (is_vulnerable_to_*) are read on the state region, as the game reads them for harvests.
+
+# Each rule has two versions: the world mods that are not Earth (Anbennar, Exether) read the climate the map
+# gives every state; Earth maps (base game, Manaflow, TNO, Atlantropa) use real regions.
+
+crx_cold_zone = {
+	OR = {
+		AND = {
+			crx_world_fantasy = yes
+			state_region = { is_vulnerable_to_frosts = yes }
+		}
+		AND = {
+			crx_world_fantasy = no
+			OR = {
+				region = sr:region_siberia
+				region = sr:region_russia
+				region = sr:region_northern_europe
+				region = sr:region_eastern_europe
+				region = sr:region_central_europe
+				region = sr:region_canada
+				region = sr:region_northeast_asia
+				region = sr:region_north_china
+				region = sr:region_central_asia
+				region = sr:region_himalayas
+				region = sr:region_great_plains
+				region = sr:region_atlantic_coast
+				region = sr:region_andes
+				region = sr:region_la_plata
+			}
+		}
+	}
+}
+
+crx_southern_seed_zone = {
+	OR = {
+		AND = {
+			crx_world_fantasy = yes
+			always = no
+		}
+		AND = {
+			crx_world_fantasy = no
+			OR = {
+				region = sr:region_andes
+				region = sr:region_la_plata
+				region = sr:region_southern_africa
+				region = sr:region_oceania
+			}
+		}
+	}
+}
+
+crx_warm_zone = {
+	OR = {
+		AND = {
+			crx_world_fantasy = yes
+			OR = {
+				state_region = { is_vulnerable_to_tropical_storm = yes }
+				AND = {
+					state_region = { is_vulnerable_to_heatwaves = yes }
+					NOT = { state_region = { is_vulnerable_to_frosts = yes } }
+				}
+			}
+		}
+		AND = {
+			crx_world_fantasy = no
+			OR = {
+				region = sr:region_west_africa
+				region = sr:region_equatorial_africa
+				region = sr:region_east_africa
+				region = sr:region_horn_of_africa
+				region = sr:region_nile_basin
+				region = sr:region_arabia
+				region = sr:region_indonesia
+				region = sr:region_indochina
+				region = sr:region_south_india
+				region = sr:region_south_china
+				region = sr:region_brazil
+				region = sr:region_gran_colombia
+				region = sr:region_central_america
+				region = sr:region_oceania
+			}
+		}
+	}
+}
+
+crx_dry_zone = {
+	OR = {
+		AND = {
+			crx_world_fantasy = yes
+			state_region = { is_vulnerable_to_droughts = yes }
+		}
+		AND = {
+			crx_world_fantasy = no
+			OR = {
+				OR = {
+					region = sr:region_north_africa
+					region = sr:region_arabia
+					region = sr:region_near_east
+					region = sr:region_greater_persia
+					region = sr:region_central_asia
+					region = sr:region_north_india
+					region = sr:region_great_plains
+					region = sr:region_pacific_coast
+					region = sr:region_horn_of_africa
+					region = sr:region_southern_africa
+					region = sr:region_oceania
+					region = sr:region_north_china
+				}
+				# Atlantropa: the drained Mediterranean dries southern Europe
+				AND = {
+					crx_world_is = { W = 5 }
+					OR = {
+						region = sr:region_southern_europe
+						region = sr:region_balkans
+					}
+				}
+			}
+		}
+	}
+}
+
+crx_dry_seed_south = {
+	OR = {
+		AND = {
+			crx_world_fantasy = yes
+			always = no
+		}
+		AND = {
+			crx_world_fantasy = no
+			OR = {
+				region = sr:region_southern_africa
+				region = sr:region_oceania
+				region = sr:region_la_plata
+			}
+		}
+	}
+}
+
+crx_wet_zone = {
+	OR = {
+		AND = {
+			crx_world_fantasy = yes
+			OR = {
+				state_region = { is_vulnerable_to_torrential_rains = yes }
+				state_region = { is_vulnerable_to_floods = yes }
+			}
+		}
+		AND = {
+			crx_world_fantasy = no
+			OR = {
+				region = sr:region_indonesia
+				region = sr:region_brazil
+				region = sr:region_gran_colombia
+				region = sr:region_equatorial_africa
+				region = sr:region_indochina
+				region = sr:region_south_china
+				region = sr:region_western_europe
+				region = sr:region_northern_europe
+				region = sr:region_canada
+				region = sr:region_siberia
+			}
+		}
+	}
+}
+
+crx_quake_zone = {
+	OR = {
+		AND = {
+			crx_world_fantasy = yes
+			state_region = { is_vulnerable_to_earthquakes = yes }
+		}
+		AND = {
+			crx_world_fantasy = no
+			exists = owner
+			state_population >= 100000
+			OR = {
+				region = sr:region_northeast_asia
+				region = sr:region_indonesia
+				region = sr:region_andes
+				region = sr:region_central_america
+				region = sr:region_pacific_coast
+				region = sr:region_southern_europe
+				region = sr:region_balkans
+				region = sr:region_near_east
+				region = sr:region_greater_persia
+				region = sr:region_himalayas
+				region = sr:region_central_asia
+				region = sr:region_south_china
+			}
+		}
+	}
+}
+
+crx_volcano_zone = {
+	OR = {
+		AND = {
+			crx_world_fantasy = yes
+			state_region = { is_vulnerable_to_earthquakes = yes }
+			is_coastal = yes
+		}
+		AND = {
+			crx_world_fantasy = no
+			exists = owner
+			OR = {
+				region = sr:region_northeast_asia
+				region = sr:region_indonesia
+				region = sr:region_andes
+				region = sr:region_central_america
+				region = sr:region_pacific_coast
+				region = sr:region_southern_europe
+				region = sr:region_oceania
+				region = sr:region_east_africa
+			}
+		}
+	}
+}
+
+crx_cholera_home = {
+	OR = {
+		AND = {
+			crx_world_fantasy = yes
+			crx_warm_zone = yes
+			state_region = { is_vulnerable_to_floods = yes }
+		}
+		AND = {
+			crx_world_fantasy = no
+			OR = {
+				region = sr:region_north_india
+				region = sr:region_south_india
+			}
+		}
+	}
+}
+
+crx_plague_home = {
+	OR = {
+		AND = {
+			crx_world_fantasy = yes
+			state_region = { is_vulnerable_to_disease_outbreak = yes }
+		}
+		AND = {
+			crx_world_fantasy = no
+			OR = {
+				region = sr:region_south_china
+				region = sr:region_north_india
+				region = sr:region_near_east
+			}
+		}
+	}
+}
+
+crx_frozen_sea = {
+	OR = {
+		AND = {
+			crx_world_fantasy = yes
+			OR = {
+				state_region = { is_vulnerable_to_ice = yes }
+				any_neighbouring_state = { state_region = { is_vulnerable_to_frosts = yes } }
+			}
+		}
+		AND = {
+			crx_world_fantasy = no
+			OR = {
+				AND = { exists = s:STATE_BARENTS_SEA this = s:STATE_BARENTS_SEA }
+				AND = { exists = s:STATE_NORWEGIAN_SEA this = s:STATE_NORWEGIAN_SEA }
+				AND = { exists = s:STATE_NORTH_SEA this = s:STATE_NORTH_SEA }
+				AND = { exists = s:STATE_NORTHERN_NORTH_ATLANTIC_OCEAN this = s:STATE_NORTHERN_NORTH_ATLANTIC_OCEAN }
+				AND = { exists = s:STATE_LABRADOR_SEA this = s:STATE_LABRADOR_SEA }
+				AND = { exists = s:STATE_DAVIS_STRAIT this = s:STATE_DAVIS_STRAIT }
+				AND = { exists = s:STATE_HUDSON_BAY this = s:STATE_HUDSON_BAY }
+				AND = { exists = s:STATE_GULF_OF_FINLAND this = s:STATE_GULF_OF_FINLAND }
+				AND = { exists = s:STATE_NORTHERN_BALTIC_SEA this = s:STATE_NORTHERN_BALTIC_SEA }
+				AND = { exists = s:STATE_SOUTHERN_BALTIC_SEA this = s:STATE_SOUTHERN_BALTIC_SEA }
+				AND = { exists = s:STATE_BALTIC_ENTRANCES this = s:STATE_BALTIC_ENTRANCES }
+				AND = { exists = s:STATE_BERING_SEA this = s:STATE_BERING_SEA }
+				AND = { exists = s:STATE_GULF_OF_ALASKA this = s:STATE_GULF_OF_ALASKA }
+				AND = { exists = s:STATE_GRAND_BANKS this = s:STATE_GRAND_BANKS }
+				AND = { exists = s:STATE_SEA_OF_OKHOTSK this = s:STATE_SEA_OF_OKHOTSK }
+				AND = { exists = s:STATE_GULF_OF_SAINT_LAWRENCE this = s:STATE_GULF_OF_SAINT_LAWRENCE }
+				AND = { exists = s:STATE_GREENLAND_SEA this = s:STATE_GREENLAND_SEA }
+				AND = { exists = s:STATE_KARA_SEA this = s:STATE_KARA_SEA }
+				AND = { exists = s:STATE_PATAGONIAN_SEA this = s:STATE_PATAGONIAN_SEA }
+				AND = { exists = s:STATE_PATAGONIAN_CHANNELS this = s:STATE_PATAGONIAN_CHANNELS }
+				AND = { exists = s:STATE_SOUTH_ATLANTIC_OCEAN this = s:STATE_SOUTH_ATLANTIC_OCEAN }
+				AND = { exists = s:STATE_SOUTH_PACIFIC_OCEAN this = s:STATE_SOUTH_PACIFIC_OCEAN }
+				AND = { exists = s:STATE_SOUTH_INDIAN_OCEAN this = s:STATE_SOUTH_INDIAN_OCEAN }
+				AND = { exists = s:STATE_TASMAN_SEA this = s:STATE_TASMAN_SEA }
+				AND = { exists = s:STATE_GREAT_AUSTRALIAN_BIGHT this = s:STATE_GREAT_AUSTRALIAN_BIGHT }
+				AND = { exists = s:STATE_CAPE_OF_GOOD_HOPE this = s:STATE_CAPE_OF_GOOD_HOPE }
+				AND = { exists = s:STATE_RIVER_PLATE this = s:STATE_RIVER_PLATE }
+			}
+		}
+	}
+}
+
+crx_tech_on_continent = {
+	OR = {
+		AND = {
+			crx_world_fantasy = yes
+			always = no
+			has_technology_researched = $TECH$
+		}
+		AND = {
+			crx_world_fantasy = no
+			OR = {
+				AND = {
+					capital ?= { is_in_geographic_region = geographic_region_europe }
+					any_country = {
+						has_technology_researched = $TECH$
+						capital ?= { is_in_geographic_region = geographic_region_europe }
+					}
+				}
+				AND = {
+					capital ?= { is_in_geographic_region = geographic_region_north_america }
+					any_country = {
+						has_technology_researched = $TECH$
+						capital ?= { is_in_geographic_region = geographic_region_north_america }
+					}
+				}
+				AND = {
+					capital ?= { is_in_geographic_region = geographic_region_central_america }
+					any_country = {
+						has_technology_researched = $TECH$
+						capital ?= { is_in_geographic_region = geographic_region_central_america }
+					}
+				}
+				AND = {
+					capital ?= { is_in_geographic_region = geographic_region_south_america }
+					any_country = {
+						has_technology_researched = $TECH$
+						capital ?= { is_in_geographic_region = geographic_region_south_america }
+					}
+				}
+				AND = {
+					capital ?= { is_in_geographic_region = geographic_region_africa }
+					any_country = {
+						has_technology_researched = $TECH$
+						capital ?= { is_in_geographic_region = geographic_region_africa }
+					}
+				}
+				AND = {
+					capital ?= { is_in_geographic_region = geographic_region_middle_east }
+					any_country = {
+						has_technology_researched = $TECH$
+						capital ?= { is_in_geographic_region = geographic_region_middle_east }
+					}
+				}
+				AND = {
+					capital ?= { is_in_geographic_region = geographic_region_central_asia_old }
+					any_country = {
+						has_technology_researched = $TECH$
+						capital ?= { is_in_geographic_region = geographic_region_central_asia_old }
+					}
+				}
+				AND = {
+					capital ?= { is_in_geographic_region = geographic_region_india }
+					any_country = {
+						has_technology_researched = $TECH$
+						capital ?= { is_in_geographic_region = geographic_region_india }
+					}
+				}
+				AND = {
+					capital ?= { is_in_geographic_region = geographic_region_east_asia }
+					any_country = {
+						has_technology_researched = $TECH$
+						capital ?= { is_in_geographic_region = geographic_region_east_asia }
+					}
+				}
+				AND = {
+					capital ?= { is_in_geographic_region = geographic_region_south_east_asia }
+					any_country = {
+						has_technology_researched = $TECH$
+						capital ?= { is_in_geographic_region = geographic_region_south_east_asia }
+					}
+				}
+				AND = {
+					capital ?= { is_in_geographic_region = geographic_region_australasia }
+					any_country = {
+						has_technology_researched = $TECH$
+						capital ?= { is_in_geographic_region = geographic_region_australasia }
+					}
+				}
+			}
+		}
+	}
+}
+

@@ -1,0 +1,120 @@
+﻿# Crisis Mundial - what a measure costs and how much it achieves, country by country.
+# Costs are a share of the country's GDP (with a floor), times crx_cost_factor:
+# welfare laws and a planned economy make relief cheaper, laissez-faire dearer; railways and banking
+# make it cheaper; debt makes every pound dearer, a surplus with gold reserves makes it cheaper.
+
+crx_cost_factor = {
+	value = 1
+	if = { limit = { has_law = law_type:law_public_health_insurance } multiply = 0.8 }
+	if = { limit = { has_law = law_type:law_wage_subsidies } multiply = 0.85 }
+	if = { limit = { has_law = law_type:law_poor_laws } multiply = 0.9 }
+	if = { limit = { has_law = law_type:law_no_health_system } multiply = 1.1 }
+	if = { limit = { has_law = law_type:law_laissez_faire } multiply = 1.15 }
+	if = { limit = { has_law = law_type:law_interventionism } multiply = 0.95 }
+	if = { limit = { has_law = law_type:law_command_economy } multiply = 0.85 }
+	if = { limit = { has_technology_researched = railways } multiply = 0.9 }
+	if = { limit = { has_technology_researched = banking } multiply = 0.95 }
+	if = { limit = { has_technology_researched = central_banking } multiply = 0.9 }
+	if = { limit = { scaled_debt >= 0.25 } multiply = 1.1 }
+	if = { limit = { scaled_debt >= 0.5 } multiply = 1.15 }
+	if = { limit = { scaled_debt >= 0.8 } multiply = 1.2 }
+	if = { limit = { AND = { scaled_debt <= 0 gold_reserves > 0 } } multiply = 0.9 }
+	if = { limit = { total_population >= 20000000 } multiply = 1.1 }
+	if = { limit = { total_population >= 50000000 } multiply = 1.1 }
+	# a modern state does everything on a bigger scale
+	if = { limit = { crx_years_min = { Y = 60 } } multiply = 1.1 }
+	# the harshness chosen in the almanac
+	multiply = crx_sev_cost_mult
+	min = 0.5
+	max = 2
+}
+
+crx_relief_power = {
+	value = 1
+	if = { limit = { has_law = law_type:law_public_health_insurance } multiply = 1.3 }
+	if = { limit = { has_law = law_type:law_wage_subsidies } multiply = 1.2 }
+	if = { limit = { has_law = law_type:law_poor_laws } multiply = 1.1 }
+	if = { limit = { has_law = law_type:law_no_health_system } multiply = 0.85 }
+	if = { limit = { has_law = law_type:law_laissez_faire } multiply = 0.9 }
+	if = { limit = { has_law = law_type:law_interventionism } multiply = 1.05 }
+	if = { limit = { has_law = law_type:law_command_economy } multiply = 1.1 }
+	if = { limit = { has_technology_researched = railways } multiply = 1.1 }
+	if = { limit = { has_technology_researched = telephone } multiply = 1.05 }
+	if = { limit = { scaled_debt >= 0.5 } multiply = 0.85 }
+	if = { limit = { AND = { scaled_debt <= 0 gold_reserves > 0 } } multiply = 1.1 }
+	min = 0.5
+	max = 2
+}
+
+crx_relief_power_s = {
+	value = 1
+	if = { limit = { owner ?= { has_law = law_type:law_public_health_insurance } } multiply = 1.3 }
+	if = { limit = { owner ?= { has_law = law_type:law_wage_subsidies } } multiply = 1.2 }
+	if = { limit = { owner ?= { has_law = law_type:law_poor_laws } } multiply = 1.1 }
+	if = { limit = { owner ?= { has_law = law_type:law_no_health_system } } multiply = 0.85 }
+	if = { limit = { owner ?= { has_law = law_type:law_laissez_faire } } multiply = 0.9 }
+	if = { limit = { owner ?= { has_law = law_type:law_interventionism } } multiply = 1.05 }
+	if = { limit = { owner ?= { has_law = law_type:law_command_economy } } multiply = 1.1 }
+	if = { limit = { owner ?= { has_technology_researched = railways } } multiply = 1.1 }
+	if = { limit = { owner ?= { has_technology_researched = telephone } } multiply = 1.05 }
+	if = { limit = { owner ?= { scaled_debt >= 0.5 } } multiply = 0.85 }
+	if = { limit = { owner ?= { AND = { scaled_debt <= 0 gold_reserves > 0 } } } multiply = 1.1 }
+	min = 0.5
+	max = 2
+}
+
+crx_anger_power_s = {
+	value = 1
+	if = { limit = { owner ?= { has_law = law_type:law_guaranteed_liberties } } multiply = 1.4 }
+	if = { limit = { owner ?= { has_law = law_type:law_protected_speech } } multiply = 1.25 }
+	if = { limit = { owner ?= { has_law = law_type:law_right_of_assembly } } multiply = 1.15 }
+	if = { limit = { owner ?= { has_law = law_type:law_censorship } } multiply = 0.85 }
+	if = { limit = { owner ?= { has_law = law_type:law_outlawed_dissent } } multiply = 0.7 }
+	if = { limit = { owner ?= { has_law = law_type:law_secret_police } } multiply = 0.8 }
+	if = { limit = { owner ?= { has_law = law_type:law_militarized_police } } multiply = 0.9 }
+	if = { limit = { owner ?= { has_law = law_type:law_no_police } } multiply = 1.2 }
+	if = { limit = { owner ?= { scaled_debt >= 0.5 } } multiply = 1.15 }
+	min = 0.5
+	max = 2
+}
+
+crx_cost_small = {
+	value = gdp
+	multiply = 0.0015
+	min = 400
+	multiply = crx_cost_factor
+}
+crx_cost_small_neg = {
+	value = crx_cost_small
+	multiply = -1
+}
+
+crx_cost_mid = {
+	value = gdp
+	multiply = 0.004
+	min = 1200
+	multiply = crx_cost_factor
+}
+crx_cost_mid_neg = {
+	value = crx_cost_mid
+	multiply = -1
+}
+
+crx_cost_big = {
+	value = gdp
+	multiply = 0.01
+	min = 3000
+	multiply = crx_cost_factor
+}
+crx_cost_big_neg = {
+	value = crx_cost_big
+	multiply = -1
+}
+
+# selling or handing over a ruined province brings money in, but less in debt (creditors take their share)
+crx_gain_big = {
+	value = gdp
+	multiply = 0.01
+	min = 3000
+	if = { limit = { scaled_debt >= 0.5 } multiply = 0.7 }
+}

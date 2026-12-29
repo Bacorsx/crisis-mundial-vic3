@@ -1,0 +1,38 @@
+﻿# Crisis Mundial - secret societies and visitors
+
+# country, monthly, multiplier = 1-5
+crx_conspiracy = {
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	country_legitimacy_base_add = -3
+	country_authority_add = -15
+	state_radicals_from_political_movements_mult = 0.03
+}
+crx_plot_aftermath = {
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	country_legitimacy_base_add = -10
+}
+crx_emergency_powers = {
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	country_authority_add = 100
+	country_legitimacy_base_add = -5
+	state_radicals_from_political_movements_mult = 0.1
+}
+crx_miracle = {
+	icon = gfx/interface/icons/event_icons/event_scales.dds
+	state_standard_of_living_add = 1
+}
+# state, monthly, multiplier = severity 1-10
+crx_sky_lights = {
+	icon = gfx/interface/icons/event_icons/event_map.dds
+	building_throughput_add = -0.01
+	state_standard_of_living_add = -0.1
+	state_radicals_from_political_movements_mult = 0.02
+}
+crx_alien_science = {
+	icon = gfx/interface/icons/event_icons/event_industry.dds
+	country_weekly_innovation_add = 15
+}
+crx_plot_calm = {
+	icon = gfx/interface/icons/event_icons/event_scales.dds
+	country_legitimacy_base_add = 3
+}

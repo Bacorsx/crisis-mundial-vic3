@@ -1,0 +1,31 @@
+0.19.3
+- Corregido: el aviso de supervivientes de naciones caídas se repetía sin parar. Ahora los supervivientes (de naciones de cierto tamaño) buscan una tierra cercana (frontera o paso marítimo) o, lejos, pueblos afines (misma cultura, herencia o lengua) y aliados (señor, súbdito o bloque de poder). Cualquier país puede recibirlos, también la IA, como mucho una vez cada 2 años.
+- Deciden las leyes: con control migratorio o fronteras cerradas no llegan (vale también para las leyes de otros mods, como Vic3TimelineExtended). La ciudadanía filtra quién entra: multicultural acoge a todos, etnoestado solo al mismo pueblo, supremacía nacional y segregación a pueblos afines, y las demás a afines o de la misma fe.
+- Acoger supervivientes trae problemas: campamentos en los estados fronterizos (menos nivel de vida, más malestar, radicales, aún más si profesan otra fe) y posible fiebre de los campamentos, más probable si huyen de una tierra enferma. Acoger a los de una nación anexionada enfada al país que la anexionó.
+- Los supervivientes llegan de verdad: parte de la población de la nación caída se traslada a tu estado fronterizo (o a la capital), con su cultura y su fe.
+- Acceso al mercado: desde lejos solo llegan si los dos mercados pueden comerciar entre sí; un país aislado no recibe ofertas lejanas.
+- Con la ley de comercio de esclavos aparece otra opción: comprarlos baratos. Se compran sus esclavos y se llevan a sus pobres como mano de obra forzada, a cambio de infamia, enemistad con su país, radicales y riesgo de fiebre. La IA esclavista siempre compra.
+
+0.19.2
+- Corregido: en partidas de la Tierra salían el texto y el grabado de Anbennar en el almanaque.
+- Corregido: en mundos de fantasía (Realms of Exether) la sequía, el frío, las tormentas y los terremotos no encontraban su zona en el mapa.
+- Una sola versión del mod para todos los mundos (Anbennar, Exether, Manaflow, TNO, Atlantropa): detecta el mundo solo, ya no hacen falta parches.
+- El colapso exige también una economía hundida; los jugadores pueden anexionar como la IA, con costes, infamia y años de carga.
+- Acoger refugiados cuesta cada vez, pero el prestigio solo se gana una vez cada 5 años.
+- Compatible con el calentamiento global de Vic3TimelineExtended.
+
+0.19.3
+- Fixed: the survivors event from fallen nations kept repeating. Survivors (of nations of some size) now look for a nearby land (border or sea crossing) or, far away, kin peoples (same culture, heritage or language) and allies (overlord, subject or power bloc). Any country can receive them, the AI too, at most once every 2 years.
+- Laws decide: with migration controls or closed borders they do not come (this also covers other mods' laws, such as Vic3TimelineExtended). Citizenship filters who gets in: multicultural takes everyone, ethnostate only the same people, national supremacy and segregation kin peoples, and the rest kin or the same faith.
+- Taking in survivors brings trouble: camps in the border states (lower standard of living, more turmoil, radicals, more if they keep another faith) and possible camp fever, likelier if they flee a sick land. Taking in the people of an absorbed nation angers the country that absorbed it.
+- Survivors really arrive: part of the fallen nation's people moves to your border state (or capital), keeping their culture and faith.
+- Market access: from far away they only come if the two markets can trade; an isolated country gets no distant offers.
+- With the slave trade law a new option appears: buy them cheaply. Their slaves are bought and their poorest carried off as bonded labour, at the cost of infamy, their homeland's hatred, radicals and a risk of fever. Slave-trading AI always buys.
+
+0.19.2
+- Fixed: Earth games showed the Anbennar almanac text and picture.
+- Fixed: in fantasy worlds (Realms of Exether) drought, cold, storms and earthquakes could not find their area on the map.
+- One mod for every world (Anbennar, Exether, Manaflow, TNO, Atlantropa): it detects the world by itself, no patches needed.
+- Collapse now also needs a failing economy; players can absorb like the AI, with costs, infamy and years of burden.
+- Taking in refugees always costs money, but the prestige comes only once every 5 years.
+- Reads Vic3TimelineExtended's global warming.

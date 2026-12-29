@@ -1,0 +1,62 @@
+﻿# Crisis Mundial - technological crises in a country
+
+je_crx_tech = {
+	activation_description = {
+		always = yes
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	group = je_group_crises
+
+	scripted_button = crx_tech_rescue_button
+	scripted_button = crx_tech_shutdown_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = { desc = crx_tech_status_1 trigger = { global_var:crx_tech_kind = 1 } }
+			triggered_desc = { desc = crx_tech_status_2 trigger = { global_var:crx_tech_kind = 2 } }
+			triggered_desc = { desc = crx_tech_status_4 trigger = { global_var:crx_tech_kind = 4 } }
+			triggered_desc = { desc = crx_tech_status_5 trigger = { global_var:crx_tech_kind = 5 } }
+			triggered_desc = { desc = crx_tech_status_6 trigger = { global_var:crx_tech_kind = 6 } }
+			triggered_desc = { desc = crx_tech_status_7 trigger = { global_var:crx_tech_kind = 7 } }
+			desc = crx_tech_status_3
+		}
+	}
+
+	map_color = {
+		if = {
+			limit = {
+				has_variable = crx_tc
+				var:crx_tc >= 50
+			}
+			value = "crx_heavy"
+		}
+		else_if = {
+			limit = { has_variable = crx_tc }
+			value = "crx_light"
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = crx_tech_over_desc
+		trigger = {
+			NOT = { has_global_variable = crx_tech_active }
+		}
+	}
+
+	on_monthly_pulse = {
+		random_events = {
+			70 = 0
+			10 = crxt.2
+			10 = crxt.10
+			10 = crxt.11
+			10 = crxt.12
+		}
+	}
+
+	weight = 900
+	should_be_pinned_by_default_involved = yes
+	can_revolution_inherit = yes
+	transferable = yes
+}

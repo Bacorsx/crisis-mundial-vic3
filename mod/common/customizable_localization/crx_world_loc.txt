@@ -1,0 +1,65 @@
+﻿# Crisis Mundial - texts that change with the world mod in use (Anbennar, Exether, Manaflow, TNO, Atlantropa)
+
+crx_w_crxd_1_a = {
+	type = country
+	text = {
+		trigger = { crx_world_is = { W = 1 } }
+		localization_key = crxd.1.a_w_anbennar
+	}
+	text = {
+		trigger = { crx_world_is = { W = 2 } }
+		localization_key = crxd.1.a_w_exether
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = crxd.1.a_w_earth
+	}
+}
+
+crx_w_crxp_5_a = {
+	type = country
+	text = {
+		trigger = { crx_world_is = { W = 1 } }
+		localization_key = crxp.5.a_w_anbennar
+	}
+	text = {
+		trigger = { crx_world_is = { W = 2 } }
+		localization_key = crxp.5.a_w_exether
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = crxp.5.a_w_earth
+	}
+}
+
+crx_w_je_crx_visitors = {
+	type = country
+	text = {
+		trigger = { crx_world_is = { W = 3 } }
+		localization_key = je_crx_visitors_w_manaflow
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = je_crx_visitors_w_earth
+	}
+}
+
+crx_w_je_crx_visitors_reason = {
+	type = country
+	text = {
+		trigger = { crx_world_is = { W = 1 } }
+		localization_key = je_crx_visitors_reason_w_anbennar
+	}
+	text = {
+		trigger = { crx_world_is = { W = 2 } }
+		localization_key = je_crx_visitors_reason_w_exether
+	}
+	text = {
+		trigger = { crx_world_is = { W = 3 } }
+		localization_key = je_crx_visitors_reason_w_manaflow
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = je_crx_visitors_reason_w_earth
+	}
+}

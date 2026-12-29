@@ -1,0 +1,199 @@
+﻿namespace = crxi
+
+# Crisis Mundial - social cost of industrialisation
+# crxi.1-4 come from crx_ind_country_yearly, which saved scope:crx_ind_state before firing them.
+# The state is picked again in immediate in case the saved scope did not survive the delay.
+
+# crxi.1 strike
+crxi.1 = {
+	type = country_event
+	title = crxi.1.t
+	desc = crxi.1.d
+	flavor = crxi.1.f
+	event_image = { trigger = { crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_ind_strike.dds" }
+	event_image = { trigger = { crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_ind_strike.dds" }
+	event_image = { trigger = { crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_ind_strike.dds" }
+	event_image = { trigger = { crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_ind_strike.dds" }
+	event_image = { trigger = { NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } } } texture = "gfx/event_pictures/crx_ind_strike.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+
+	trigger = { any_scope_state = { crx_ind_pressure >= 35 } }
+
+	immediate = {
+		crx_ind_pick_state = yes
+	}
+
+	# raise the wages
+	option = {
+		name = crxi.1.a
+		default_option = yes
+		scope:crx_ind_state ?= {
+			add_modifier = { name = crx_ind_wages years = 3 }
+			crx_ind_change_press = { V = -20 }
+		}
+	}
+	# send in the troops
+	option = {
+		name = crxi.1.b
+		scope:crx_ind_state ?= {
+			add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } strata = lower }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = upper }
+			crx_ind_change_press = { V = -10 }
+		}
+	}
+	# stand firm and wait
+	option = {
+		name = crxi.1.c
+		scope:crx_ind_state ?= {
+			add_modifier = { name = crx_ind_strike months = 6 }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = lower }
+		}
+	}
+}
+
+# crxi.2 the machine breakers
+crxi.2 = {
+	type = country_event
+	title = crxi.2.t
+	desc = crxi.2.d
+	flavor = crxi.2.f
+	event_image = { texture = "gfx/event_pictures/crx_ind_breakers.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+
+	trigger = { any_scope_state = { crx_ind_pressure >= 35 } }
+
+	immediate = {
+		crx_ind_pick_state = yes
+	}
+
+	# protect the factories
+	option = {
+		name = crxi.2.a
+		default_option = yes
+		scope:crx_ind_state ?= {
+			add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } strata = lower }
+			crx_ind_change_press = { V = -5 }
+		}
+	}
+	# compensate the ruined artisans
+	option = {
+		name = crxi.2.b
+		add_treasury = crx_war_aid_cost_neg
+		scope:crx_ind_state ?= {
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = lower }
+			crx_ind_change_press = { V = -15 }
+		}
+	}
+}
+
+# crxi.3 slums and fever
+crxi.3 = {
+	type = country_event
+	title = crxi.3.t
+	desc = crxi.3.d
+	flavor = crxi.3.f
+	event_image = { texture = "gfx/event_pictures/crx_ind_slums.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	duration = 3
+
+	trigger = { any_scope_state = { crx_ind_pressure >= 35 } }
+
+	immediate = {
+		crx_ind_pick_state = yes
+	}
+
+	# sewers, water and paving
+	option = {
+		name = crxi.3.a
+		default_option = yes
+		add_treasury = crx_ind_big_cost_neg
+		scope:crx_ind_state ?= {
+			add_modifier = { name = crx_ind_sanitation years = 10 }
+			crx_ind_change_press = { V = -25 }
+		}
+	}
+	# the market will sort it out
+	option = {
+		name = crxi.3.b
+		scope:crx_ind_state ?= {
+			crx_ind_change_press = { V = 5 }
+		}
+		random = {
+			chance = 60
+			crx_ind_start_cholera = yes
+		}
+	}
+}
+
+# crxi.4 accident at the mill
+crxi.4 = {
+	type = country_event
+	title = crxi.4.t
+	desc = crxi.4.d
+	flavor = crxi.4.f
+	event_image = { texture = "gfx/event_pictures/crx_ind_accident.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+
+	trigger = { any_scope_state = { crx_ind_pressure >= 35 } }
+
+	immediate = {
+		crx_ind_pick_state = yes
+	}
+
+	# factory inspectors
+	option = {
+		name = crxi.4.a
+		default_option = yes
+		add_modifier = { name = crx_ind_inspectors years = 5 }
+		every_scope_state = {
+			limit = { has_variable = crx_ind_press }
+			crx_ind_change_press = { V = -10 }
+		}
+	}
+	# hush it up
+	option = {
+		name = crxi.4.b
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = middle }
+		}
+		scope:crx_ind_state ?= {
+			crx_ind_change_press = { V = 5 }
+		}
+	}
+}
+
+# crxi.5 building fever (the boom overheats)
+crxi.5 = {
+	type = country_event
+	title = crxi.5.t
+	desc = crxi.5.d
+	flavor = crxi.5.f
+	event_image = { texture = "gfx/event_pictures/crx_ind_boom.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+
+	# cool it down
+	option = {
+		name = crxi.5.a
+		default_option = yes
+		if = {
+			limit = { has_modifier = crx_ind_overheat }
+			remove_modifier = crx_ind_overheat
+		}
+		add_modifier = { name = crx_ind_cooled years = 2 }
+	}
+	# full steam ahead
+	option = {
+		name = crxi.5.b
+		add_modifier = { name = crx_ind_full_steam years = 1 }
+	}
+}

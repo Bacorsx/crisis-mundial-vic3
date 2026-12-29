@@ -1,0 +1,54 @@
+﻿# Crisis Mundial - measures in "The Outbreak" journal entry. The AI uses the same effects from
+# crx_country_monthly, so ai_chance is 0 here.
+
+crx_quarantine_button = {
+	name = "crx_quarantine_button"
+	desc = "crx_quarantine_button_desc"
+	possible = {
+		custom_tooltip = {
+			text = crx_quarantine_active_tt
+			NOT = { has_modifier = crx_quarantine }
+		}
+	}
+	effect = {
+		crx_do_quarantine = yes
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_close_ports_button = {
+	name = "crx_close_ports_button"
+	desc = "crx_close_ports_button_desc"
+	possible = {
+		custom_tooltip = {
+			text = crx_ports_active_tt
+			NOT = { has_modifier = crx_ports_closed }
+		}
+	}
+	effect = {
+		crx_do_close_ports = yes
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_fund_vaccine_button = {
+	name = "crx_fund_vaccine_button"
+	desc = "crx_fund_vaccine_button_desc"
+	visible = {
+		NOT = { has_global_variable = crx_vaccine_ready }
+	}
+	possible = {
+		custom_tooltip = {
+			text = crx_funding_tt
+			NOT = { has_variable = crx_funding }
+		}
+		custom_tooltip = {
+			text = crx_money_tt
+			gold_reserves >= crx_vaccine_fund_cost
+		}
+	}
+	effect = {
+		crx_do_fund_vaccine = yes
+	}
+	ai_chance = { value = 0 }
+}

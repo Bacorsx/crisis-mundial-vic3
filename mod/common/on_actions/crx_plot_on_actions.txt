@@ -1,0 +1,36 @@
+﻿# Crisis Mundial - secret societies and visitors (only appended to base-game lists)
+
+on_yearly_pulse_country = {
+	on_actions = { crx_plot_yearly_country }
+}
+on_monthly_pulse_country = {
+	on_actions = { crx_plot_monthly_country }
+}
+on_yearly_pulse = {
+	on_actions = { crx_vis_yearly_pulse }
+}
+on_monthly_pulse = {
+	on_actions = { crx_vis_monthly_pulse }
+}
+on_monthly_pulse_state = {
+	on_actions = { crx_vis_monthly_state }
+}
+
+crx_plot_yearly_country = {
+	effect = { crx_plot_roll = yes }
+}
+crx_plot_monthly_country = {
+	trigger = { has_variable = crx_plot }
+	effect = { crx_plot_monthly = yes }
+}
+crx_vis_yearly_pulse = {
+	effect = { crx_vis_yearly = yes }
+}
+crx_vis_monthly_pulse = {
+	trigger = { has_global_variable = crx_vis_active }
+	effect = { crx_vis_global_monthly = yes }
+}
+crx_vis_monthly_state = {
+	trigger = { has_variable = crx_vis }
+	effect = { crx_vis_monthly = yes }
+}

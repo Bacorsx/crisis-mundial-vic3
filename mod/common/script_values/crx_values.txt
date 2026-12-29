@@ -1,0 +1,473 @@
+﻿# Crisis Mundial - values of the pandemic model (phase 1)
+#
+# Global variables:  crx_active, crx_infectivity (1-10), crx_lethality (1-10), crx_resistance (0-5),
+#                    crx_vaccine (0-100), crx_vaccine_ready, crx_world_infected (cached monthly)
+# State variable:    crx_load (1-100) = how hard the outbreak hits the state. Present = infected.
+# Country memory:    crx_mem_admitted / crx_mem_hid / crx_mem_quarantine / crx_mem_ports
+#                    (read later by events so choices have consequences)
+
+# --- monthly change of crx_load (root = infected state) ---
+# Grows with: contagion, crowded cities, poverty, big populations.
+# Falls with: health system, living standard, literacy, police, quarantine, trust, vaccine.
+# Tuned so that a country that invests in health and acts in time can beat it.
+crx_load_change = {
+	value = global_var:crx_infectivity
+	multiply = 0.8
+	# crowded cities: 0 to +3 by urbanization
+	add = {
+		value = state_urbanization_rate
+		multiply = 3
+	}
+	if = {
+		limit = { state_population >= 3000000 }
+		add = 1
+	}
+	# poverty feeds the disease, comfort slows it
+	if = {
+		limit = { average_sol < 10 }
+		add = 2
+	}
+	else_if = {
+		limit = { average_sol < 15 }
+		add = 1
+	}
+	else_if = {
+		limit = { average_sol >= 20 }
+		subtract = 1
+	}
+	# the great storm: cold, hungry people get sick more easily
+	if = {
+		limit = { has_variable = crx_frost }
+		add = 1
+	}
+	subtract = crx_containment
+	# poor, backward countries and harsh laws
+	add = crx_frailty_state
+	# who lives here: workers, slaves, doctors, priests, soldiers...
+	add = crx_pop_load_change
+	# what kind of disease it is, and the drought
+	add = crx_disease_load_change
+	# burnout: after a year the survivors are immune and the outbreak runs out of people (up to -5)
+	if = {
+		limit = { has_variable = crx_months }
+		subtract = {
+			value = var:crx_months
+			divide = 12
+			max = 5
+		}
+	}
+	if = {
+		limit = { has_global_variable = crx_vaccine_ready }
+		subtract = 8
+	}
+}
+
+# --- containment of the owner (root = state) ---
+crx_containment = {
+	value = 1
+	owner = {
+		# medicine of the age
+		if = { limit = { has_technology_researched = medical_degrees } add = 0.5 }
+		if = { limit = { has_technology_researched = modern_nursing } add = 0.5 }
+		if = { limit = { has_technology_researched = pharmaceuticals } add = 1 }
+		if = { limit = { has_technology_researched = antibiotics } add = 1.5 }
+		# health system: the main tool (0 to 7.5)
+		if = {
+			limit = { has_institution = institution_health_system }
+			add = {
+				value = "institution_investment_level(institution_health_system)"
+				multiply = 1.5
+			}
+		}
+		# people who read follow hygiene advice (0 to 2)
+		add = {
+			value = literacy_rate
+			multiply = 2
+		}
+		if = {
+			limit = { has_institution = institution_police }
+			add = {
+				value = "institution_investment_level(institution_police)"
+				multiply = 0.5
+			}
+		}
+		if = {
+			limit = { has_modifier = crx_quarantine }
+			add = 4
+		}
+		# trust: an honest government is obeyed, a caught liar is not
+		if = {
+			limit = { has_variable = crx_mem_admitted }
+			add = 1
+		}
+		# heeded the omens
+		if = {
+			limit = { has_variable = crx_mem_prepared }
+			add = 1
+		}
+		# laughed at the omens
+		if = {
+			limit = { has_variable = crx_mem_ignored }
+			subtract = 1
+		}
+		if = {
+			limit = { has_variable = crx_scandal }
+			subtract = 2
+		}
+	}
+}
+
+# --- how deadly the outbreak is here (root = state): picks the death tier ---
+crx_death_score = {
+	value = global_var:crx_lethality
+	add = {
+		value = var:crx_load
+		divide = 20
+	}
+	owner = {
+		if = {
+			limit = { has_institution = institution_health_system }
+			subtract = "institution_investment_level(institution_health_system)"
+		}
+	}
+	if = {
+		limit = { average_sol >= 15 }
+		subtract = 1
+	}
+	else_if = {
+		limit = { average_sol < 8 }
+		add = 1
+	}
+	add = crx_frailty_deaths
+}
+
+# --- multiplier of the crx_infected modifier: 1 per 10 load (root = state) ---
+crx_state_severity = {
+	value = var:crx_load
+	divide = 10
+	round = yes
+	min = 1
+	max = 10
+}
+
+# --- monthly chance (0-100) to jump to a neighbour (root = state) ---
+crx_spread_chance = {
+	value = global_var:crx_infectivity
+	multiply = var:crx_load
+	divide = 15
+	# busy, connected cities pass it on more (x1 to x1.5)
+	multiply = {
+		value = state_urbanization_rate
+		multiply = 0.5
+		add = 1
+	}
+	owner = {
+		if = {
+			limit = { has_modifier = crx_quarantine }
+			multiply = 0.4
+		}
+	}
+	# influenza flies, plague crawls
+	if = { limit = { global_var:crx_disease = 4 } multiply = 1.6 }
+	else_if = { limit = { global_var:crx_disease = 5 } multiply = 0.8 }
+	# trains carry the sick
+	owner = {
+		if = { limit = { has_technology_researched = railways } multiply = 1.2 }
+	}
+	max = 40
+}
+
+# --- monthly chance (0-100) to jump by sea (root = coastal state) ---
+crx_sea_spread_chance = {
+	value = crx_spread_chance
+	multiply = 0.3
+	owner = {
+		# steamships cross the seas in days
+		if = { limit = { has_technology_researched = paddle_steamer } multiply = 1.3 }
+		if = {
+			limit = { has_modifier = crx_ports_closed }
+			value = 0
+		}
+	}
+}
+
+# --- vaccine points per month (no scope) ---
+crx_vaccine_gain = {
+	value = 0.4
+	every_country = {
+		limit = { has_variable = crx_funding }
+		add = 0.2
+		if = {
+			limit = { any_scope_state = { has_building = building_university } }
+			add = 0.05
+		}
+		# many scholars: faster research
+		if = {
+			limit = { pop_type_percent_country = { target = pop_type:academics value >= 0.01 } }
+			add = 0.05
+		}
+	}
+	# the science of the world, and the most advanced country leading the research
+	multiply = crx_science_factor
+	if = {
+		limit = {
+			has_global_variable = crx_tech_leader
+			global_var:crx_tech_leader = { has_variable = crx_funding }
+		}
+		add = 0.15
+	}
+	max = 2
+	divide = {
+		value = global_var:crx_resistance
+		multiply = 0.25
+		add = 1
+	}
+}
+
+# --- monthly chance (0-100) of a mutation (no scope) ---
+crx_mutation_chance = {
+	value = global_var:crx_world_infected
+	multiply = 0.15
+	add = 1
+	# more cities, ships, trains and laboratories: more mutations
+	if = {
+		limit = { has_global_variable = crx_tech_world }
+		add = {
+			value = global_var:crx_tech_world
+			multiply = 0.5
+		}
+	}
+	# legendary diseases change shape more easily
+	if = {
+		limit = {
+			OR = {
+				global_var:crx_disease = 6
+				global_var:crx_disease = 7
+				global_var:crx_disease = 8
+				global_var:crx_disease = 11
+			}
+		}
+		add = 1
+	}
+	max = 10
+}
+
+# --- counts ---
+crx_world_infected_calc = {
+	value = 0
+	every_state = {
+		limit = { has_variable = crx_load }
+		add = 1
+	}
+}
+
+# root = country
+crx_own_infected = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = crx_load }
+		add = 1
+	}
+}
+
+# --- costs (root = country) ---
+crx_vaccine_fund_cost = {
+	value = gdp
+	multiply = 0.003
+	min = 3000
+	multiply = crx_cost_factor
+}
+
+crx_vaccine_fund_cost_neg = {
+	value = crx_vaccine_fund_cost
+	multiply = -1
+}
+
+# --- journal progress bar ---
+crx_vaccine_current = {
+	value = 0
+	if = {
+		limit = { has_global_variable = crx_vaccine }
+		value = global_var:crx_vaccine
+	}
+}
+
+crx_vaccine_goal_add = {
+	value = 100
+}
+
+# --- monthly chance (0-100) to jump by air (root = big infected state whose owner has airships) ---
+crx_air_spread_chance = {
+	value = crx_spread_chance
+	multiply = 0.3
+	owner = {
+		if = {
+			limit = { has_technology_researched = military_aviation }
+			multiply = 2
+		}
+		if = {
+			limit = { has_modifier = crx_ports_closed }
+			value = 0
+		}
+	}
+}
+
+# --- each disease prefers its own conditions (root = infected state) ---
+crx_disease_load_change = {
+	value = 0
+	# cholera: dirty water, ports, misery
+	if = {
+		limit = { global_var:crx_disease = 1 }
+		if = { limit = { has_variable = crx_dry } add = 2 }
+		if = { limit = { is_coastal = yes } add = 0.5 }
+		if = { limit = { average_sol < 10 } add = 1 }
+	}
+	# typhus: armies, cold and lice
+	else_if = {
+		limit = { global_var:crx_disease = 2 }
+		if = { limit = { owner = { is_at_war = yes } } add = 2 }
+		if = { limit = { has_variable = crx_frost } add = 1 }
+	}
+	# yellow fever: needs heat and mosquitoes; cold lands stop it
+	else_if = {
+		limit = { global_var:crx_disease = 3 }
+		if = { limit = { crx_warm_zone = yes } add = 2 }
+		else = { subtract = 2 }
+		if = { limit = { has_variable = crx_frost } subtract = 3 }
+	}
+	# influenza: worse in the cold
+	else_if = {
+		limit = { global_var:crx_disease = 4 }
+		if = { limit = { has_variable = crx_frost } add = 1 }
+	}
+	# plague: ports and poverty
+	else_if = {
+		limit = { global_var:crx_disease = 5 }
+		if = { limit = { is_coastal = yes } add = 1 }
+		if = { limit = { average_sol < 10 } add = 1 }
+	}
+	# the leaden sleep: great cities and long dark nights
+	else_if = {
+		limit = { global_var:crx_disease = 6 }
+		if = { limit = { state_population >= 2000000 } add = 1 }
+		if = { limit = { has_variable = crx_frost } add = 1 }
+	}
+	# the ash fever: coal smoke
+	else_if = {
+		limit = { global_var:crx_disease = 7 }
+		if = { limit = { has_building = building_coal_mine } add = 2 }
+		if = { limit = { has_building = building_steel_mill } add = 1 }
+		if = { limit = { state_urbanization_rate < 0.1 } subtract = 1 }
+	}
+	# the whispers: passed on by talk and print; worst where people read
+	else_if = {
+		limit = { global_var:crx_disease = 8 }
+		owner = {
+			if = { limit = { literacy_rate >= 0.5 } add = 2 }
+			else_if = { limit = { literacy_rate >= 0.3 } add = 1 }
+			else = { subtract = 1 }
+		}
+	}
+	# medicine against each disease
+	owner = {
+		if = {
+			limit = { global_var:crx_disease = 1 has_technology_researched = modern_sewerage }
+			subtract = 2
+		}
+		if = {
+			limit = { global_var:crx_disease = 3 has_technology_researched = quinine }
+			subtract = 1
+		}
+		if = {
+			limit = { global_var:crx_disease = 3 has_technology_researched = malaria_prevention }
+			subtract = 2
+		}
+		if = {
+			limit = {
+				OR = { global_var:crx_disease = 2 global_var:crx_disease = 5 }
+				has_technology_researched = antibiotics
+			}
+			subtract = 1.5
+		}
+		# the whispers: psychiatry understands them, newspapers and radio spread them
+		if = {
+			limit = { global_var:crx_disease = 8 has_technology_researched = psychiatry }
+			subtract = 2
+		}
+		if = {
+			limit = { global_var:crx_disease = 8 has_technology_researched = mass_communication }
+			add = 1
+		}
+		if = {
+			limit = { global_var:crx_disease = 8 has_technology_researched = radio }
+			add = 1
+		}
+		# the ash fever: electricity means less coal smoke
+		if = {
+			limit = { global_var:crx_disease = 7 has_technology_researched = electrical_generation }
+			subtract = 1
+		}
+	}
+	# infantile paralysis: worse where water is clean (late first contact); no cure in this age
+	if = {
+		limit = { global_var:crx_disease = 9 }
+		if = { limit = { owner = { has_technology_researched = modern_sewerage } } add = 1 }
+		if = { limit = { state_urbanization_rate >= 0.3 } add = 1 }
+	}
+	# white plague: crowded factories and tenements; antibiotics finally beat it
+	if = {
+		limit = { global_var:crx_disease = 10 }
+		if = { limit = { pop_type_percent_state = { target = pop_type:laborers value >= 0.25 } } add = 1.5 }
+		if = { limit = { pop_type_percent_state = { target = pop_type:machinists value >= 0.05 } } add = 1 }
+		if = { limit = { owner = { has_technology_researched = antibiotics } } add = -2.5 }
+	}
+	# glass plague: medicines feed it, only hard cold slows it
+	if = {
+		limit = { global_var:crx_disease = 11 }
+		if = { limit = { owner = { has_technology_researched = pharmaceuticals } } add = 1 }
+		if = { limit = { has_variable = crx_frost } add = -3 }
+	}
+	# the jungle fever: heat and plantations; modern nursing and quarantine slow it
+	if = {
+		limit = { global_var:crx_disease = 12 }
+		if = { limit = { crx_warm_zone = yes } add = 1.5 }
+		if = { limit = { crx_has_plantation = yes } add = 1 }
+		if = { limit = { owner = { has_technology_researched = modern_nursing } } add = -1 }
+		if = { limit = { owner = { has_modifier = crx_ports_closed } } add = -1 }
+	}
+	# the airway virus: great cities and airfields; vaccines come fast in a modern world
+	if = {
+		limit = { global_var:crx_disease = 13 }
+		if = { limit = { state_population >= 2000000 } add = 1.5 }
+		if = { limit = { owner = { has_technology_researched = military_aviation } } add = 1 }
+		if = { limit = { owner = { has_technology_researched = pharmaceuticals } } add = -1 }
+	}
+	# the unbeatable germs: worst where antibiotics are used the most; clean water helps
+	if = {
+		limit = { global_var:crx_disease = 14 }
+		if = { limit = { owner = { has_technology_researched = antibiotics } } add = 1.5 }
+		if = { limit = { state_urbanization_rate >= 0.4 } add = 1 }
+		if = { limit = { owner = { has_technology_researched = modern_sewerage } } add = -1 }
+	}
+	# any disease: a drought leaves only dirty water
+	if = { limit = { has_variable = crx_dry } add = 1 }
+}
+
+# --- yearly chance (0-100) that a new pandemic begins (no scope) ---
+crx_pandemic_start_chance = {
+	value = 6
+	add = crx_mod_pressure
+	if = { limit = { any_country = { count >= 3 is_at_war = yes } } add = 4 }
+	if = { limit = { has_global_variable = crx_storm_active } add = 4 }
+	if = { limit = { has_global_variable = crx_drought_active } add = 4 }
+	max = 20
+	multiply = crx_freq_mult
+	multiply = crx_era_mult
+	if = {
+		limit = {
+			crx_window_closing = yes
+			NOT = { has_global_variable = crx_pandemic_in_window }
+		}
+		value = 100
+	}
+}

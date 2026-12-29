@@ -1,0 +1,70 @@
+﻿# Crisis Mundial - the almanac of calamities: settings for this game, chosen at the start
+
+je_crx_almanac = {
+	activation_description = {
+		always = yes
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_crises
+
+	scripted_button = crx_alm_dis_0
+	scripted_button = crx_alm_dis_1
+	scripted_button = crx_alm_dis_2
+	scripted_button = crx_alm_dis_3
+	scripted_button = crx_alm_clim_0
+	scripted_button = crx_alm_clim_1
+	scripted_button = crx_alm_clim_2
+	scripted_button = crx_alm_clim_3
+	scripted_button = crx_alm_time_0
+	scripted_button = crx_alm_time_1
+	scripted_button = crx_alm_time_2
+	scripted_button = crx_alm_time_3
+	scripted_button = crx_alm_time_4
+	scripted_button = crx_alm_freq_0
+	scripted_button = crx_alm_freq_1
+	scripted_button = crx_alm_freq_2
+	scripted_button = crx_alm_freq_3
+	scripted_button = crx_alm_freq_4
+	scripted_button = crx_alm_sev_0
+	scripted_button = crx_alm_sev_1
+	scripted_button = crx_alm_sev_2
+	scripted_button = crx_alm_sev_3
+	scripted_button = crx_alm_sev_4
+	scripted_button = crx_alm_omen_0
+	scripted_button = crx_alm_omen_1
+	scripted_button = crx_alm_collapse_0
+	scripted_button = crx_alm_collapse_1
+	scripted_button = crx_alm_tec_0
+	scripted_button = crx_alm_tec_1
+	scripted_button = crx_alm_tec_2
+	scripted_button = crx_alm_tec_3
+	scripted_button = crx_alm_oth_0
+	scripted_button = crx_alm_oth_1
+	scripted_button = crx_alm_oth_2
+	scripted_button = crx_alm_oth_3
+	scripted_button = crx_alm_seal
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = crx_almanac_status_sealed
+				trigger = { has_global_variable = crx_settings_done }
+			}
+			desc = crx_almanac_status
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = crx_almanac_sealed_desc
+		trigger = {
+			has_global_variable = crx_settings_done
+		}
+	}
+
+	weight = 1000
+	should_be_pinned_by_default_involved = yes
+	can_revolution_inherit = yes
+	transferable = yes
+}

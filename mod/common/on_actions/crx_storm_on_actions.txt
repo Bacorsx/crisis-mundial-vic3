@@ -1,0 +1,65 @@
+﻿# Crisis Mundial - the great storm: pulses (only appended to base-game lists)
+
+on_yearly_pulse = {
+	on_actions = { crx_storm_yearly }
+}
+
+on_monthly_pulse = {
+	on_actions = { crx_storm_monthly }
+}
+
+on_monthly_pulse_state = {
+	on_actions = { crx_storm_monthly_state }
+}
+
+on_monthly_pulse_country = {
+	on_actions = { crx_storm_monthly_country }
+}
+
+crx_storm_yearly = {
+	effect = {
+		if = {
+			limit = {
+				crx_storm_allowed = yes
+				NOT = { has_game_rule = crx_storm_test }
+				crx_climate_free = yes
+				crx_window_ok = yes
+			}
+			random = {
+				chance = crx_storm_start_chance
+				crx_queue_climate = { C = 1 }
+			}
+		}
+	}
+}
+
+crx_storm_monthly = {
+	effect = {
+		if = {
+			limit = {
+				has_game_rule = crx_storm_test
+				NOT = { has_global_variable = crx_storm_active }
+				NOT = { has_global_variable = crx_storm_ended }
+			}
+			crx_start_storm = yes
+		}
+		else_if = {
+			limit = { has_global_variable = crx_storm_active }
+			crx_storm_global_monthly = yes
+		}
+	}
+}
+
+crx_storm_monthly_state = {
+	trigger = { has_variable = crx_frost }
+	effect = {
+		crx_state_frost_monthly = yes
+	}
+}
+
+crx_storm_monthly_country = {
+	trigger = { has_global_variable = crx_storm_active }
+	effect = {
+		crx_storm_country_monthly = yes
+	}
+}

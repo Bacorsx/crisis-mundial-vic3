@@ -1,0 +1,21 @@
+﻿# Crisis Mundial - hard economic and military values (always on)
+# Only these keys are changed; every other define keeps its vanilla value.
+# Defines cannot be read by game rules, so these apply whenever Crisis Mundial is loaded.
+# Load order: the last mod that sets a key wins.
+
+NEconomy = {
+	# Vanilla 0.75. Goods may now swing from 0.1x to 1.9x their base price,
+	# so shortages hurt and gluts ruin producers. (E&F uses 0.99, The Great Revision 0.85.)
+	PRICE_RANGE = 0.9
+
+	# Vanilla 0.1 / 0.05. Declaring bankruptcy radicalises a quarter of all pops,
+	# plus 10 % per share each pop holds in its building: a state default becomes a political crisis.
+	DECLARE_BANKRUPTCY_RADICALIZATION_BASE_FACTOR = 0.25
+	DECLARE_BANKRUPTCY_RADICALIZATION_SHARES_FACTOR = 0.1
+}
+
+NMilitary = {
+	# Vanilla 0.7. Half of all attrition losses are now dead instead of 30 %,
+	# so long campaigns in bad terrain bleed armies white.
+	ATTRITION_RECOVERY_RATE_BASE = 0.5
+}

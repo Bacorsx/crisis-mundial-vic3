@@ -1,0 +1,181 @@
+﻿# Crisis Mundial - people
+
+# Can THIS country absorb ROOT, a neighbour emptied by the crisis?
+crx_can_absorb = {
+	# a player who refused recently is not asked again for a while
+	NOT = { has_variable = crx_refused_absorb }
+	is_adjacent_to_country = ROOT
+	NOT = { THIS = ROOT }
+	NOT = { is_country_type = decentralized }
+	is_at_war = no
+	total_population > ROOT.total_population
+	OR = {
+		NOT = { has_variable = crx_pop_base }
+		crx_pop_left >= 0.6
+	}
+}
+
+# a nation with few people left is not dead while its economy, treasury and government still hold (root = country)
+crx_nation_failing = {
+	has_variable = crx_depop_2
+	crx_pop_left < 0.3
+	calc_true_if = {
+		amount >= 2
+		crx_pop_left < 0.15
+		in_default = yes
+		scaled_debt >= 0.8
+		government_legitimacy < 25
+		AND = {
+			has_variable = crx_gdp_base
+			crx_gdp_left < 0.4
+		}
+		any_scope_state = {
+			count >= 2
+			has_variable = crx_abandoned
+		}
+	}
+}
+
+# ---------------------------------------------------------------- who can take in survivors (root = country, scope:crx_fallen)
+# Works with any mod's laws: every migration law (base game, Vic3TimelineExtended, Exether, Anbennar...) sets
+# country_migration_restrictiveness_add, so the mod reads that number instead of law names.
+
+# open borders: no migration controls (restrictiveness below 40)
+crx_open_borders = {
+	crx_migration_restrict < 40
+}
+
+# the survivors share our primary culture
+crx_survivors_same_people = {
+	any_primary_culture = { is_primary_culture_of = scope:crx_fallen }
+}
+
+# kin: the same people, or a shared heritage or language
+crx_survivors_kin = {
+	any_primary_culture = {
+		OR = {
+			is_primary_culture_of = scope:crx_fallen
+			shares_heritage_trait_group_with_any_primary_culture = scope:crx_fallen
+			shares_language_trait_with_any_primary_culture = scope:crx_fallen
+		}
+	}
+}
+
+# the same faith as the state religion of the fallen nation
+crx_survivors_same_faith = {
+	religion = scope:crx_fallen.religion
+}
+
+# close: a land border, a strait or a short sea crossing
+crx_survivors_near = {
+	OR = {
+		is_adjacent_to_country = scope:crx_fallen
+		has_strategic_adjacency = scope:crx_fallen
+	}
+}
+
+# ties: overlord, subject or the same power bloc
+crx_survivors_ties = {
+	OR = {
+		is_subject_of = scope:crx_fallen
+		any_subject_or_below = { THIS = scope:crx_fallen }
+		AND = {
+			is_in_power_bloc = yes
+			is_in_same_power_bloc = scope:crx_fallen
+		}
+	}
+}
+
+# the citizenship law lets these people in
+#   multicultural: anyone; ethnostate: only our own people; national supremacy and racial segregation: kin;
+#   cultural exclusion and any other (also from mods): kin or the same faith
+crx_survivors_citizenship_ok = {
+	OR = {
+		has_law = law_type:law_multicultural
+		AND = {
+			has_law = law_type:law_ethnostate
+			crx_survivors_same_people = yes
+		}
+		AND = {
+			OR = {
+				has_law = law_type:law_national_supremacy
+				has_law = law_type:law_racial_segregation
+			}
+			crx_survivors_kin = yes
+		}
+		AND = {
+			NOR = {
+				has_law = law_type:law_multicultural
+				has_law = law_type:law_ethnostate
+				has_law = law_type:law_national_supremacy
+				has_law = law_type:law_racial_segregation
+			}
+			OR = {
+				crx_survivors_kin = yes
+				crx_survivors_same_faith = yes
+			}
+		}
+	}
+}
+
+# a country (player or AI) the survivors of scope:crx_fallen may turn to
+#   they go to a near land, or far to kin or an ally if trade links the two markets; never through closed or controlled
+#   borders, unless slave traders buy them
+crx_can_receive_survivors = {
+	NOT = { THIS = scope:crx_fallen }
+	exists = capital
+	NOT = { is_country_type = decentralized }
+	NOT = { has_variable = crx_survivors_cd }
+	NOT = { has_variable = crx_depop_2 }
+	is_at_war = no
+	# who lets them in: open borders and a citizenship that accepts them, or slave traders who buy them
+	OR = {
+		crx_survivors_welcome_ok = yes
+		crx_survivors_can_buy = yes
+	}
+	# how they get here: on foot to a near land; far away only by the trade routes of a shared market
+	OR = {
+		crx_survivors_near = yes
+		AND = {
+			OR = {
+				crx_survivors_kin = yes
+				crx_survivors_ties = yes
+				crx_survivors_can_buy = yes
+			}
+			is_market_reachable_for_trade = scope:crx_fallen.market
+		}
+	}
+}
+
+# they may come as free people (root = country, scope:crx_fallen)
+crx_survivors_welcome_ok = {
+	crx_open_borders = yes
+	crx_survivors_citizenship_ok = yes
+}
+
+# the slave trade is legal here: the survivors can be bought (root = country)
+crx_survivors_can_buy = {
+	has_law = law_type:law_slave_trade
+}
+
+# a state of the fallen nation whose people flee towards scope:crx_receiver (root = state)
+crx_survivor_source = {
+	OR = {
+		any_neighbouring_state = { owner = scope:crx_receiver }
+		scope:crx_receiver = { crx_survivors_near = no }
+	}
+}
+
+# a state on the border with the fallen nation or with the ruins it left (root = state)
+crx_survivor_border = {
+	any_neighbouring_state = {
+		NOT = { owner = scope:crx_receiver }
+		OR = {
+			AND = {
+				exists = scope:crx_fallen
+				owner = scope:crx_fallen
+			}
+			has_modifier = crx_absorbed_ruin
+		}
+	}
+}

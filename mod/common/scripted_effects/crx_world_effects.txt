@@ -1,0 +1,38 @@
+﻿# Crisis Mundial - find out which world mod is loaded. It only looks at variables the other mods set in their
+# own start history and at the start date, so it never names anything that might not exist.
+crx_detect_world = {
+	if = {
+		limit = { NOT = { has_global_variable = crx_world } }
+		if = {
+			limit = { has_game_rule = crx_world_earth }
+			set_global_variable = { name = crx_world value = 0 }
+		}
+		else_if = {
+			limit = { has_game_rule = crx_world_atlantropa }
+			set_global_variable = { name = crx_world value = 5 }
+		}
+		# Anbennar marks the countries with a national journal in its start history
+		else_if = {
+			limit = { any_country = { has_variable = national_journal_entry } }
+			set_global_variable = { name = crx_world value = 1 }
+		}
+		# Realms of Exether marks the states with dwarven ruins
+		else_if = {
+			limit = { any_state = { has_variable = dwarven_ruin_var } }
+			set_global_variable = { name = crx_world value = 2 }
+		}
+		# Manaflow marks the country that allows the monster hunters
+		else_if = {
+			limit = { any_country = { has_variable = monster_congress_happened } }
+			set_global_variable = { name = crx_world value = 3 }
+		}
+		# The New Order starts in 1962
+		else_if = {
+			limit = { game_date >= 1950.1.1 }
+			set_global_variable = { name = crx_world value = 4 }
+		}
+		else = {
+			set_global_variable = { name = crx_world value = 0 }
+		}
+	}
+}

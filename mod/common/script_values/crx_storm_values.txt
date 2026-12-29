@@ -1,0 +1,206 @@
+﻿# Crisis Mundial - the great storm: values
+#
+# Global:  crx_storm_active, crx_storm_ended, crx_storm_month (months since it began),
+#          crx_storm_power (0-4), crx_storm_thaw, crx_storm_climate (set if Tech & Res or Timeline Extended warming is high)
+# State:   crx_frost (1-100) = how frozen the state is. Present = frozen.
+# Country: crx_hope (0-100), crx_discontent (0-100), crx_law_* (emergency laws), crx_path_* (faith/science)
+
+# --- yearly chance (0-100) that the storm begins (no scope) ---
+# Reads the global warming of Tech & Res or Vic3TimelineExtended, if one is on: a hotter, unstable climate makes it likelier.
+crx_storm_start_chance = {
+	value = 3
+	# a volcanic winter
+	if = { limit = { has_global_variable = crx_volcanic_veil } add = 10 }
+	# a warmer world (Tech & Res, Timeline Extended) has fewer great winters and more droughts
+	subtract = crx_warming_temp
+	min = 1
+	max = 20
+	# other mods and the state of the world (half weight for the climate)
+	add = {
+		value = crx_mod_pressure
+		divide = 2
+	}
+	multiply = crx_freq_mult
+	multiply = crx_era_mult
+	if = {
+		limit = {
+			crx_window_closing = yes
+			NOT = { has_global_variable = crx_climate_in_window }
+		}
+		value = 60
+	}
+}
+
+# --- power of the storm by month (no scope): builds up, peaks, fades ---
+crx_storm_power_calc = {
+	value = 0
+	if = {
+		limit = { global_var:crx_storm_month < 6 }
+		value = 1
+	}
+	else_if = {
+		limit = { global_var:crx_storm_month < 18 }
+		value = 2
+	}
+	else_if = {
+		limit = { global_var:crx_storm_month < 36 }
+		value = 3
+		if = {
+			limit = { has_global_variable = crx_storm_climate }
+			value = 4
+		}
+	}
+	else_if = {
+		limit = { global_var:crx_storm_month < 48 }
+		value = 2
+	}
+	else_if = {
+		limit = { global_var:crx_storm_month < 60 }
+		value = 1
+	}
+}
+
+# --- monthly change of crx_frost (root = frozen state) ---
+crx_frost_change = {
+	value = global_var:crx_storm_power
+	multiply = 2
+	# volcanic veil: less sun, harder frost
+	if = { limit = { has_global_variable = crx_volcanic_veil } add = 1 }
+	if = {
+		limit = { crx_cold_zone = yes }
+		add = 2
+	}
+	else_if = {
+		limit = { crx_warm_zone = yes }
+		subtract = 1
+	}
+	subtract = crx_heat
+	add = crx_intensity_add
+	add = crx_unreal_climate_add
+	subtract = crx_pop_heat
+	if = {
+		limit = { has_global_variable = crx_storm_thaw }
+		subtract = 10
+	}
+}
+
+# --- heat that fights the frost (root = state) ---
+crx_heat = {
+	value = 1
+	if = {
+		limit = { has_building = building_coal_mine }
+		add = 1
+	}
+	if = {
+		limit = { has_building = building_railway }
+		add = 1
+	}
+	owner = {
+		if = {
+			limit = { has_variable = crx_law_coal }
+			add = 3
+		}
+		# electric heating and power stations
+		if = { limit = { has_technology_researched = electrical_generation } add = 1 }
+		if = { limit = { has_technology_researched = steam_turbine } add = 0.5 }
+	}
+}
+
+# --- multiplier of the crx_frozen modifier: 1 per 10 frost ---
+crx_frost_severity = {
+	value = var:crx_frost
+	divide = 10
+	round = yes
+	min = 1
+	max = 10
+}
+
+# --- monthly chance (0-100) that the front moves to a neighbour (root = frozen state) ---
+crx_frost_spread_chance = {
+	value = global_var:crx_storm_power
+	multiply = 8
+	max = 40
+}
+
+# --- counts ---
+crx_world_frozen_calc = {
+	value = 0
+	every_state = {
+		limit = { has_variable = crx_frost }
+		add = 1
+	}
+}
+
+crx_own_frozen = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = crx_frost }
+		add = 1
+	}
+}
+
+# --- hope and discontent per month (root = country) ---
+crx_hope_change = {
+	value = 0
+	add = crx_pop_hope_change
+	subtract = {
+		value = crx_own_frozen
+		divide = 3
+		max = 4
+	}
+	if = {
+		limit = { crx_own_frozen = 0 }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = crx_path_faith }
+		add = 2
+	}
+	if = {
+		limit = { has_variable = crx_path_science }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = crx_law_guard }
+		subtract = 1
+	}
+}
+
+crx_discontent_change = {
+	value = -1
+	add = crx_pop_discontent_change
+	add = {
+		value = crx_own_frozen
+		divide = 4
+		max = 4
+	}
+	if = {
+		limit = { has_variable = crx_law_shifts }
+		add = 2
+	}
+	if = {
+		limit = { has_variable = crx_law_rationing }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = crx_law_coal }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = crx_law_guard }
+		subtract = 2
+	}
+}
+
+# --- journal bar ---
+crx_hope_current = {
+	value = 0
+	if = {
+		limit = { has_variable = crx_hope }
+		value = var:crx_hope
+	}
+}
+
+crx_hope_goal_add = {
+	value = 100
+}

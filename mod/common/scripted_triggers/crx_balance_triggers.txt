@@ -1,0 +1,26 @@
+﻿# Crisis Mundial - balance of power
+
+crx_coalition_on = {
+	NOT = { has_game_rule = crx_coalition_off }
+	OR = {
+		has_game_rule = crx_coalition_test
+		crx_years_min = { Y = 3 }
+	}
+}
+
+# country scope = a possible member of the coalition against root (the player)
+crx_coal_candidate = {
+	NOT = { this = root }
+	is_ai = yes
+	is_subject = no
+	country_rank >= rank_value:major_power
+	NOT = { is_in_same_power_bloc = root }
+	NOT = { has_variable = crx_coal_exempt }
+	relations:root < relations_threshold:friendly
+}
+
+# country scope = already a member of the coalition against root
+crx_coal_member_of_root = {
+	has_variable = crx_coal_of
+	var:crx_coal_of = root
+}

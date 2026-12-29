@@ -1,0 +1,600 @@
+﻿# Crisis Mundial - pandemic model (phase 1)
+# Test from the console:  effect crx_start_pandemic = yes
+
+# ---------------------------------------------------------------- start / end (no scope)
+
+crx_start_pandemic = {
+	if = {
+		limit = { NOT = { has_global_variable = crx_active } }
+		set_global_variable = crx_active
+		set_global_variable = { name = crx_vaccine value = 0 }
+		set_global_variable = { name = crx_resistance value = 0 }
+		if = { limit = { has_global_variable = crx_vaccine_ready } remove_global_variable = crx_vaccine_ready }
+		if = { limit = { has_global_variable = crx_last_mutation } remove_global_variable = crx_last_mutation }
+		# which disease: depends on what is happening in the world (wars, the storm, the drought, the era)
+		crx_settings_init = yes
+		if = {
+			limit = { has_global_variable = crx_disease_queued }
+			remove_global_variable = crx_disease_queued
+		}
+		else = {
+			crx_pick_disease = yes
+		}
+		if = {
+			limit = { crx_window_ok = yes }
+			set_global_variable = crx_pandemic_in_window
+		}
+		if = { limit = { NOT = { has_global_variable = crx_pandemic_count } } set_global_variable = { name = crx_pandemic_count value = 0 } }
+		change_global_variable = { name = crx_pandemic_count add = 1 }
+		crx_record_population = yes
+		# where it starts depends on the disease
+		crx_pick_origin = yes
+		crx_origin_to_poor = yes
+		scope:crx_new_origin = {
+			set_global_variable = { name = crx_origin_state value = THIS }
+			owner = { set_global_variable = { name = crx_origin_country value = THIS } }
+			crx_infect_state = { LOAD = 25 }
+			owner = { trigger_event = { id = crx.1 days = 1 } }
+		}
+		every_country = {
+			limit = {
+				is_player = yes
+				NOT = { THIS = global_var:crx_origin_country }
+			}
+			trigger_event = { id = crx.2 days = 2 }
+		}
+		# every player watches the outbreak (journal + map lens), infected or not
+		every_country = {
+			limit = {
+				is_player = yes
+				NOT = { has_journal_entry = je_crx_outbreak }
+			}
+			add_journal_entry = { type = je_crx_outbreak }
+		}
+	}
+}
+
+crx_end_pandemic = {
+	remove_global_variable = crx_active
+	set_global_variable = crx_ended
+	# another disease can come later, but not right away and not the same one
+	set_global_variable = { name = crx_last_disease value = global_var:crx_disease }
+	crx_set_pandemic_cd = yes
+	if = { limit = { has_global_variable = crx_vaccine_ready } remove_global_variable = crx_vaccine_ready }
+	every_country = {
+		limit = { has_variable = crx_funding }
+		remove_variable = crx_funding
+	}
+	every_state = {
+		limit = { has_variable = crx_load }
+		crx_cure_state = yes
+	}
+	every_country = {
+		limit = { is_player = yes }
+		trigger_event = { id = crx.4 days = 1 }
+	}
+}
+
+# ---------------------------------------------------------------- states (root = state)
+
+# $LOAD$ = starting load
+crx_infect_state = {
+	if = {
+		limit = {
+			NOT = { has_variable = crx_load }
+			NOT = { has_modifier = crx_recovered }
+		}
+		set_variable = { name = crx_load value = $LOAD$ }
+		set_variable = { name = crx_months value = 0 }
+		add_modifier = { name = crx_infected days = 35 multiplier = crx_state_severity }
+		owner = {
+			set_variable = crx_was_infected
+			if = {
+				limit = {
+					NOT = { has_journal_entry = je_crx_outbreak }
+					NOT = { is_country_type = decentralized }
+				}
+				add_journal_entry = { type = je_crx_outbreak }
+			}
+		}
+	}
+}
+
+crx_cure_state = {
+	crx_clear_disease_extra = yes
+	remove_variable = crx_load
+	if = { limit = { has_variable = crx_months } remove_variable = crx_months }
+	if = { limit = { has_modifier = crx_infected } remove_modifier = crx_infected }
+	add_modifier = { name = crx_recovered days = 1095 }
+}
+
+crx_state_monthly = {
+	change_variable = { name = crx_months add = 1 }
+	change_variable = { name = crx_load add = crx_load_change }
+	if = {
+		limit = { var:crx_load <= 0 }
+		crx_cure_state = yes
+	}
+	else = {
+		if = {
+			limit = { var:crx_load > 100 }
+			set_variable = { name = crx_load value = 100 }
+		}
+		# refresh the modifier with the current severity
+		if = { limit = { has_modifier = crx_infected } remove_modifier = crx_infected }
+		add_modifier = { name = crx_infected days = 35 multiplier = crx_state_severity }
+		crx_state_deaths = yes
+		crx_disease_extra = yes
+		# contagion by land
+		if = {
+			limit = { var:crx_load >= 20 }
+			random = {
+				chance = crx_spread_chance
+				random_neighbouring_state = {
+					limit = {
+						NOT = { has_variable = crx_load }
+						NOT = { has_modifier = crx_recovered }
+					}
+					crx_infect_state = { LOAD = 10 }
+				}
+			}
+		}
+		# contagion by air: once a country has airships, its big cities are linked to every other
+		# country that has them too (any distance). Military aviation makes the routes busier.
+		if = {
+			limit = {
+				var:crx_load >= 30
+				state_population >= 1000000
+				owner = { has_technology_researched = zeppelins }
+			}
+			random = {
+				chance = crx_air_spread_chance
+				save_scope_as = crx_air_from_state
+				random_state = {
+					limit = {
+						state_population >= 1000000
+						NOT = { has_variable = crx_load }
+						NOT = { has_modifier = crx_recovered }
+						owner = {
+							has_technology_researched = zeppelins
+							NOT = { has_modifier = crx_ports_closed }
+						}
+					}
+					crx_infect_state = { LOAD = 10 }
+				}
+			}
+		}
+		# contagion by sea: ports of the same market, or any port if the market is the world's
+		if = {
+			limit = {
+				var:crx_load >= 30
+				is_coastal = yes
+			}
+			random = {
+				chance = crx_sea_spread_chance
+				save_scope_as = crx_from_state
+				random_state = {
+					limit = {
+						is_coastal = yes
+						NOT = { has_variable = crx_load }
+						NOT = { has_modifier = crx_recovered }
+						owner = { NOT = { has_modifier = crx_ports_closed } }
+						OR = {
+							owner = scope:crx_from_state.owner
+							owner = { market = scope:crx_from_state.owner.market }
+							state_population >= 2000000
+						}
+					}
+					crx_infect_state = { LOAD = 10 }
+				}
+			}
+		}
+	}
+}
+
+# deaths per month, by lethality and load (percent must be a fixed number)
+crx_state_deaths = {
+	# fear of the fever: the poor districts blame the government
+	if = {
+		limit = { crx_death_score >= 5 }
+		random = {
+			chance = 50
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = lower }
+		}
+	}
+	if = {
+		limit = { crx_death_score >= 8 }
+		kill_population_percent_in_state = { percent = 0.01 }
+		crx_unequal_deaths = { HI = 0.006 LO = 0.003 }
+	}
+	else_if = {
+		limit = { crx_death_score >= 5 }
+		kill_population_percent_in_state = { percent = 0.005 }
+		crx_unequal_deaths = { HI = 0.003 LO = 0.0015 }
+	}
+	else_if = {
+		limit = { crx_death_score >= 3 }
+		kill_population_percent_in_state = { percent = 0.0025 }
+		crx_unequal_deaths = { HI = 0.0015 LO = 0.0008 }
+	}
+	else = {
+		kill_population_percent_in_state = { percent = 0.0008 }
+		crx_unequal_deaths = { HI = 0.0003 LO = 0.0001 }
+	}
+}
+
+# ---------------------------------------------------------------- world (no scope)
+
+crx_global_monthly = {
+	set_global_variable = { name = crx_world_infected value = crx_world_infected_calc }
+	if = {
+		limit = { global_var:crx_world_infected <= 0 }
+		crx_end_pandemic = yes
+	}
+	else = {
+		# vaccine research
+		if = {
+			limit = { NOT = { has_global_variable = crx_vaccine_ready } }
+			change_global_variable = { name = crx_vaccine add = crx_vaccine_gain }
+			if = {
+				limit = { global_var:crx_vaccine >= 100 }
+				set_global_variable = crx_vaccine_ready
+				every_country = {
+					limit = { is_player = yes }
+					trigger_event = { id = crx.5 days = 1 }
+				}
+			}
+		}
+		# mutation
+		random = {
+			chance = crx_mutation_chance
+			crx_mutate = yes
+		}
+	}
+}
+
+crx_mutate = {
+	random_list = {
+		40 = {
+			trigger = { global_var:crx_infectivity < 10 }
+			change_global_variable = { name = crx_infectivity add = 1 }
+			set_global_variable = { name = crx_last_mutation value = 1 }
+		}
+		30 = {
+			trigger = { global_var:crx_lethality < 10 }
+			change_global_variable = { name = crx_lethality add = 1 }
+			set_global_variable = { name = crx_last_mutation value = 2 }
+		}
+		30 = {
+			trigger = { global_var:crx_resistance < 5 }
+			change_global_variable = { name = crx_resistance add = 1 }
+			set_global_variable = { name = crx_last_mutation value = 3 }
+		}
+		# a new strain: the vaccine work must start again in part (more labs, more travel, more strains)
+		25 = {
+			trigger = { crx_world_tier_min = { T = 4 } }
+			set_global_variable = { name = crx_last_mutation value = 4 }
+			if = {
+				limit = { has_global_variable = crx_vaccine_ready }
+				remove_global_variable = crx_vaccine_ready
+				set_global_variable = { name = crx_vaccine value = 50 }
+			}
+			else_if = {
+				limit = { global_var:crx_vaccine >= 30 }
+				change_global_variable = { name = crx_vaccine add = -30 }
+			}
+			else = {
+				set_global_variable = { name = crx_vaccine value = 0 }
+			}
+		}
+	}
+	every_country = {
+		limit = { is_player = yes }
+		trigger_event = { id = crx.3 days = 1 }
+	}
+}
+
+# ---------------------------------------------------------------- countries (root = country)
+
+crx_country_monthly = {
+	set_variable = { name = crx_own_infected value = crx_own_infected }
+	# AI: quarantine when it hurts, close ports when the outbreak is abroad and close
+	if = {
+		limit = {
+			is_player = no
+			var:crx_own_infected >= 2
+			NOT = { has_modifier = crx_quarantine }
+		}
+		random = {
+			chance = 25
+			crx_do_quarantine = yes
+		}
+	}
+	if = {
+		limit = {
+			is_player = no
+			NOT = { has_variable = crx_funding }
+			var:crx_own_infected >= 1
+			gold_reserves >= crx_vaccine_fund_cost
+		}
+		random = {
+			chance = 20
+			crx_do_fund_vaccine = yes
+		}
+	}
+}
+
+crx_do_quarantine = {
+	add_modifier = { name = crx_quarantine months = 12 }
+	set_variable = crx_mem_quarantine
+}
+
+crx_do_close_ports = {
+	add_modifier = { name = crx_ports_closed months = 6 }
+	set_variable = crx_mem_ports
+	# trade partners remember who shut them out
+	every_country = {
+		limit = {
+			NOT = { THIS = ROOT }
+			market = ROOT.market
+		}
+		change_relations = { country = ROOT value = -10 }
+	}
+}
+
+crx_do_fund_vaccine = {
+	add_treasury = crx_vaccine_fund_cost_neg
+	set_variable = crx_funding
+}
+
+# ---------------------------------------------------------------- diseases (no scope)
+# 0 unknown fever  1 cholera  2 typhus  3 yellow fever  4 influenza  5 plague
+# $D$ disease, $I$ contagion, $L$ lethality (severe rule: +2 / +2)
+crx_set_disease = {
+	set_global_variable = { name = crx_disease value = $D$ }
+	set_global_variable = { name = crx_infectivity value = $I$ }
+	set_global_variable = { name = crx_lethality value = $L$ }
+	if = {
+		limit = { has_game_rule = crx_pandemic_severe }
+		change_global_variable = { name = crx_infectivity add = 2 }
+		change_global_variable = { name = crx_lethality add = 2 }
+	}
+	if = {
+		limit = { crx_set_is = { S = sev V = 1 } }
+		if = { limit = { global_var:crx_infectivity > 1 } change_global_variable = { name = crx_infectivity add = -1 } }
+		if = { limit = { global_var:crx_lethality > 1 } change_global_variable = { name = crx_lethality add = -1 } }
+	}
+	else_if = {
+		limit = { crx_set_is = { S = sev V = 2 } }
+		change_global_variable = { name = crx_infectivity add = 1 }
+		change_global_variable = { name = crx_lethality add = 1 }
+	}
+	else_if = {
+		limit = { crx_set_is = { S = sev V = 3 } }
+		if = { limit = { global_var:crx_infectivity > 2 } change_global_variable = { name = crx_infectivity add = -2 } }
+		else_if = { limit = { global_var:crx_infectivity > 1 } change_global_variable = { name = crx_infectivity add = -1 } }
+		if = { limit = { global_var:crx_lethality > 2 } change_global_variable = { name = crx_lethality add = -2 } }
+		else_if = { limit = { global_var:crx_lethality > 1 } change_global_variable = { name = crx_lethality add = -1 } }
+	}
+	else_if = {
+		limit = { crx_set_is = { S = sev V = 4 } }
+		change_global_variable = { name = crx_infectivity add = 2 }
+		change_global_variable = { name = crx_lethality add = 2 }
+	}
+}
+
+crx_pick_disease = {
+	if = { limit = { has_global_variable = crx_disease } remove_global_variable = crx_disease }
+	random_list = {
+		# the first time, often a fever no one knows
+		10 = { trigger = { crx_real_ok = yes NOT = { has_global_variable = crx_pandemic_count } } crx_set_disease = { D = 0 I = 3 L = 2 } }
+		3 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 0 } } crx_set_disease = { D = 0 I = 3 L = 2 } }
+		# cholera: bad water, crowded poor cities; worse in a drought
+		20 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 1 } crx_world_tier_below = { T = 5 } } crx_set_disease = { D = 1 I = 3 L = 3 } }
+		20 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 1 } has_global_variable = crx_drought_active } crx_set_disease = { D = 1 I = 3 L = 3 } }
+		# typhus: war, cold, hunger
+		8 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 2 } } crx_set_disease = { D = 2 I = 3 L = 2 } }
+		25 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 2 } any_country = { count >= 3 is_at_war = yes } } crx_set_disease = { D = 2 I = 3 L = 2 } }
+		20 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 2 } has_global_variable = crx_storm_active } crx_set_disease = { D = 2 I = 3 L = 2 } }
+		# yellow fever: tropical ports in the age of colonies; more with global warming
+		10 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 3 } game_date < 1910.1.1 crx_world_tier_below = { T = 6 } } crx_set_disease = { D = 3 I = 2 L = 4 } }
+		15 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 3 } crx_warming_high = yes } crx_set_disease = { D = 3 I = 2 L = 4 } }
+		# influenza: fast, rides trains, steamships and airships
+		12 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 4 } OR = { game_date >= 1870.1.1 crx_world_tier_min = { T = 3 } } } crx_set_disease = { D = 4 I = 6 L = 1 } }
+		20 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 4 } OR = { game_date >= 1890.1.1 crx_world_tier_min = { T = 4 } } } crx_set_disease = { D = 4 I = 6 L = 1 } }
+		15 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 4 } has_global_variable = crx_storm_active } crx_set_disease = { D = 4 I = 6 L = 1 } }
+		20 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 4 } has_global_variable = crx_tech_world global_var:crx_tech_world >= 4 } crx_set_disease = { D = 4 I = 6 L = 1 } }
+		# the dead walk (Victoria Undead): the old diseases come back
+		15 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 2 } has_global_variable = zombie_started_var } crx_set_disease = { D = 2 I = 3 L = 2 } }
+		# plague: rats in the holds of ships
+		5 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 5 } crx_world_tier_below = { T = 6 } } crx_set_disease = { D = 5 I = 2 L = 5 } }
+		15 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 5 } OR = { game_date >= 1885.1.1 crx_world_tier_min = { T = 4 } } } crx_set_disease = { D = 5 I = 2 L = 5 } }
+		# --- legendary diseases (only if the almanac allows them) ---
+		# 6 the leaden sleep: the sick fall asleep and do not wake for weeks
+		6 = { trigger = { crx_set_is = { S = dis V = 0 } crx_not_last_disease = { D = 6 } } crx_set_disease = { D = 6 I = 4 L = 1 } }
+		20 = { trigger = { crx_set_is = { S = dis V = 2 } crx_not_last_disease = { D = 6 } } crx_set_disease = { D = 6 I = 4 L = 1 } }
+		# 7 the ash fever: born in the coal smoke of the new industry
+		6 = { trigger = { crx_set_is = { S = dis V = 0 } crx_not_last_disease = { D = 7 } OR = { game_date >= 1855.1.1 crx_world_tier_min = { T = 2 } } } crx_set_disease = { D = 7 I = 3 L = 3 } }
+		20 = { trigger = { crx_set_is = { S = dis V = 2 } crx_not_last_disease = { D = 7 } } crx_set_disease = { D = 7 I = 3 L = 3 } }
+		# 8 the whispers: a madness passed on by talk, worst where people read
+		6 = { trigger = { crx_set_is = { S = dis V = 0 } crx_not_last_disease = { D = 8 } OR = { game_date >= 1870.1.1 crx_world_tier_min = { T = 3 } } } crx_set_disease = { D = 8 I = 4 L = 1 } }
+		20 = { trigger = { crx_set_is = { S = dis V = 2 } crx_not_last_disease = { D = 8 } } crx_set_disease = { D = 8 I = 4 L = 1 } }
+		# sewers spread: cholera becomes rarer
+		6 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 1 } crx_world_tier_min = { T = 5 } } crx_set_disease = { D = 1 I = 3 L = 3 } }
+		# --- diseases of the modern world: more technology, new ills ---
+		# 9 infantile paralysis: clean cities delay the first contact, children fall later and harder
+		10 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 9 } crx_world_tier_min = { T = 5 } } crx_set_disease = { D = 9 I = 3 L = 2 } }
+		15 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 9 } crx_world_tier_min = { T = 6 } } crx_set_disease = { D = 9 I = 3 L = 2 } }
+		# 10 the white plague (tuberculosis): factories, tenements and long shifts
+		8 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 10 } crx_world_tier_min = { T = 3 } } crx_set_disease = { D = 10 I = 2 L = 3 } }
+		12 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 10 } crx_world_tier_min = { T = 4 } any_country = { count >= 10 has_technology_researched = mechanical_tools } } crx_set_disease = { D = 10 I = 2 L = 3 } }
+		# 11 the glass plague (legendary): born in the laboratories of the most advanced nation
+		6 = { trigger = { crx_set_is = { S = dis V = 0 } crx_not_last_disease = { D = 11 } crx_world_tier_min = { T = 6 } } crx_set_disease = { D = 11 I = 5 L = 3 } }
+		20 = { trigger = { crx_set_is = { S = dis V = 2 } crx_not_last_disease = { D = 11 } crx_world_tier_min = { T = 5 } } crx_set_disease = { D = 11 I = 5 L = 3 } }
+		12 = { trigger = { crx_fantasy_ok = yes crx_not_last_disease = { D = 11 } has_global_variable = crx_tech_lead global_var:crx_tech_lead >= 8 } crx_set_disease = { D = 11 I = 5 L = 3 } }
+		# --- long timelines and mods that add technology: the ills of the modern world ---
+		# 12 the jungle fever (haemorrhagic): plantations and logging open the forest
+		8 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 12 } crx_modern_world = { T = 6 } } crx_set_disease = { D = 12 I = 2 L = 6 } }
+		# 13 the airway virus: a new fever of the lungs that travels by aeroplane
+		8 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 13 } crx_modern_world = { T = 7 } any_country = { count >= 5 has_technology_researched = military_aviation } } crx_set_disease = { D = 13 I = 7 L = 1 } }
+		15 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 13 } has_global_variable = crx_tech_lead global_var:crx_tech_lead >= 8 } crx_set_disease = { D = 13 I = 7 L = 1 } }
+		# 14 the unbeatable germs: antibiotics everywhere breed the germs that survive them
+		10 = { trigger = { crx_real_ok = yes crx_not_last_disease = { D = 14 } crx_modern_world = { T = 6 } any_country = { count >= 10 has_technology_researched = antibiotics } } crx_set_disease = { D = 14 I = 3 L = 3 } }
+	}
+	# safety net
+	if = {
+		limit = {
+			NOT = { has_global_variable = crx_disease }
+			crx_set_is = { S = dis V = 2 }
+		}
+		crx_set_disease = { D = 6 I = 4 L = 1 }
+	}
+	else_if = {
+		limit = { NOT = { has_global_variable = crx_disease } }
+		crx_set_disease = { D = 0 I = 3 L = 2 }
+	}
+}
+
+# saves scope:crx_new_origin
+crx_pick_origin = {
+	if = {
+		limit = {
+			global_var:crx_disease = 1
+			any_state = { crx_origin_ok = yes crx_cholera_home = yes }
+		}
+		random_state = {
+			limit = { crx_origin_ok = yes crx_cholera_home = yes }
+			save_scope_as = crx_new_origin
+		}
+	}
+	else_if = {
+		limit = {
+			global_var:crx_disease = 2
+			any_state = { crx_origin_ok = yes OR = { owner = { is_at_war = yes } has_variable = crx_frost } }
+		}
+		random_state = {
+			limit = { crx_origin_ok = yes OR = { owner = { is_at_war = yes } has_variable = crx_frost } }
+			save_scope_as = crx_new_origin
+		}
+	}
+	else_if = {
+		limit = {
+			global_var:crx_disease = 3
+			any_state = { crx_origin_ok = yes crx_warm_zone = yes is_coastal = yes }
+		}
+		random_state = {
+			limit = { crx_origin_ok = yes crx_warm_zone = yes is_coastal = yes }
+			save_scope_as = crx_new_origin
+		}
+	}
+	else_if = {
+		limit = {
+			global_var:crx_disease = 4
+			any_state = { crx_origin_ok = yes state_population >= 1000000 }
+		}
+		random_state = {
+			limit = { crx_origin_ok = yes state_population >= 1000000 }
+			save_scope_as = crx_new_origin
+		}
+	}
+	else_if = {
+		limit = {
+			global_var:crx_disease = 5
+			any_state = { crx_origin_ok = yes is_coastal = yes crx_plague_home = yes }
+		}
+		random_state = {
+			limit = { crx_origin_ok = yes is_coastal = yes crx_plague_home = yes }
+			save_scope_as = crx_new_origin
+		}
+	}
+	else_if = {
+		limit = {
+			global_var:crx_disease = 7
+			any_state = { crx_origin_ok = yes has_building = building_coal_mine }
+		}
+		random_state = {
+			limit = { crx_origin_ok = yes has_building = building_coal_mine }
+			save_scope_as = crx_new_origin
+		}
+	}
+	else_if = {
+		limit = {
+			global_var:crx_disease = 8
+			any_state = { crx_origin_ok = yes owner = { literacy_rate >= 0.4 } }
+		}
+		random_state = {
+			limit = { crx_origin_ok = yes owner = { literacy_rate >= 0.4 } }
+			save_scope_as = crx_new_origin
+		}
+	}
+	# the jungle fever: warm states where plantations cut into the forest
+	else_if = {
+		limit = {
+			global_var:crx_disease = 12
+			any_state = { crx_origin_ok = yes crx_warm_zone = yes crx_has_plantation = yes }
+		}
+		random_state = {
+			limit = { crx_origin_ok = yes crx_warm_zone = yes crx_has_plantation = yes }
+			save_scope_as = crx_new_origin
+		}
+	}
+	# the unbeatable germs: the hospitals of crowded, medicated cities
+	else_if = {
+		limit = {
+			global_var:crx_disease = 14
+			any_state = { crx_origin_ok = yes state_urbanization_rate >= 0.4 owner = { has_technology_researched = antibiotics } }
+		}
+		random_state = {
+			limit = { crx_origin_ok = yes state_urbanization_rate >= 0.4 owner = { has_technology_researched = antibiotics } }
+			save_scope_as = crx_new_origin
+		}
+	}
+	if = {
+		limit = {
+			NOT = { exists = scope:crx_new_origin }
+			global_var:crx_disease = 11
+			has_global_variable = crx_tech_leader
+			global_var:crx_tech_leader = { any_scope_state = { crx_origin_ok = yes } }
+		}
+		global_var:crx_tech_leader = {
+			random_scope_state = {
+				limit = { crx_origin_ok = yes }
+				save_scope_as = crx_new_origin
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:crx_new_origin } }
+		random_state = {
+			limit = { crx_origin_ok = yes state_population >= 1500000 }
+			save_scope_as = crx_new_origin
+		}
+	}
+}
+
+# ---------------------------------------------------------------- legendary diseases in a state (root = state)
+crx_clear_disease_extra = {
+	if = { limit = { has_modifier = crx_leaden_sleep } remove_modifier = crx_leaden_sleep }
+	if = { limit = { has_modifier = crx_ash_fever } remove_modifier = crx_ash_fever }
+	if = { limit = { has_modifier = crx_whispers } remove_modifier = crx_whispers }
+}
+
+crx_disease_extra = {
+	crx_clear_disease_extra = yes
+	if = {
+		limit = { global_var:crx_disease = 6 }
+		add_modifier = { name = crx_leaden_sleep days = 35 multiplier = crx_state_severity }
+	}
+	else_if = {
+		limit = { global_var:crx_disease = 7 }
+		add_modifier = { name = crx_ash_fever days = 35 multiplier = crx_state_severity }
+	}
+	else_if = {
+		limit = { global_var:crx_disease = 8 }
+		add_modifier = { name = crx_whispers days = 35 multiplier = crx_state_severity }
+		random = {
+			chance = 15
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } }
+		}
+	}
+}

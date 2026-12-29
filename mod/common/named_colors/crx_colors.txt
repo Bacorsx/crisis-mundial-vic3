@@ -1,0 +1,10 @@
+﻿colors = {
+	crx_light = hsv360{ 25 55 80 }
+	crx_heavy = hsv360{ 0 75 65 }
+	crx_recovered = hsv360{ 150 35 70 }
+	crx_country = hsv360{ 40 10 85 }
+	crx_frost_light = hsv360{ 200 40 85 }
+	crx_frost_heavy = hsv360{ 205 10 100 }
+	crx_dry_light = hsv360{ 40 45 85 }
+	crx_dry_heavy = hsv360{ 25 75 70 }
+}

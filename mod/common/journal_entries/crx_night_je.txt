@@ -1,0 +1,77 @@
+﻿# Crisis Mundial - the long night (unreal storm) in a country
+
+je_crx_night = {
+	activation_description = {
+		always = yes
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_crises
+
+	scripted_button = crx_law_rationing_button
+	scripted_button = crx_law_coal_button
+	scripted_button = crx_law_shifts_button
+	scripted_button = crx_law_guard_button
+	scripted_button = crx_path_faith_button
+	scripted_button = crx_path_science_button
+
+	# hope of our people
+	progressbar = yes
+	current_value = { value = crx_hope_current }
+	goal_add_value = { value = crx_hope_goal_add }
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = crx_storm_status_thaw
+				trigger = { has_global_variable = crx_storm_thaw }
+			}
+			desc = crx_storm_status
+		}
+	}
+
+	# the cold front on the map
+	map_color = {
+		if = {
+			limit = {
+				has_variable = crx_frost
+				var:crx_frost >= 50
+			}
+			value = "crx_frost_heavy"
+		}
+		else_if = {
+			limit = { has_variable = crx_frost }
+			value = "crx_frost_light"
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = { has_variable = crx_frost }
+			custom_tooltip_no_bullet = crx_map_frozen_tt
+		}
+	}
+
+	# the storm is over: close silently (crxs.4 tells the player)
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = crx_storm_over_desc
+		trigger = {
+			NOT = { has_global_variable = crx_storm_active }
+		}
+	}
+
+	on_monthly_pulse = {
+		random_events = {
+			70 = 0
+			10 = crxs.10
+			10 = crxs.11
+			10 = crxs.12
+		}
+	}
+
+	weight = 900
+	should_be_pinned_by_default_involved = yes
+	can_revolution_inherit = yes
+	transferable = yes
+}

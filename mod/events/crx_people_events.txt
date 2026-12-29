@@ -1,0 +1,286 @@
+﻿namespace = crxc
+
+# Crisis Mundial - depopulation and collapse
+
+# ------------------------------------------------------------------ crxc.1 a state empties out
+crxc.1 = {
+	type = country_event
+	placement = scope:crx_empty_state
+	title = crxc.1.t
+	desc = crxc.1.d
+	flavor = crxc.1.f
+	event_image = { trigger = { crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_empty_lands.dds" }
+	event_image = { trigger = { crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_empty_lands.dds" }
+	event_image = { trigger = { crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_empty_lands.dds" }
+	event_image = { trigger = { crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_empty_lands.dds" }
+	event_image = { trigger = { NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } } } texture = "gfx/event_pictures/crx_empty_lands.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	duration = 3
+
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_abandoned_new }
+			save_scope_as = crx_empty_state
+			remove_variable = crx_abandoned_new
+		}
+	}
+
+	# send settlers when it is safe: costs money, wins loyalty
+	option = {
+		name = crxc.1.a
+		default_option = yes
+		add_treasury = crx_cost_mid_neg
+		scope:crx_empty_state ?= {
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } }
+		}
+	}
+	# leave it
+	option = {
+		name = crxc.1.b
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = lower }
+		}
+	}
+}
+
+# ------------------------------------------------------------------ crxc.2 a third of the nation is gone
+crxc.2 = {
+	type = country_event
+	title = crxc.2.t
+	desc = crxc.2.d
+	flavor = crxc.2.f
+	event_image = { texture = "gfx/event_pictures/crx_third_nation.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	duration = 3
+
+	# raise wages: the survivors are needed
+	option = {
+		name = crxc.2.a
+		default_option = yes
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = lower }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = upper }
+		}
+	}
+	# keep wages down: the landowners are pleased
+	option = {
+		name = crxc.2.b
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } strata = lower }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = upper }
+		}
+	}
+}
+
+# ------------------------------------------------------------------ crxc.3 the state falls apart
+crxc.3 = {
+	type = country_event
+	title = crxc.3.t
+	desc = crxc.3.d
+	flavor = crxc.3.f
+	event_image = { texture = "gfx/event_pictures/crx_state_crumbles.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	duration = 3
+
+	# hold it together at any cost
+	option = {
+		name = crxc.3.a
+		default_option = yes
+		add_modifier = { name = crx_holding_together years = 3 }
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } }
+		}
+	}
+	# give the empty borderlands to a neighbour in exchange for help
+	option = {
+		name = crxc.3.b
+		trigger = {
+			any_scope_state = {
+				has_variable = crx_abandoned
+				is_capital = no
+				any_neighbouring_state = {
+					owner = {
+						NOT = { THIS = ROOT }
+						NOT = { is_country_type = decentralized }
+					}
+				}
+			}
+		}
+		random_scope_state = {
+			limit = {
+				has_variable = crx_abandoned
+				is_capital = no
+				any_neighbouring_state = {
+					owner = {
+						NOT = { THIS = ROOT }
+						NOT = { is_country_type = decentralized }
+					}
+				}
+			}
+			random_neighbouring_state = {
+				limit = {
+					owner = {
+						NOT = { THIS = ROOT }
+						NOT = { is_country_type = decentralized }
+					}
+				}
+				owner = { save_scope_as = crx_new_owner }
+			}
+			set_state_owner = scope:crx_new_owner
+		}
+		add_treasury = crx_gain_big
+		change_relations = { country = scope:crx_new_owner value = 30 }
+	}
+}
+
+# ------------------------------------------------------------------ crxc.4 news: a neighbour absorbs a dying nation
+crxc.4 = {
+	type = country_event
+	title = crxc.4.t
+	desc = crxc.4.d
+	flavor = crxc.4.f
+	event_image = { texture = "gfx/event_pictures/crx_nation_gone.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	duration = 3
+
+	immediate = {
+		global_var:crx_last_absorber = { save_scope_as = crx_absorber }
+	}
+
+	option = {
+		name = crxc.4.a
+		default_option = yes
+	}
+	# take in the survivors of the vanished nation: the taker resents losing its new subjects
+	option = {
+		name = crxc.4.b
+		trigger = { crx_open_borders = yes }
+		crx_welcome_refugees = yes
+		change_relations = { country = scope:crx_absorber value = -20 }
+	}
+}
+
+# ------------------------------------------------------------------ crxc.5 the same people always die
+crxc.5 = {
+	type = country_event
+	title = crxc.5.t
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxc.5.d_2 trigger = { crx_slavery_harm >= 2 } }
+			triggered_desc = { desc = crxc.5.d_3 trigger = { crx_exclusion_harm >= 3 } }
+			desc = crxc.5.d_1
+		}
+	}
+	flavor = crxc.5.f
+	event_image = { texture = "gfx/event_pictures/crx_always_poor.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 3
+
+	option = {
+		name = crxc.5.a
+		trigger = { NOT = { has_law = law_type:law_no_health_system } }
+		default_option = yes
+		crx_enact_care_for_all = yes
+	}
+	option = {
+		name = crxc.5.c
+		trigger = { has_law = law_type:law_no_health_system }
+		default_option = yes
+		crx_enact_care_for_all = yes
+	}
+	option = {
+		name = crxc.5.b
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = lower }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = upper }
+		}
+	}
+}
+
+# ------------------------------------------------------------------ crxc.10 a fallen neighbour: absorb it?
+crxc.10 = {
+	type = country_event
+	title = crxc.10.t
+	desc = crxc.10.d
+	flavor = crxc.10.f
+	event_image = { texture = "gfx/event_pictures/crx_nation_gone.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	duration = 3
+
+	trigger = {
+		has_global_variable = crx_failing_nation
+		NOT = { THIS = global_var:crx_failing_nation }
+	}
+
+	immediate = {
+		global_var:crx_failing_nation = { save_scope_as = crx_fallen }
+	}
+
+	# take it all, ruins and debts included
+	option = {
+		name = crxc.10.a
+		custom_tooltip = crxc.10.a_tt
+		crx_absorb_nation = { NATION = scope:crx_fallen }
+	}
+	# take in only the people
+	option = {
+		name = crxc.10.b
+		trigger = { crx_open_borders = yes }
+		default_option = yes
+		crx_welcome_refugees = yes
+		set_variable = { name = crx_refused_absorb years = 5 }
+	}
+	# close the border
+	option = {
+		name = crxc.10.c
+		set_variable = { name = crx_refused_absorb years = 5 }
+	}
+}
+
+# ------------------------------------------------------------------ crxc.11 survivors flee a nation in collapse (any country)
+crxc.11 = {
+	type = country_event
+	title = crxc.11.t
+	desc = crxc.11.d
+	flavor = crxc.4.f
+	event_image = { texture = "gfx/event_pictures/crx_nation_gone.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	duration = 3
+
+	trigger = {
+		has_variable = crx_survivors_from
+	}
+
+	immediate = {
+		var:crx_survivors_from = { save_scope_as = crx_fallen }
+	}
+
+	option = {
+		name = crxc.11.a
+		default_option = yes
+	}
+	# take them in as free people
+	option = {
+		name = crxc.4.b
+		trigger = { crx_survivors_welcome_ok = yes }
+		crx_welcome_refugees = yes
+	}
+	# slave traders buy them
+	option = {
+		name = crxc.11.c
+		trigger = { crx_survivors_can_buy = yes }
+		crx_buy_survivors = yes
+	}
+}

@@ -1,0 +1,81 @@
+﻿# Crisis Mundial - secret societies: values (root = country)
+
+crx_plot_start_chance = {
+	value = 1
+	if = { limit = { government_legitimacy < 25 } add = 3 }
+	else_if = { limit = { government_legitimacy < 50 } add = 1 }
+	if = { limit = { capital ?= { turmoil >= 0.3 } } add = 1 }
+	# every crisis breeds conspirators and prophets
+	if = { limit = { crx_country_in_crisis = yes } add = 2 }
+	multiply = crx_era_mult
+	multiply = crx_freq_mult
+	max = 8
+}
+
+crx_plot_change = {
+	value = 2
+	if = { limit = { government_legitimacy < 50 } add = 1 }
+	if = { limit = { capital ?= { turmoil >= 0.3 } } add = 1 }
+	if = { limit = { crx_country_in_crisis = yes } add = 1 }
+	# the police
+	if = { limit = { has_law = law_type:law_secret_police } subtract = 3 }
+	if = { limit = { has_law = law_type:law_militarized_police } subtract = 2 }
+	if = { limit = { has_law = law_type:law_dedicated_police } subtract = 1 }
+	if = { limit = { has_law = law_type:law_guaranteed_liberties } add = 1 }
+	if = { limit = { has_variable = crx_plot_infiltrated } subtract = 4 }
+	# the dynamiters feed on misery, the rites on fear
+	if = { limit = { crx_plot_kind_is = { K = 3 } crx_class_harm >= 4 } add = 1 }
+	if = { limit = { crx_plot_kind_is = { K = 4 } crx_country_in_crisis = yes } add = 1 }
+	# old conspiracies lose their members
+	if = {
+		limit = { has_variable = crx_plot_months }
+		subtract = {
+			value = var:crx_plot_months
+			divide = 12
+		}
+	}
+}
+
+crx_plot_severity = {
+	value = 1
+	if = { limit = { has_variable = crx_plot } value = var:crx_plot divide = 20 round = yes }
+	min = 1
+	max = 5
+}
+
+# progress bar of the journal
+crx_plot_value = {
+	value = 0
+	if = { limit = { has_variable = crx_plot } value = var:crx_plot }
+}
+crx_plot_goal = {
+	value = 100
+}
+
+# visitors (no scope)
+crx_vis_start_chance = {
+	value = 0.5
+	if = { limit = { has_global_variable = crx_tech_lead global_var:crx_tech_lead >= 6 } add = 1.5 }
+	# mods that push science beyond the base tree attract them
+	if = { limit = { has_global_variable = crx_tech_lead global_var:crx_tech_lead >= 8 } add = 3 }
+	multiply = crx_freq_mult
+}
+crx_vis_change = {
+	value = 2
+	if = { limit = { global_var:crx_vis_month >= 18 } value = -6 }
+	owner = {
+		if = { limit = { has_variable = crx_vis_silence } subtract = 3 }
+	}
+}
+crx_vis_severity = {
+	value = var:crx_vis
+	divide = 10
+	round = yes
+	min = 1
+	max = 10
+}
+crx_vis_spread_chance = {
+	value = var:crx_vis
+	divide = 10
+	max = 10
+}

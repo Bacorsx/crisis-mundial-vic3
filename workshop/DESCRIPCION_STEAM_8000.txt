@@ -1,0 +1,61 @@
+[h1]Crisis Mundial[/h1]
+[i]«¡Dios mío, qué solos se quedan los muertos!» — Bécquer[/i]
+
+El siglo XIX no fue solo progreso. Pandemias y calamidades mundiales que avanzan estado a estado, golpean mercados y población, y ponen a prueba tus leyes y tu gobierno.
+
+[h2]Qué añade[/h2]
+[list]
+[*][b]Almanaque:[/b] eliges la dificultad con un clic, de muy fácil a brutal, y luego afinas en el diario qué crisis vivir, su frecuencia y su dureza (cinco niveles), los presagios y el colapso de naciones.
+[*][b]Pandemias y brotes:[/b] cólera, tifus, fiebre amarilla, gripe, peste, tisis y polio; viajan por tierra y mar, mutan, y con el progreso llegan otras. Cuarentenas, cierre de puertos y vacunas.
+[*][b]Clima y desastres:[/b] gran tormenta de hielo, gran sequía, larga noche, sol rojo, terremotos, maremotos, volcanes y meteoritos, con cosechas perdidas y grano más caro.
+[*][b]Crisis del progreso y modernas:[/b] gran crac, niebla del carbón, nube química, apagón, ceniza del átomo y enfermedades modernas cuando el mundo avanza.
+[*][b]Sociedades secretas[/b] y, si lo activas, visitantes de más allá del cielo.
+[*][b]Consecuencias reales:[/b] suben los precios, crecen los radicales, se abandonan estados y una nación despoblada y en quiebra puede caer. Tú o un vecino podéis absorberla, heredando sus ruinas, deudas y rencores.
+[*][b]Supervivientes de naciones caídas:[/b] huyen a países vecinos o, lejos, a pueblos afines y aliados con los que su mercado pueda comerciar. Tus leyes deciden: el control migratorio los frena y la ciudadanía filtra quién entra (también con leyes de otros mods). Acogerlos trae gente de verdad, pero también campamentos, radicales y fiebre; los países esclavistas pueden comprarlos, a cambio de infamia. La IA también los recibe.
+[*][b]Cada decisión cuesta según tu país[/b] (PIB, leyes, banca, deuda) y solo aparecen las opciones que tus instituciones permiten: sin sanidad no hay hospitales.
+[*][b]Coste social de la industrialización[/b], [b]guerra brutal[/b] y [b]equilibrio de poder:[/b] si dominas el mundo, las potencias se unen contra ti.
+[/list]
+
+[h2]Compatibilidad[/h2]
+[list]
+[*]Victoria 3 1.15. No sobrescribe archivos del juego base.
+[*][b]Un solo mod para todos los mundos:[/b] reconoce solo Realms of Exether, Manaflow, The New Order y Anbennar (cuando se actualice a 1.15); las crisis siguen el clima de su mapa y los textos y grabados se adaptan. Atlantropa: elígelo en las reglas de partida. Probado en partida con Exether.
+[*]Se adapta a mods que cambian la época o alargan la partida (Vic3TimelineExtended, Project Utopia…) y lee el calentamiento global de Tech & Res y Vic3TimelineExtended.
+[*]Con mods de economía o guerra los efectos se suman; ajústalo en el almanaque.
+[*]Español e inglés.
+[/list]
+
+[h2]Aviso sobre el uso de IA[/h2]
+Creado con ayuda de IA (Claude, de Anthropic) para el código y los textos. La portada y los grabados se generaron con una IA de imágenes en local. Los versos citados son de dominio público.
+
+----------------------------------------
+
+[h1]World Crisis (Crisis Mundial)[/h1]
+[i]"Nothing beside remains." — Shelley[/i]
+
+The nineteenth century was not only progress. World pandemics and calamities spread state by state, hit markets and population, and test your laws and your government.
+
+[h2]Features[/h2]
+[list]
+[*][b]Almanac:[/b] pick a difficulty in one click, from very easy to brutal, then fine-tune in the journal which crises happen, how often and how hard (five levels), omens and the collapse of nations.
+[*][b]Pandemics and outbreaks:[/b] cholera, typhus, yellow fever, influenza, plague, consumption and polio; they travel by land and sea, mutate, and progress brings new ones. Quarantines, closed ports and vaccines.
+[*][b]Climate and disasters:[/b] the great ice storm, the great drought, the long night, the red sun, earthquakes, tsunamis, volcanoes and meteors, with lost harvests and dearer grain.
+[*][b]Crises of progress and modern ills:[/b] the great crash, coal fog, chemical cloud, blackout, atomic ash and modern diseases as the world advances.
+[*][b]Secret societies[/b] and, if you allow it, visitors from beyond the sky.
+[*][b]Real consequences:[/b] prices rise, radicals grow, states are abandoned and an emptied, bankrupt nation can fall. You or a neighbour can absorb it, inheriting its ruins, debts and grudges.
+[*][b]Survivors of fallen nations:[/b] they flee to neighbours or, far away, to kin peoples and allies whose markets can trade with theirs. Your laws decide: migration controls keep them out and citizenship filters who gets in (other mods' laws too). Taking them in brings real people, but also camps, radicals and fever; slave-trading countries can buy them, at the cost of infamy. The AI takes them in too.
+[*][b]Every decision costs according to your country[/b] (GDP, laws, banking, debt), and only the options your institutions allow appear: no health system, no hospitals.
+[*][b]Social cost of industrialisation[/b], [b]brutal war[/b] and [b]balance of power:[/b] dominate the world and the powers unite against you.
+[/list]
+
+[h2]Compatibility[/h2]
+[list]
+[*]Victoria 3 1.15. Overrides no base-game files.
+[*][b]One mod for every world:[/b] it detects Realms of Exether, Manaflow, The New Order and Anbennar (once it is updated to 1.15) by itself; crises follow the map's climate and texts and engravings adapt. Atlantropa: choose it in the game rules. Tested in play with Exether.
+[*]Adapts to mods that change the era or extend the game (Vic3TimelineExtended, Project Utopia…) and reads the global warming of Tech & Res and Vic3TimelineExtended.
+[*]With economy or war mods the effects add up; tune it in the almanac.
+[*]Spanish and English.
+[/list]
+
+[h2]AI disclosure[/h2]
+Made with the help of AI (Claude, by Anthropic) for code and text. The cover and engravings were made with an image-generating AI run locally. Quoted verses are in the public domain.

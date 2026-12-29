@@ -1,0 +1,162 @@
+﻿# Crisis Mundial - the great drought on the map (scope = state region). Effects are small;
+# the real ones come from crx_parched and crx_hunger.
+
+crx_hc_dry = {
+	has_animation = no
+	trigger = {
+		has_global_variable = crx_drought_active
+		any_scope_state = { has_variable = crx_dry }
+	}
+
+	range = {
+		integer_range = {
+			min = 0
+			max = 1
+		}
+	}
+
+	duration = {
+		fixed_range = {
+			min = 30
+			max = 70
+		}
+	}
+
+	modifier = {
+		state_peasants_consumption_multiplier_add = 0.01
+	}
+
+	intensity = {
+		fixed_range = {
+			min = 1
+			max = 2
+		}
+	}
+
+	chance = {
+		value = 0.12
+		if = {
+			limit = {
+				any_scope_state = { has_variable = crx_dry var:crx_dry >= 30 }
+			}
+			value = 0.19
+		}
+		if = {
+			limit = { has_global_variable = crx_drought_rains }
+			value = 0
+		}
+	}
+
+	color = { 215 180 110 }
+	icon = "gfx/interface/icons/harvest_condition_icons/drought.dds"
+	map_texture = "gfx/map/map_painting/harvest_conditions_map_patterns/harvest_conditions_bad.dds"
+	graphics = drought
+}
+
+crx_hc_fire = {
+	has_animation = no
+	incompatible_with = crx_hc_locusts
+	trigger = {
+		has_global_variable = crx_drought_active
+		NOT = { has_global_variable = crx_drought_rains }
+		any_scope_state = { has_variable = crx_dry var:crx_dry >= 50 }
+	}
+
+	range = {
+		integer_range = {
+			min = 0
+			max = 1
+		}
+	}
+
+	duration = {
+		fixed_range = {
+			min = 30
+			max = 70
+		}
+	}
+
+	modifier = {
+		building_group_bg_logging_throughput_add = -0.02
+	}
+
+	intensity = {
+		fixed_range = {
+			min = 1
+			max = 2
+		}
+	}
+
+	chance = {
+		value = 0.12
+		if = {
+			limit = {
+				any_scope_state = { has_variable = crx_dry var:crx_dry >= 80 }
+			}
+			value = 0.19
+		}
+		if = {
+			limit = { has_global_variable = crx_drought_rains }
+			value = 0
+		}
+	}
+
+	color = { 230 110 50 }
+	icon = "gfx/interface/icons/harvest_condition_icons/wildfire.dds"
+	map_texture = "gfx/map/map_painting/harvest_conditions_map_patterns/harvest_conditions_bad.dds"
+	graphics = wildfire
+}
+
+crx_hc_locusts = {
+	has_animation = no
+	trigger = {
+		has_global_variable = crx_drought_active
+		global_var:crx_drought_power >= 2
+		any_scope_state = { has_variable = crx_dry var:crx_dry >= 40 }
+	}
+
+	range = {
+		integer_range = {
+			min = 0
+			max = 1
+		}
+	}
+
+	duration = {
+		fixed_range = {
+			min = 30
+			max = 70
+		}
+	}
+
+	modifier = {
+		building_group_bg_agriculture_throughput_add = -0.02
+	}
+
+	intensity = {
+		fixed_range = {
+			min = 1
+			max = 2
+		}
+	}
+
+	chance = {
+		value = 0.12
+		if = {
+			limit = {
+				any_scope_state = { has_variable = crx_dry var:crx_dry >= 70 }
+			}
+			value = 0.19
+		}
+		if = {
+			limit = { has_global_variable = crx_drought_rains }
+			value = 0
+		}
+	}
+
+	color = { 160 150 60 }
+	icon = "gfx/interface/icons/harvest_condition_icons/locust_swarm.dds"
+	map_texture = "gfx/map/map_painting/harvest_conditions_map_patterns/harvest_conditions_bad.dds"
+	graphics = locust_swarm
+}
+

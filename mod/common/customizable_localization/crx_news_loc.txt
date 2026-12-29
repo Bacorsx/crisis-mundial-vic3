@@ -1,0 +1,85 @@
+﻿# Crisis Mundial - how the news reaches us depends on our technology, our neighbours' and the world's
+
+crx_news_by = {
+	type = country
+	text = {
+		trigger = { crx_news_tier = { T = 1 } }
+		localization_key = crx_news_by_radio
+	}
+	text = {
+		trigger = { crx_news_tier = { T = 2 } }
+		localization_key = crx_news_by_wire
+	}
+	text = {
+		trigger = { crx_news_tier = { T = 3 } }
+		localization_key = crx_news_by_near
+	}
+	text = {
+		trigger = { crx_news_tier = { T = 4 } }
+		localization_key = crx_news_by_cont
+	}
+	text = {
+		trigger = { crx_news_tier = { T = 5 } }
+		localization_key = crx_news_by_world
+	}
+	text = {
+		trigger = { crx_news_tier = { T = 6 } }
+		localization_key = crx_news_by_none
+	}
+}
+
+crx_news_reports = {
+	type = country
+	text = {
+		trigger = { crx_news_tier = { T = 1 } }
+		localization_key = crx_news_reports_radio
+	}
+	text = {
+		trigger = { crx_news_tier = { T = 2 } }
+		localization_key = crx_news_reports_wire
+	}
+	text = {
+		trigger = { crx_news_tier = { T = 3 } }
+		localization_key = crx_news_reports_near
+	}
+	text = {
+		trigger = { crx_news_tier = { T = 4 } }
+		localization_key = crx_news_reports_cont
+	}
+	text = {
+		trigger = { crx_news_tier = { T = 5 } }
+		localization_key = crx_news_reports_world
+	}
+	text = {
+		trigger = { crx_news_tier = { T = 6 } }
+		localization_key = crx_news_reports_none
+	}
+}
+
+crx_news_world = {
+	type = country
+	text = {
+		trigger = { crx_news_tier = { T = 1 } }
+		localization_key = crx_news_world_radio
+	}
+	text = {
+		trigger = { crx_news_tier = { T = 2 } }
+		localization_key = crx_news_world_wire
+	}
+	text = {
+		trigger = { crx_news_tier = { T = 3 } }
+		localization_key = crx_news_world_near
+	}
+	text = {
+		trigger = { crx_news_tier = { T = 4 } }
+		localization_key = crx_news_world_cont
+	}
+	text = {
+		trigger = { crx_news_tier = { T = 5 } }
+		localization_key = crx_news_world_world
+	}
+	text = {
+		trigger = { crx_news_tier = { T = 6 } }
+		localization_key = crx_news_world_none
+	}
+}

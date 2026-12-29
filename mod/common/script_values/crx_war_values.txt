@@ -1,0 +1,68 @@
+﻿# Crisis Mundial - brutal war
+
+# 1-3: how deadly battles are
+crx_war_lethal_tier = {
+	value = 1
+	if = {
+		limit = { OR = { has_game_rule = crx_war_brutal has_game_rule = crx_war_test } }
+		value = 3
+	}
+	else_if = {
+		limit = { has_game_rule = crx_war_hard }
+		value = 2
+	}
+}
+
+# months of war needed for each wear-down stage
+crx_war_step = {
+	value = 18
+	if = {
+		limit = { has_game_rule = crx_war_test }
+		value = 1
+	}
+	else_if = {
+		limit = { has_game_rule = crx_war_brutal }
+		value = 9
+	}
+	else_if = {
+		limit = { has_game_rule = crx_war_hard }
+		value = 12
+	}
+}
+
+# 0-3: wear-down stage of this country (months of war, slowly forgotten in peace)
+crx_war_strain_tier = {
+	value = 0
+	if = {
+		limit = { has_variable = crx_war_months }
+		value = var:crx_war_months
+		divide = crx_war_step
+		floor = yes
+		max = 3
+	}
+}
+
+# cost of relief in the crxw events
+crx_war_aid_cost = {
+	value = gdp
+	multiply = 0.002
+	min = 800
+	multiply = crx_cost_factor
+}
+crx_war_aid_cost_neg = {
+	value = crx_war_aid_cost
+	multiply = -1
+}
+
+# monthly deaths in a ravaged state
+crx_war_ravage_kill = {
+	value = 0.002
+	if = {
+		limit = { owner = { crx_war_lethal_tier >= 3 } }
+		value = 0.005
+	}
+	else_if = {
+		limit = { owner = { crx_war_lethal_tier >= 2 } }
+		value = 0.003
+	}
+}

@@ -1,0 +1,83 @@
+﻿# Crisis Mundial - local outbreaks: values
+
+# yearly chance (0-100) for one country (root = country): poor, backward, at war or already in crisis
+crx_lo_start_chance = {
+	value = 1.5
+	add = crx_frailty
+	if = {
+		limit = {
+			exists = capital
+			capital = { average_sol < 10 }
+		}
+		add = 1
+	}
+	if = { limit = { is_at_war = yes } add = 1 }
+	if = { limit = { crx_country_in_crisis = yes } add = 1 }
+	min = 0.5
+	multiply = crx_era_mult
+	multiply = crx_freq_mult
+	max = 10
+}
+
+# monthly change (root = state): grows in misery, burns out in a year or two
+crx_lo_change = {
+	value = 3
+	add = {
+		value = state_urbanization_rate
+		multiply = 2
+	}
+	if = { limit = { average_sol < 10 } add = 2 }
+	else_if = { limit = { average_sol < 15 } add = 1 }
+	add = crx_frailty_state
+	subtract = {
+		value = crx_containment
+		multiply = 0.5
+	}
+	if = {
+		limit = { has_variable = crx_lo_months }
+		subtract = {
+			value = var:crx_lo_months
+			divide = 3
+		}
+	}
+	owner = {
+		if = { limit = { has_variable = crx_lo_quarantine } subtract = 3 }
+		if = { limit = { has_variable = crx_lo_hidden } add = 1 }
+		if = {
+			limit = { has_variable = crx_lo_kind }
+			if = { limit = { var:crx_lo_kind = 1 has_technology_researched = modern_sewerage } subtract = 2 }
+			if = { limit = { var:crx_lo_kind = 2 is_at_war = yes } add = 2 }
+			if = { limit = { var:crx_lo_kind = 3 has_technology_researched = quinine } subtract = 1 }
+			if = { limit = { var:crx_lo_kind = 3 has_technology_researched = malaria_prevention } subtract = 2 }
+			if = { limit = { var:crx_lo_kind = 4 has_technology_researched = medical_degrees } subtract = 2 }
+			if = { limit = { var:crx_lo_kind = 5 has_technology_researched = pharmaceuticals } subtract = 3 }
+		}
+	}
+	# the weather decides too
+	if = {
+		limit = { owner = { has_variable = crx_lo_kind var:crx_lo_kind = 1 } has_variable = crx_dry }
+		add = 2
+	}
+	if = {
+		limit = { owner = { has_variable = crx_lo_kind var:crx_lo_kind = 2 } has_variable = crx_frost }
+		add = 2
+	}
+	if = {
+		limit = { owner = { has_variable = crx_lo_kind var:crx_lo_kind = 3 } has_variable = crx_frost }
+		subtract = 6
+	}
+}
+
+crx_lo_severity = {
+	value = var:crx_lo
+	divide = 10
+	round = yes
+	min = 1
+	max = 10
+}
+
+crx_lo_spread_chance = {
+	value = var:crx_lo
+	divide = 8
+	max = 12
+}

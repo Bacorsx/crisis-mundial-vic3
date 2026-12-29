@@ -1,0 +1,36 @@
+﻿# Crisis Mundial - measures of the technological crises
+
+crx_tech_rescue_button = {
+	name = "crx_tech_rescue_button"
+	desc = "crx_tech_rescue_button_desc"
+	visible = {
+		NOT = { has_variable = crx_law_rescue }
+		has_global_variable = crx_tech_active
+		global_var:crx_tech_kind = 1
+	}
+	possible = {
+		has_variable = crx_crash
+		gold_reserves >= 20000
+	}
+	effect = {
+		crx_enact_rescue = yes
+	}
+	ai_chance = { value = 0 }
+}
+
+crx_tech_shutdown_button = {
+	name = "crx_tech_shutdown_button"
+	desc = "crx_tech_shutdown_button_desc"
+	visible = {
+		NOT = { has_variable = crx_law_shutdown }
+		has_global_variable = crx_tech_active
+		NOT = { global_var:crx_tech_kind = 1 }
+	}
+	possible = {
+		any_scope_state = { has_variable = crx_tc }
+	}
+	effect = {
+		crx_enact_shutdown = yes
+	}
+	ai_chance = { value = 0 }
+}

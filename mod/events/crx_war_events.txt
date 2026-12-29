@@ -1,0 +1,188 @@
+﻿namespace = crxw
+
+# Crisis Mundial - brutal war
+
+# crxw.1 the casualty lists
+crxw.1 = {
+	type = country_event
+	title = crxw.1.t
+	desc = crxw.1.d
+	flavor = crxw.1.f
+	event_image = { trigger = { crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_war_lists.dds" }
+	event_image = { trigger = { crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_war_lists.dds" }
+	event_image = { trigger = { crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_war_lists.dds" }
+	event_image = { trigger = { crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_war_lists.dds" }
+	event_image = { trigger = { NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } } } texture = "gfx/event_pictures/crx_war_lists.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	duration = 3
+
+	immediate = {
+		random_scope_war = { save_scope_as = crx_war_now }
+	}
+
+	# publish them in full
+	option = {
+		name = crxw.1.a
+		default_option = yes
+		scope:crx_war_now ?= {
+			add_war_war_support = { target = root value = -5 }
+		}
+		add_modifier = { name = crx_war_honest years = 2 }
+	}
+	# censor the press
+	option = {
+		name = crxw.1.b
+		scope:crx_war_now ?= {
+			add_war_war_support = { target = root value = 5 }
+		}
+		add_modifier = { name = crx_war_censored years = 2 }
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = middle }
+		}
+	}
+}
+
+# crxw.2 fever in the camps
+crxw.2 = {
+	type = country_event
+	title = crxw.2.t
+	desc = crxw.2.d
+	flavor = crxw.2.f
+	event_image = { texture = "gfx/event_pictures/crx_war_camp_fever.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	duration = 3
+
+	# field hospitals
+	option = {
+		name = crxw.2.a
+		default_option = yes
+		add_treasury = crx_war_aid_cost_neg
+		add_modifier = { name = crx_war_camp_fever_mild months = 3 }
+	}
+	# they will have to endure it
+	option = {
+		name = crxw.2.b
+		add_modifier = { name = crx_war_camp_fever months = 6 }
+		random = {
+			chance = 50
+			crx_war_start_typhus = yes
+		}
+	}
+}
+
+# crxw.3 hunger behind the front
+crxw.3 = {
+	type = country_event
+	title = crxw.3.t
+	desc = crxw.3.d
+	flavor = crxw.3.f
+	event_image = { texture = "gfx/event_pictures/crx_war_hunger.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	duration = 3
+
+	immediate = {
+		ordered_scope_state = {
+			limit = { crx_war_ravaged = yes }
+			order_by = total_population
+			position = 0
+			check_range_bounds = no
+			save_scope_as = crx_war_state
+		}
+	}
+
+	# send relief
+	option = {
+		name = crxw.3.a
+		default_option = yes
+		add_treasury = crx_war_aid_cost_neg
+		scope:crx_war_state ?= {
+			add_modifier = { name = crx_war_relief months = 12 }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = lower }
+		}
+	}
+	# requisition what is left
+	option = {
+		name = crxw.3.b
+		add_modifier = { name = crx_war_requisition months = 6 }
+		scope:crx_war_state ?= {
+			add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } strata = lower }
+			kill_population_percent_in_state = { percent = 0.004 }
+		}
+	}
+}
+
+# crxw.4 the veterans come home
+crxw.4 = {
+	type = country_event
+	title = crxw.4.t
+	desc = crxw.4.d
+	flavor = crxw.4.f
+	event_image = { texture = "gfx/event_pictures/crx_war_veterans.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	duration = 3
+
+	# pensions for the veterans
+	option = {
+		name = crxw.4.a
+		default_option = yes
+		add_modifier = { name = crx_war_pensions years = 10 }
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = lower }
+		}
+	}
+	# let them fend for themselves
+	option = {
+		name = crxw.4.b
+		add_modifier = { name = crx_war_beggars years = 5 }
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = lower }
+		}
+	}
+}
+
+# crxw.5 war credit runs dry
+crxw.5 = {
+	type = country_event
+	title = crxw.5.t
+	desc = crxw.5.d
+	flavor = crxw.5.f
+	event_image = { texture = "gfx/event_pictures/crx_war_credit.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+
+	immediate = {
+		random_scope_war = { save_scope_as = crx_war_now }
+	}
+
+	# print money
+	option = {
+		name = crxw.5.a
+		default_option = yes
+		add_modifier = { name = crx_war_printing years = 3 }
+	}
+	# patriotic war bonds
+	option = {
+		name = crxw.5.b
+		add_modifier = { name = crx_war_bonds years = 5 }
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = upper }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = lower }
+		}
+	}
+	# sue for peace
+	option = {
+		name = crxw.5.c
+		scope:crx_war_now ?= {
+			add_war_war_support = { target = root value = -15 }
+		}
+	}
+}

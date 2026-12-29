@@ -1,0 +1,189 @@
+﻿# Crisis Mundial - brutal war. Monthly, for every country at war or still recovering from one.
+# root = the country. Applies to AI and players alike; only players get the crxw events.
+
+# $P$ = prefix of a modifier family with suffixes _1 _2 _3; removes all three
+crx_war_clear_family = {
+	if = {
+		limit = { has_modifier = $P$_1 }
+		remove_modifier = $P$_1
+	}
+	if = {
+		limit = { has_modifier = $P$_2 }
+		remove_modifier = $P$_2
+	}
+	if = {
+		limit = { has_modifier = $P$_3 }
+		remove_modifier = $P$_3
+	}
+}
+
+# renews the modifier of tier $T$ (script value) in family $P$
+crx_war_set_family = {
+	crx_war_clear_family = { P = $P$ }
+	if = {
+		limit = { $T$ >= 3 }
+		add_modifier = { name = $P$_3 months = 2 }
+	}
+	else_if = {
+		limit = { $T$ >= 2 }
+		add_modifier = { name = $P$_2 months = 2 }
+	}
+	else_if = {
+		limit = { $T$ >= 1 }
+		add_modifier = { name = $P$_1 months = 2 }
+	}
+}
+
+crx_war_country_monthly = {
+	if = {
+		limit = { is_at_war = yes }
+		# a new war starts
+		if = {
+			limit = { NOT = { has_variable = crx_war_active } }
+			set_variable = crx_war_active
+			if = {
+				limit = { has_variable = crx_war_lists_done }
+				remove_variable = crx_war_lists_done
+			}
+			if = {
+				limit = { has_variable = crx_war_credit_done }
+				remove_variable = crx_war_credit_done
+			}
+			set_variable = { name = crx_war_this_war value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_variable = crx_war_months } }
+			set_variable = { name = crx_war_months value = 0 }
+		}
+		change_variable = { name = crx_war_months add = 1 }
+		change_variable = { name = crx_war_this_war add = 1 }
+
+		crx_war_set_family = { P = crx_war_lethal T = crx_war_lethal_tier }
+
+		if = {
+			limit = { crx_war_has_mobilized = yes }
+			crx_war_set_family = { P = crx_war_mobilized T = crx_war_lethal_tier }
+		}
+		else = {
+			crx_war_clear_family = { P = crx_war_mobilized }
+		}
+
+		# devastated and occupied states go hungry and die
+		every_scope_state = {
+			limit = { crx_war_ravaged = yes }
+			if = {
+				limit = { has_modifier = crx_war_ravaged_state }
+				remove_modifier = crx_war_ravaged_state
+			}
+			add_modifier = { name = crx_war_ravaged_state months = 2 }
+			if = {
+				limit = {
+					OR = {
+						devastation > 0.4
+						controller ?= { NOT = { this = prev.owner } }
+					}
+				}
+				kill_population_percent_in_state = { percent = crx_war_ravage_kill }
+			}
+		}
+
+		# player events
+		if = {
+			limit = { is_player = yes }
+			crx_war_player_events = yes
+		}
+	}
+	else = {
+		# the war is over
+		if = {
+			limit = { has_variable = crx_war_active }
+			remove_variable = crx_war_active
+			crx_war_clear_family = { P = crx_war_lethal }
+			crx_war_clear_family = { P = crx_war_mobilized }
+			if = {
+				limit = {
+					is_player = yes
+					crx_war_strain_tier >= 1
+				}
+				trigger_event = { id = crxw.4 days = 7 popup = yes }
+			}
+		}
+		# the wear is slowly forgotten: three months of war per month of peace
+		change_variable = { name = crx_war_months add = -3 }
+		if = {
+			limit = { var:crx_war_months <= 0 }
+			remove_variable = crx_war_months
+		}
+	}
+
+	crx_war_set_family = { P = crx_war_strain T = crx_war_strain_tier }
+}
+
+crx_war_player_events = {
+	# after six months: the casualty lists
+	if = {
+		limit = {
+			var:crx_war_this_war >= 6
+			NOT = { has_variable = crx_war_lists_done }
+		}
+		set_variable = crx_war_lists_done
+		trigger_event = { id = crxw.1 popup = yes }
+	}
+	# fever in the camps
+	else_if = {
+		limit = {
+			var:crx_war_this_war >= 4
+			crx_war_has_mobilized = yes
+			NOT = { has_variable = crx_war_fever_cd }
+		}
+		random = {
+			chance = 8
+			set_variable = { name = crx_war_fever_cd months = 18 }
+			trigger_event = { id = crxw.2 popup = yes }
+		}
+	}
+	# hunger behind the front
+	if = {
+		limit = {
+			any_scope_state = { crx_war_ravaged = yes }
+			NOT = { has_variable = crx_war_hunger_cd }
+		}
+		random = {
+			chance = 10
+			set_variable = { name = crx_war_hunger_cd months = 12 }
+			trigger_event = { id = crxw.3 days = 3 popup = yes }
+		}
+	}
+	# war credit runs dry
+	if = {
+		limit = {
+			crx_war_strain_tier >= 2
+			taking_loans = yes
+			NOT = { has_variable = crx_war_credit_done }
+		}
+		set_variable = crx_war_credit_done
+		trigger_event = { id = crxw.5 days = 5 popup = yes }
+	}
+}
+
+# country scope: typhus breaks out from the camps (uses the local outbreak system)
+crx_war_start_typhus = {
+	if = {
+		limit = {
+			crx_pandemic_allowed = yes
+			NOT = { has_variable = crx_lo_kind }
+			NOT = { has_variable = crx_lo_cd }
+			any_scope_state = { crx_lo_origin_ok = yes }
+		}
+		set_variable = { name = crx_lo_kind value = 2 }
+		crx_record_population = yes
+		random_scope_state = {
+			limit = { crx_lo_origin_ok = yes }
+			set_variable = { name = crx_lo value = 25 }
+			set_variable = { name = crx_lo_months value = 0 }
+			save_scope_as = crx_lo_new
+			owner = { set_variable = { name = crx_lo_origin value = scope:crx_lo_new } }
+		}
+		trigger_event = { id = crxl.1 days = 2 }
+	}
+}

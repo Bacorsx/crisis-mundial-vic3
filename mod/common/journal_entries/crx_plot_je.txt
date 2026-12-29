@@ -1,0 +1,82 @@
+﻿# Crisis Mundial - secret societies and visitors
+
+je_crx_plot = {
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	group = je_group_crises
+
+	scripted_button = crx_plot_infiltrate_button
+	scripted_button = crx_plot_raid_button
+
+	progressbar = yes
+	current_value = { value = crx_plot_value }
+	goal_add_value = { value = crx_plot_goal }
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = { desc = crx_plot_status_1 trigger = { var:crx_plot_kind = 1 } }
+			triggered_desc = { desc = crx_plot_status_2 trigger = { var:crx_plot_kind = 2 } }
+			triggered_desc = { desc = crx_plot_status_3 trigger = { var:crx_plot_kind = 3 } }
+			triggered_desc = { desc = crx_plot_status_4_w_anbennar trigger = { crx_world_is = { W = 1 } } }
+			triggered_desc = { desc = crx_plot_status_4_w_exether trigger = { crx_world_is = { W = 2 } } }
+			desc = crx_plot_status_4
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = crx_plot_over_desc
+		trigger = {
+			NOT = { has_variable = crx_plot }
+		}
+	}
+
+	weight = 800
+	should_be_pinned_by_default_involved = yes
+	can_revolution_inherit = yes
+	transferable = yes
+}
+
+je_crx_visitors = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_crises
+
+	scripted_button = crx_vis_study_button
+	scripted_button = crx_vis_silence_button
+
+	status_desc = crx_vis_status
+
+	map_color = {
+		if = {
+			limit = {
+				has_variable = crx_vis
+				var:crx_vis >= 50
+			}
+			value = "crx_heavy"
+		}
+		else_if = {
+			limit = { has_variable = crx_vis }
+			value = "crx_light"
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = crx_vis_over_desc
+		trigger = {
+			NOT = { has_global_variable = crx_vis_active }
+		}
+	}
+
+	on_monthly_pulse = {
+		random_events = {
+			80 = 0
+			10 = crxv.2
+			10 = crxv.3
+		}
+	}
+
+	weight = 800
+	should_be_pinned_by_default_involved = yes
+	can_revolution_inherit = yes
+	transferable = yes
+}

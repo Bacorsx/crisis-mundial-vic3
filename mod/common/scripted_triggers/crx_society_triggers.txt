@@ -1,0 +1,19 @@
+﻿# Crisis Mundial - society
+
+# a pop the state does not accept: discriminated culture or faith (root = pop)
+crx_excluded_pop = {
+	pop_has_primary_culture = no
+	pop_acceptance <= acceptance_status_2
+}
+
+# a poor or backward country (root = country)
+crx_poor_country = {
+	OR = {
+		crx_tech_gap >= 2
+		has_variable = crx_ext_frail
+		AND = {
+			exists = capital
+			capital = { average_sol < 10 }
+		}
+	}
+}

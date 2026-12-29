@@ -1,0 +1,75 @@
+﻿# Crisis Mundial - balance of power
+# How much the rest of the world fears this (player) country. 0 = nobody, 85+ = grand coalition.
+
+crx_heg_threat_value = {
+	value = 0
+	# share of world GDP: 10% = 20, 25% = 50
+	add = {
+		value = gdp
+		divide = { value = global_gdp min = 1 }
+		multiply = 200
+	}
+	# first or among the first three in the world ranking
+	if = {
+		limit = { global_country_ranking = 1 }
+		add = 20
+	}
+	else_if = {
+		limit = { global_country_ranking <= 3 }
+		add = 8
+	}
+	# reputation
+	if = {
+		limit = { infamy >= infamy_threshold:pariah }
+		add = 35
+	}
+	else_if = {
+		limit = { infamy >= infamy_threshold:notorious }
+		add = 20
+	}
+	else_if = {
+		limit = { infamy >= infamy_threshold:infamous }
+		add = 10
+	}
+	# every great power whose army is smaller than ours
+	every_country = {
+		limit = {
+			NOT = { this = root }
+			country_rank >= rank_value:great_power
+			army_size < root.army_size
+		}
+		add = 3
+	}
+	# the player's choices in the crxb events (expire after some years)
+	if = {
+		limit = { has_variable = crx_heg_calm }
+		add = var:crx_heg_calm
+	}
+	if = {
+		limit = { has_variable = crx_heg_defy }
+		add = var:crx_heg_defy
+	}
+	if = {
+		limit = { has_game_rule = crx_coalition_test }
+		add = 50
+	}
+	if = {
+		limit = { has_game_rule = crx_coalition_hard }
+		multiply = 1.2
+	}
+	else_if = {
+		limit = { has_game_rule = crx_coalition_brutal }
+		multiply = 1.4
+	}
+	min = 0
+	max = 150
+}
+
+# for the journal bar
+crx_heg_threat_current = {
+	value = 0
+	if = {
+		limit = { has_variable = crx_heg_threat }
+		value = var:crx_heg_threat
+	}
+}

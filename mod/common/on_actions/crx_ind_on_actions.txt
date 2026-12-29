@@ -1,0 +1,33 @@
+﻿# Crisis Mundial - social cost of industrialisation. Only adds to base-game yearly pulses.
+
+on_yearly_pulse_state = {
+	on_actions = { crx_ind_state_pulse }
+}
+
+on_yearly_pulse_country = {
+	on_actions = { crx_ind_country_pulse }
+}
+
+crx_ind_state_pulse = {
+	trigger = {
+		crx_ind_on = yes
+		is_incorporated = yes
+		OR = {
+			has_variable = crx_ind_press
+			crx_ind_has_industry = yes
+		}
+	}
+	effect = {
+		crx_ind_state_yearly = yes
+	}
+}
+
+crx_ind_country_pulse = {
+	trigger = {
+		crx_ind_on = yes
+		any_scope_state = { has_variable = crx_ind_last }
+	}
+	effect = {
+		crx_ind_country_yearly = yes
+	}
+}

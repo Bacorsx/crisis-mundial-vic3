@@ -1,0 +1,240 @@
+﻿# Crisis Mundial - the earth and the sky
+# Global: crx_geo_kind (1 quake, 2 volcano, 3 meteor, 4 falling star with visitors), crx_geo_state,
+#         crx_geo_tsunami, crx_geo_great (great eruption or impact), crx_volcanic_veil (ash in the sky)
+# These can happen together with any other crisis. Physics: a veil blocks heat droughts,
+# makes active droughts end sooner and can bring a volcanic winter (the great storm).
+
+crx_geo_yearly = {
+	if = {
+		limit = {
+			crx_window_ok = yes
+			crx_oth_real_ok = yes
+		}
+		if = {
+			limit = { NOT = { has_global_variable = crx_quake_cd } any_state = { crx_quake_zone = yes } }
+			random = {
+				chance = crx_quake_chance
+				crx_start_quake = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_global_variable = crx_volcano_cd } any_state = { crx_volcano_zone = yes } }
+			random = {
+				chance = crx_volcano_chance
+				crx_start_volcano = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_global_variable = crx_meteor_cd } }
+			random = {
+				chance = crx_meteor_chance
+				crx_start_meteor = yes
+			}
+		}
+	}
+}
+
+# the struck state becomes scope:crx_geo_target before each of these
+crx_geo_mark = {
+	set_global_variable = { name = crx_geo_state value = THIS }
+	set_variable = { name = crx_geo_hit days = 30 }
+	owner = {
+		if = {
+			limit = { is_player = yes }
+			trigger_event = { id = crxg.1 days = 1 }
+		}
+	}
+	every_country = {
+		limit = {
+			is_player = yes
+			NOT = { any_scope_state = { has_variable = crx_geo_hit } }
+		}
+		trigger_event = { id = crxg.5 days = 1 }
+	}
+}
+
+crx_geo_clear_flags = {
+	if = { limit = { has_global_variable = crx_geo_tsunami } remove_global_variable = crx_geo_tsunami }
+	if = { limit = { has_global_variable = crx_geo_great } remove_global_variable = crx_geo_great }
+}
+
+# ---------------------------------------------------------------- earthquake
+crx_start_quake = {
+	random_state = {
+		limit = { crx_quake_zone = yes }
+		save_scope_as = crx_geo_target
+	}
+	if = {
+		limit = { exists = scope:crx_geo_target }
+		crx_geo_clear_flags = yes
+		crx_record_population = yes
+		set_global_variable = { name = crx_quake_cd days = 730 }
+		set_global_variable = { name = crx_geo_kind value = 1 }
+		scope:crx_geo_target = {
+			add_devastation = 25
+			kill_population_percent_in_state = { percent = 0.015 }
+			crx_unequal_deaths = { HI = 0.005 LO = 0.0025 }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = lower }
+			if = { limit = { has_modifier = crx_quake_ruins } remove_modifier = crx_quake_ruins }
+			add_modifier = { name = crx_quake_ruins days = 1095 }
+			# the sea comes after the shaking
+			if = {
+				limit = { is_coastal = yes }
+				random = {
+					chance = 40
+					set_global_variable = { name = crx_geo_tsunami days = 60 }
+					kill_population_percent_in_state = { percent = 0.01 }
+				}
+			}
+			every_neighbouring_state = {
+				limit = {
+					exists = owner
+					NOT = { has_modifier = crx_quake_ruins }
+				}
+				kill_population_percent_in_state = { percent = 0.002 }
+				add_modifier = { name = crx_quake_ruins days = 365 }
+			}
+			crx_geo_mark = yes
+		}
+	}
+}
+
+# ---------------------------------------------------------------- volcano
+crx_start_volcano = {
+	random_state = {
+		limit = { crx_volcano_zone = yes }
+		save_scope_as = crx_geo_target
+	}
+	if = {
+		limit = { exists = scope:crx_geo_target }
+		crx_geo_clear_flags = yes
+		crx_record_population = yes
+		set_global_variable = { name = crx_volcano_cd days = 1460 }
+		set_global_variable = { name = crx_geo_kind value = 2 }
+		random = {
+			chance = 30
+			set_global_variable = { name = crx_geo_great days = 60 }
+		}
+		scope:crx_geo_target = {
+			add_devastation = 15
+			kill_population_percent_in_state = { percent = 0.008 }
+			crx_unequal_deaths = { HI = 0.003 LO = 0.0015 }
+			if = { limit = { has_modifier = crx_ash_fall } remove_modifier = crx_ash_fall }
+			add_modifier = { name = crx_ash_fall days = 730 }
+			every_neighbouring_state = {
+				limit = {
+					exists = owner
+					NOT = { has_modifier = crx_ash_fall }
+				}
+				add_modifier = { name = crx_ash_fall days = 365 }
+			}
+			crx_geo_mark = yes
+		}
+		if = {
+			limit = { has_global_variable = crx_geo_great }
+			crx_volcanic_winter = yes
+		}
+	}
+}
+
+# ash in the sky: a year without summer, no heat droughts for three years, maybe a volcanic winter
+crx_volcanic_winter = {
+	set_global_variable = { name = crx_volcanic_veil days = 1095 }
+	every_country = {
+		limit = { NOT = { is_country_type = decentralized } }
+		add_modifier = { name = crx_cold_summer days = 365 }
+	}
+	every_country = {
+		limit = { is_player = yes }
+		trigger_event = { id = crxg.3 days = 10 }
+	}
+	if = {
+		limit = {
+			crx_storm_allowed = yes
+			crx_climate_free = yes
+		}
+		random = {
+			chance = 50
+			crx_queue_climate = { C = 1 }
+		}
+	}
+}
+
+# ---------------------------------------------------------------- meteor
+crx_start_meteor = {
+	random_state = {
+		limit = {
+			exists = owner
+			state_population < 800000
+		}
+		save_scope_as = crx_geo_target
+	}
+	if = {
+		limit = { exists = scope:crx_geo_target }
+		crx_geo_clear_flags = yes
+		set_global_variable = { name = crx_meteor_cd days = 5475 }
+		set_global_variable = { name = crx_geo_kind value = 3 }
+		# not every falling star is a stone
+		if = {
+			limit = {
+				crx_oth_fantasy_ok = yes
+				crx_vis_free = yes
+			}
+			random = {
+				chance = 35
+				set_global_variable = { name = crx_geo_kind value = 4 }
+			}
+		}
+		if = {
+			limit = { global_var:crx_geo_kind = 3 }
+			random = {
+				chance = 10
+				set_global_variable = { name = crx_geo_great days = 60 }
+			}
+		}
+		scope:crx_geo_target = {
+			add_devastation = 10
+			kill_population_percent_in_state = { percent = 0.003 }
+			if = { limit = { has_modifier = crx_impact } remove_modifier = crx_impact }
+			add_modifier = { name = crx_impact days = 730 }
+			if = {
+				limit = { global_var:crx_geo_kind = 4 }
+				save_scope_as = crx_vis_target
+			}
+			else = {
+				crx_geo_mark = yes
+			}
+		}
+		if = {
+			limit = { global_var:crx_geo_kind = 4 }
+			crx_start_visitors = yes
+		}
+		if = {
+			limit = { has_global_variable = crx_geo_great }
+			crx_volcanic_winter = yes
+		}
+	}
+}
+
+# first option of crxg.1 (root = country)
+crx_geo_rebuild = {
+	add_treasury = crx_cost_mid_neg
+	scope:crx_geo_state = {
+		if = {
+			limit = { has_modifier = crx_quake_ruins }
+			remove_modifier = crx_quake_ruins
+			add_modifier = { name = crx_quake_ruins days = 365 }
+		}
+		if = {
+			limit = { has_modifier = crx_ash_fall }
+			remove_modifier = crx_ash_fall
+			add_modifier = { name = crx_ash_fall days = 240 }
+		}
+		if = {
+			limit = { has_modifier = crx_impact }
+			remove_modifier = crx_impact
+			add_modifier = { name = crx_impact days = 240 }
+		}
+		add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = lower }
+	}
+}

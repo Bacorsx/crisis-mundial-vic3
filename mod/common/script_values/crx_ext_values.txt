@@ -1,0 +1,33 @@
+﻿# Crisis Mundial - readings from other mods, safe when they are absent (only global variables are read)
+
+# world temperature anomaly in degrees C: the highest reading among the climate mods that are on
+#   Tech & Res: global ztr_global_warming_temperature_anomaly (degrees)
+#   Vic3TimelineExtended: global greenhouse_gas_emissions (ten-thousandths of a degree)
+#   less its aerosol mask gw_g_aerosol_mask (hundredths of a degree)
+crx_te_temperature = {
+	value = 0
+	if = {
+		limit = { has_global_variable = greenhouse_gas_emissions }
+		add = global_var:greenhouse_gas_emissions
+		divide = 10000
+		if = {
+			limit = { has_global_variable = gw_g_aerosol_mask }
+			subtract = {
+				value = global_var:gw_g_aerosol_mask
+				divide = 100
+			}
+		}
+		min = 0
+	}
+}
+
+crx_warming_temp = {
+	value = crx_te_temperature
+	if = {
+		limit = {
+			has_global_variable = ztr_global_warming_temperature_anomaly
+			global_var:ztr_global_warming_temperature_anomaly > crx_te_temperature
+		}
+		value = global_var:ztr_global_warming_temperature_anomaly
+	}
+}

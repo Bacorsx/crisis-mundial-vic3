@@ -1,0 +1,408 @@
+﻿namespace = crxs
+
+# Crisis Mundial - the great storm (events)
+# Memory: crx_mem_evacuated / crx_mem_shared / crx_mem_closed_factories / crx_mem_promise / crx_mem_crackdown
+
+crxs.1 = {
+	type = country_event
+	title = {
+		first_valid = {
+			triggered_desc = { desc = crxs.1.t_night trigger = { has_global_variable = crx_climate_kind global_var:crx_climate_kind = 1 } }
+			desc = crxs.1.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxs.1.d_night trigger = { has_global_variable = crx_climate_kind global_var:crx_climate_kind = 1 } }
+			triggered_desc = { desc = crxs.1.d_climate trigger = { has_global_variable = crx_storm_climate } }
+			desc = crxs.1.d
+		}
+	}
+	flavor = crxs.1.f
+	event_image = { trigger = { crx_world_is = { W = 1 } } texture = "gfx/event_pictures/crx_w/anbennar/crx_grey_sky.dds" }
+	event_image = { trigger = { crx_world_is = { W = 2 } } texture = "gfx/event_pictures/crx_w/exether/crx_grey_sky.dds" }
+	event_image = { trigger = { crx_world_is = { W = 3 } } texture = "gfx/event_pictures/crx_w/manaflow/crx_grey_sky.dds" }
+	event_image = { trigger = { crx_world_is = { W = 4 } } texture = "gfx/event_pictures/crx_w/tno/crx_grey_sky.dds" }
+	event_image = { trigger = { NOR = { crx_world_is = { W = 1 } crx_world_is = { W = 2 } crx_world_is = { W = 3 } crx_world_is = { W = 4 } } } texture = "gfx/event_pictures/crx_grey_sky.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	duration = 3
+
+	option = {
+		name = crxs.1.a
+		default_option = yes
+	}
+	# hand out coal to the poor before the frost
+	option = {
+		name = crxs.1.b
+		add_treasury = crx_cost_mid_neg
+		if = {
+			limit = { has_variable = crx_hope }
+			change_variable = { name = crx_hope add = { value = 8 multiply = crx_relief_power } }
+		}
+	}
+}
+
+crxs.2 = {
+	type = country_event
+	placement = scope:crx_storm_state
+	title = crxs.2.t
+	desc = crxs.2.d
+	flavor = crxs.2.f
+	event_image = { texture = "gfx/event_pictures/crx_ice_reaches.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	duration = 3
+
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_frost }
+			save_scope_as = crx_storm_state
+		}
+	}
+
+	option = {
+		name = crxs.2.a
+		scope:crx_storm_state ?= {
+			add_modifier = { name = crx_evacuation months = 12 }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = lower }
+		}
+		add_treasury = crx_cost_small_neg
+		default_option = yes
+		set_variable = crx_mem_evacuated
+		add_modifier = { name = crx_relief_spent months = 12 }
+		change_variable = { name = crx_hope add = 10 }
+	}
+
+	option = {
+		name = crxs.2.b
+		scope:crx_storm_state ?= {
+			kill_population_percent_in_state = { percent = 0.002 }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = lower }
+		}
+		change_variable = { name = crx_discontent add = 5 }
+		change_variable = { name = crx_hope add = -5 }
+	}
+}
+
+crxs.3 = {
+	type = country_event
+	title = crxs.3.t
+	desc = crxs.3.d
+	flavor = crxs.3.f
+	event_image = { texture = "gfx/event_pictures/crx_worst_coming.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	duration = 3
+
+	option = {
+		name = crxs.3.a
+		default_option = yes
+		change_variable = { name = crx_hope add = -5 }
+	}
+
+	option = {
+		name = crxs.3.b
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = lower }
+		}
+		change_variable = { name = crx_discontent add = 5 }
+		change_variable = { name = crx_hope add = 5 }
+	}
+}
+
+crxs.4 = {
+	type = country_event
+	title = crxs.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = { desc = crxs.4.d_guard trigger = { has_variable = crx_mem_guard } }
+			triggered_desc = { desc = crxs.4.d_faith trigger = { has_variable = crx_mem_faith } }
+			triggered_desc = { desc = crxs.4.d_science trigger = { has_variable = crx_mem_science } }
+			triggered_desc = { desc = crxs.4.d_promise trigger = { has_variable = crx_mem_promise var:crx_hope < 40 } }
+			triggered_desc = { desc = crxs.4.d_hope trigger = { var:crx_hope >= 60 } }
+			desc = crxs.4.d
+		}
+	}
+	flavor = crxs.4.f
+	event_image = { texture = "gfx/event_pictures/crx_thaw.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	duration = 3
+
+	option = {
+		name = crxs.4.a
+		default_option = yes
+		# what people remember of the storm years
+		if = {
+			limit = {
+				OR = {
+					has_variable = crx_mem_guard
+					has_variable = crx_mem_crackdown
+				}
+			}
+			every_scope_state = {
+				limit = { is_incorporated = yes }
+				add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } }
+			}
+		}
+		# a promise of better days that did not come true
+		if = {
+			limit = {
+				has_variable = crx_mem_promise
+				var:crx_hope < 40
+			}
+			every_scope_state = {
+				limit = { is_incorporated = yes }
+				add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } }
+			}
+		}
+		# workers sent into the cold do not forget
+		if = {
+			limit = {
+				OR = {
+					has_variable = crx_mem_shifts
+					has_variable = crx_mem_rationing
+				}
+				NOT = { has_variable = crx_mem_closed_factories }
+			}
+			every_scope_state = {
+				limit = { is_incorporated = yes }
+				add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } pop_type = laborers }
+			}
+		}
+		# those who sheltered others are remembered well
+		if = {
+			limit = {
+				OR = {
+					has_variable = crx_mem_evacuated
+					has_variable = crx_mem_shared
+					var:crx_hope >= 60
+				}
+			}
+			every_scope_state = {
+				limit = { is_incorporated = yes }
+				add_loyalists_in_state = { value = { value = 0.05 multiply = crx_relief_power_s } }
+			}
+		}
+	}
+}
+
+crxs.5 = {
+	type = country_event
+	title = crxs.5.t
+	desc = crxs.5.d
+	flavor = crxs.5.f
+	event_image = { texture = "gfx/event_pictures/crx_despair_cold.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+
+	option = {
+		name = crxs.5.a
+		every_scope_state = {
+			limit = { has_variable = crx_frost }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = lower }
+		}
+		default_option = yes
+		set_variable = crx_mem_promise
+		change_variable = { name = crx_hope add = 25 }
+		change_variable = { name = crx_discontent add = 15 }
+	}
+
+	option = {
+		name = crxs.5.b
+		set_variable = crx_mem_crackdown
+		change_variable = { name = crx_discontent add = -10 }
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } }
+		}
+	}
+}
+
+crxs.6 = {
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_frost }
+			add_modifier = { name = crx_depots_looted months = 3 }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } strata = lower }
+		}
+	}
+	type = country_event
+	title = crxs.6.t
+	desc = crxs.6.d
+	flavor = crxs.6.f
+	event_image = { texture = "gfx/event_pictures/crx_cold_riots.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	duration = 3
+
+	option = {
+		name = crxs.6.a
+		every_scope_state = {
+			limit = { has_variable = crx_frost }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } pop_type = laborers }
+		}
+		default_option = yes
+		change_variable = { name = crx_discontent add = -30 }
+		change_variable = { name = crx_hope add = -10 }
+		if = {
+			limit = { has_variable = crx_law_shifts }
+			remove_variable = crx_law_shifts
+			remove_modifier = crx_law_shifts
+		}
+	}
+
+	option = {
+		name = crxs.6.b
+		random_scope_state = {
+			limit = { has_variable = crx_frost }
+			kill_population_percent_in_state = { percent = 0.001 }
+		}
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } strata = upper }
+		}
+		set_variable = crx_mem_crackdown
+		change_variable = { name = crx_discontent add = -20 }
+		every_scope_state = {
+			limit = { is_incorporated = yes }
+			add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } }
+		}
+	}
+}
+
+crxs.10 = {
+	type = country_event
+	placement = scope:crx_storm_state
+	title = crxs.10.t
+	desc = crxs.10.d
+	flavor = crxs.10.f
+	event_image = { texture = "gfx/event_pictures/crx_frozen_factories.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 3
+
+	trigger = {
+		has_global_variable = crx_storm_active
+		any_scope_state = { has_variable = crx_frost }
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_frost }
+			save_scope_as = crx_storm_state
+		}
+	}
+
+	option = {
+		name = crxs.10.a
+		scope:crx_storm_state ?= {
+			add_modifier = { name = crx_factories_closed months = 6 }
+			add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } pop_type = laborers }
+		}
+		default_option = yes
+		set_variable = crx_mem_closed_factories
+		add_modifier = { name = crx_relief_spent months = 6 }
+		change_variable = { name = crx_hope add = 5 }
+	}
+
+	option = {
+		name = crxs.10.b
+		scope:crx_storm_state ?= {
+			add_radicals_in_state = { value = { value = medium_radicals multiply = crx_anger_power_s } pop_type = laborers }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } pop_type = machinists }
+		}
+		change_variable = { name = crx_discontent add = 8 }
+		scope:crx_storm_state ?= { kill_population_percent_in_state = { percent = 0.002 } }
+	}
+}
+
+crxs.11 = {
+	type = country_event
+	title = crxs.11.t
+	desc = crxs.11.d
+	flavor = crxs.11.f
+	event_image = { texture = "gfx/event_pictures/crx_neighbour_coal.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	duration = 3
+
+	trigger = {
+		has_global_variable = crx_storm_active
+		any_country = {
+			is_adjacent_to_country = ROOT
+			crx_own_frozen >= 1
+		}
+	}
+
+	immediate = {
+		random_country = {
+			limit = {
+				is_adjacent_to_country = ROOT
+				crx_own_frozen >= 1
+			}
+			save_scope_as = crx_storm_neighbour
+		}
+	}
+
+	option = {
+		name = crxs.11.a
+		scope:crx_storm_neighbour ?= { change_variable = { name = crx_hope add = 10 } }
+		default_option = yes
+		set_variable = crx_mem_shared
+		add_modifier = { name = crx_relief_spent months = 6 }
+		change_relations = { country = scope:crx_storm_neighbour value = 30 }
+		change_variable = { name = crx_hope add = 5 }
+	}
+
+	option = {
+		name = crxs.11.b
+		change_variable = { name = crx_hope add = -3 }
+		change_relations = { country = scope:crx_storm_neighbour value = -20 }
+	}
+}
+
+crxs.12 = {
+	type = country_event
+	placement = scope:crx_storm_state
+	title = crxs.12.t
+	desc = crxs.12.d
+	flavor = crxs.12.f
+	event_image = { texture = "gfx/event_pictures/crx_frozen_village.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	duration = 3
+
+	trigger = {
+		has_global_variable = crx_storm_active
+		any_scope_state = { has_variable = crx_frost }
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = { has_variable = crx_frost }
+			save_scope_as = crx_storm_state
+		}
+	}
+
+	option = {
+		name = crxs.12.a
+		scope:crx_storm_state ?= { add_loyalists_in_state = { value = { value = small_radicals multiply = crx_relief_power_s } } }
+		default_option = yes
+		add_treasury = crx_cost_mid_neg
+		scope:crx_storm_state ?= { change_variable = { name = crx_frost add = -15 } }
+		change_variable = { name = crx_hope add = 5 }
+	}
+
+	option = {
+		name = crxs.12.b
+		scope:crx_storm_state ?= {
+			kill_population_percent_in_state = { percent = 0.003 }
+			add_radicals_in_state = { value = { value = small_radicals multiply = crx_anger_power_s } }
+		}
+		change_variable = { name = crx_hope add = -8 }
+	}
+}

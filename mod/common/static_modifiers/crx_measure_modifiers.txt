@@ -1,0 +1,54 @@
+﻿# Crisis Mundial - modifiers bought with the paid options of the crisis events
+
+crx_grain_rationing = {
+	icon = gfx/interface/icons/event_icons/event_map.dds
+	state_standard_of_living_add = -0.5
+	state_mortality_mult = -0.01
+}
+
+crx_grain_bought = {
+	icon = gfx/interface/icons/event_icons/event_trade.dds
+	state_standard_of_living_add = 0.5
+	state_mortality_mult = -0.01
+}
+
+crx_rescue_fund = {
+	icon = gfx/interface/icons/event_icons/event_trade.dds
+	state_turmoil_effects_mult = -0.15
+}
+
+crx_memorial = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	country_legitimacy_base_add = 5
+}
+
+crx_sanitised = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_mortality_mult = -0.005
+}
+
+crx_refugees_welcomed = {
+	icon = gfx/interface/icons/event_icons/event_map.dds
+	state_migration_pull_mult = 0.05
+	country_prestige_add = 3
+}
+
+crx_observatory = {
+	icon = gfx/interface/icons/event_icons/event_map.dds
+	country_weekly_innovation_add = 3
+}
+
+crx_inquiry = {
+	icon = gfx/interface/icons/event_icons/event_map.dds
+	state_turmoil_effects_mult = -0.05
+}
+
+crx_police_reward = {
+	icon = gfx/interface/icons/event_icons/event_military.dds
+	country_authority_add = 25
+}
+
+crx_reception = {
+	icon = gfx/interface/icons/event_icons/event_trade.dds
+	country_prestige_add = 5
+}

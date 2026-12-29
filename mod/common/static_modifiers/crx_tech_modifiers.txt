@@ -1,0 +1,97 @@
+﻿# Crisis Mundial - technological crises
+
+# The crash (country, monthly, multiplier = severity 1-10).
+# At full strength: -30% output, -3 living standard, -30% consumption tax, more radicals.
+crx_crashed = {
+	icon = gfx/interface/icons/event_icons/event_trade.dds
+	building_throughput_add = -0.03
+	state_standard_of_living_add = -0.3
+	state_radicals_and_loyalists_from_sol_change_mult = 0.05
+	tax_consumption_add = -0.03
+	country_loan_interest_rate_add = 0.005
+	state_radicals_from_political_movements_mult = 0.02
+}
+
+# The great fog (state). Coal smoke that does not lift.
+crx_smog = {
+	icon = gfx/interface/icons/event_icons/event_industry.dds
+	state_mortality_mult = 0.012
+	state_standard_of_living_add = -0.3
+	state_laborers_mortality_mult = 0.003
+	state_machinists_mortality_mult = 0.002
+	building_group_bg_agriculture_throughput_add = -0.02
+	state_migration_pull_mult = -0.03
+}
+
+# The wandering sparks (state). The current escapes the wires: fires, burnt machines.
+crx_sparks = {
+	icon = gfx/interface/icons/event_icons/event_fire.dds
+	building_power_plant_throughput_add = -0.08
+	building_group_bg_manufacturing_throughput_add = -0.03
+	state_infrastructure_mult = -0.01
+	state_mortality_mult = 0.002
+}
+
+# Measure: chimneys and grid shut down (country, until the crisis ends)
+crx_law_shutdown = {
+	icon = gfx/interface/icons/event_icons/event_industry.dds
+	building_group_bg_manufacturing_throughput_add = -0.1
+	building_power_plant_throughput_add = -0.2
+}
+
+# Event consequences
+crx_bank_guarantee = {
+	icon = gfx/interface/icons/event_icons/event_trade.dds
+	country_legitimacy_base_add = 5
+}
+
+crx_evacuated_children = {
+	icon = gfx/interface/icons/event_icons/event_map.dds
+	state_mortality_mult = -0.05
+	building_group_bg_manufacturing_throughput_add = -0.05
+}
+
+crx_insulated = {
+	icon = gfx/interface/icons/event_icons/event_industry.dds
+	state_infrastructure_mult = 0.05
+}
+
+crx_night_ban = {
+	icon = gfx/interface/icons/event_icons/event_scales.dds
+	building_power_plant_throughput_add = -0.25
+}
+
+# --- crises of the modern world (state, scaled by the crisis strength) ---
+crx_chem_cloud = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_mortality_mult = 0.01
+	state_standard_of_living_add = -0.3
+	building_chemical_plant_throughput_add = -0.06
+	building_group_bg_agriculture_throughput_add = -0.03
+	state_migration_pull_mult = -0.05
+}
+
+crx_blackout = {
+	icon = gfx/interface/icons/event_icons/event_industry.dds
+	building_power_plant_throughput_add = -0.1
+	building_group_bg_manufacturing_throughput_add = -0.05
+	state_infrastructure_mult = -0.02
+	state_standard_of_living_add = -0.2
+}
+
+crx_fallout = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_mortality_mult = 0.015
+	state_standard_of_living_add = -0.4
+	building_group_bg_agriculture_throughput_add = -0.05
+	state_migration_pull_mult = -0.1
+	state_birth_rate_mult = -0.02
+}
+
+crx_automata = {
+	icon = gfx/interface/icons/event_icons/event_industry.dds
+	building_motor_industry_throughput_add = -0.08
+	building_automotive_industry_throughput_add = -0.08
+	building_group_bg_manufacturing_throughput_add = -0.03
+	state_mortality_mult = 0.003
+}

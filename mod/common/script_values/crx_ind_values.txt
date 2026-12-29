@@ -1,0 +1,120 @@
+﻿# Crisis Mundial - social cost of industrialisation
+
+# state scope: levels of industry and mining
+crx_ind_state_levels = {
+	value = 0
+	every_scope_building = {
+		limit = {
+			OR = {
+				is_building_group = bg_manufacturing
+				is_building_group = bg_mining
+			}
+		}
+		add = this.level
+	}
+}
+
+# state scope: social pressure added per new level of industry
+crx_ind_weight = {
+	value = 4
+	if = {
+		limit = { has_game_rule = crx_ind_test }
+		value = 30
+	}
+	else_if = {
+		limit = { has_game_rule = crx_ind_brutal }
+		value = 8
+	}
+	else_if = {
+		limit = { has_game_rule = crx_ind_hard }
+		value = 6
+	}
+}
+
+# state scope: pressure released each year by time, laws and institutions
+crx_ind_relief = {
+	value = 8
+	owner = {
+		if = {
+			limit = { has_law = law_type:law_worker_protections }
+			add = 12
+		}
+		else_if = {
+			limit = { has_law = law_type:law_regulatory_bodies }
+			add = 6
+		}
+		if = {
+			limit = { NOT = { has_law = law_type:law_child_labor_allowed } }
+			add = 3
+		}
+		if = {
+			limit = { has_law = law_type:law_compulsory_primary_school }
+			add = 3
+		}
+		if = {
+			limit = { OR = { has_law = law_type:law_wage_subsidies has_law = law_type:law_old_age_pension } }
+			add = 5
+		}
+		else_if = {
+			limit = { has_law = law_type:law_poor_laws }
+			add = 2
+		}
+		if = {
+			limit = { institution_investment_level = { institution = institution_workplace_safety value >= 3 } }
+			add = 6
+		}
+		if = {
+			limit = { institution_investment_level = { institution = institution_health_system value >= 3 } }
+			add = 6
+		}
+	}
+	if = {
+		limit = { has_game_rule = crx_ind_test }
+		value = 0
+	}
+}
+
+crx_ind_pressure = {
+	value = 0
+	if = {
+		limit = { has_variable = crx_ind_press }
+		value = var:crx_ind_press
+	}
+}
+
+# country scope: new levels of industry this year, and the share of growth
+crx_ind_country_growth = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = crx_ind_growth }
+		add = var:crx_ind_growth
+	}
+}
+crx_ind_country_levels = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = crx_ind_last }
+		add = var:crx_ind_last
+	}
+}
+crx_ind_overheat_line = {
+	value = crx_ind_country_levels
+	multiply = 0.15
+	min = 12
+	if = {
+		limit = { has_game_rule = crx_ind_test }
+		value = 1
+	}
+	else_if = {
+		limit = { has_game_rule = crx_ind_brutal }
+		multiply = 0.7
+	}
+	else_if = {
+		limit = { has_game_rule = crx_ind_hard }
+		multiply = 0.85
+	}
+}
+
+crx_ind_big_cost_neg = {
+	value = crx_cost_mid_neg
+}

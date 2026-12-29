@@ -1,0 +1,44 @@
+﻿# Crisis Mundial - how far the news technology has reached (root = country)
+
+# a state bordering ours belongs to a country with this technology
+crx_tech_next_door = {
+	any_scope_state = {
+		any_neighbouring_state = {
+			owner ?= { has_technology_researched = $TECH$ }
+		}
+	}
+}
+
+# 1 radio, 2 own telegraph, 3 a neighbour's telegraph, 4 one on our continent, 5 somewhere in the world, 6 none
+crx_news_tier = {
+	OR = {
+		AND = { $T$ = 1 has_technology_researched = radio }
+		AND = {
+			$T$ = 2
+			NOT = { has_technology_researched = radio }
+			has_technology_researched = electric_telegraph
+		}
+		AND = {
+			$T$ = 3
+			NOT = { has_technology_researched = electric_telegraph }
+			crx_tech_next_door = { TECH = electric_telegraph }
+		}
+		AND = {
+			$T$ = 4
+			NOT = { has_technology_researched = electric_telegraph }
+			NOT = { crx_tech_next_door = { TECH = electric_telegraph } }
+			crx_tech_on_continent = { TECH = electric_telegraph }
+		}
+		AND = {
+			$T$ = 5
+			NOT = { has_technology_researched = electric_telegraph }
+			NOT = { crx_tech_next_door = { TECH = electric_telegraph } }
+			NOT = { crx_tech_on_continent = { TECH = electric_telegraph } }
+			any_country = { has_technology_researched = electric_telegraph }
+		}
+		AND = {
+			$T$ = 6
+			NOT = { any_country = { has_technology_researched = electric_telegraph } }
+		}
+	}
+}
